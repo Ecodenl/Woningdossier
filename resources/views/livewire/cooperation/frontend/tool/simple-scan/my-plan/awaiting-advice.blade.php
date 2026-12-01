@@ -1,5 +1,5 @@
 <div class="w-full flex justify-center" wire:poll.10s="checkForAdvice">
-    <div class="tile max-w-2xl text-center">
+    <div class="tile tile-white max-w-2xl text-center">
         <h3 class="tile-heading">
             @lang('cooperation/frontend/tool.my-plan.label')
         </h3>

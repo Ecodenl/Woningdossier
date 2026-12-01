@@ -9,7 +9,7 @@
     @include('cooperation.frontend.tool.simple-scan.my-plan.parts.smarttwin-error')
 
     <div class="w-full flex justify-center">
-        <div class="tile max-w-2xl text-center">
+        <div class="tile tile-white max-w-2xl text-center">
             <h3 class="tile-heading">
                 @lang('cooperation/frontend/tool.my-plan.label')
             </h3>
@@ -27,7 +27,7 @@
                       target="_blank" rel="noopener"
                       class="tile-action">
                     @csrf
-                    <button type="submit" class="btn btn-blue">
+                    <button type="submit" class="btn btn-purple">
                         @lang('cooperation/frontend/tool.my-plan.smarttwin.button')
                     </button>
                 </form>

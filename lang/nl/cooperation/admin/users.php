@@ -17,9 +17,9 @@ return [
     ],
     'create' => [
         'form' => [
-            'no-building' => 'De gebruiker met dit e-mailadres is al actief bij deze coöperatie!',
-            'already-member' => 'De gebruiker met dit e-mailadres is al actief bij deze coöperatie!',
-            'e-mail-exists' => 'Er is al een account met dit e-mailadres. Indien u doorgaat wordt dit account aan uw cooperatie gekoppeld met de rollen die u opgeeft.',
+            'no-building' => 'Er is al een account met dit e-mailadres in jouw omgeving geregistreerd. Gebruik een ander e-mailadres.',
+            'already-member' => 'Er is al een account met dit e-mailadres in jouw omgeving geregistreerd. Gebruik een ander e-mailadres.',
+            'e-mail-exists' => 'Er is al een account met dit e-mailadres in een andere Hoomdossier omgeving geregistreerd. Gebruik een ander e-mailadres.',
             'first-name' => 'Voornaam',
             'last-name' => 'Achternaam',
             'roles' => 'Rol toewijzen aan gebruiker',

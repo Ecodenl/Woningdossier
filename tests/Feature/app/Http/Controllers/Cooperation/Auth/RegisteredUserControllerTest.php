@@ -171,6 +171,37 @@ final class RegisteredUserControllerTest extends TestCase
         ]);
     }
 
+    public function test_an_account_of_another_cooperation_cannot_register(): void
+    {
+        $otherCooperation = Cooperation::factory()->create(['smarttwin_enabled' => false]);
+        $this->formData['password_confirmation'] = $this->formData['password'];
+        $this->post(route('cooperation.register.store', ['cooperation' => $otherCooperation]), $this->formData)
+            ->assertSessionHasNoErrors();
+        $this->app['auth']->guard()->logout();
+
+        $cooperation = Cooperation::factory()->create(['smarttwin_enabled' => false]);
+        $this->post(route('cooperation.register.store', compact('cooperation')), $this->formData)
+            ->assertSessionHasErrors([
+                'email' => __('validation.custom-rules.account-email.other-cooperation'),
+            ]);
+
+        $account = Account::where('email', $this->formData['email'])->first();
+        $this->assertFalse($account->isAssociatedWith($cooperation));
+        $this->assertCount(1, $account->users()->forAllCooperations()->get());
+    }
+
+    public function test_register_page_stops_an_account_of_another_cooperation(): void
+    {
+        $this->withoutVite();
+        $cooperation = Cooperation::factory()->create(['smarttwin_enabled' => false]);
+
+        $this->get(route('cooperation.register', compact('cooperation')))
+            ->assertOk()
+            ->assertSee('<p class="text-red w-full text-left" x-show="emailExists" x-cloak>', false)
+            ->assertSee(__('auth.register.form.email-exists'))
+            ->assertSee('x-bind:disabled="submitted || alreadyMember || emailExists || (! allowAccess && ! noBuilding)"', false);
+    }
+
     private function smartTwinCooperation(): Cooperation
     {
         config()->set('hoomdossier.services.smarttwin.enabled', true);

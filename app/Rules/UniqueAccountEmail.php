@@ -8,8 +8,8 @@ use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 
 /**
- * An e-mail address that no account has yet. Adding a user (admin form and API registration) no longer
- * links an existing account to another cooperation, so the message tells in which environment the account is.
+ * An e-mail address that no account has yet. Adding a user (admin form, API and the registration page) no
+ * longer links an existing account to another cooperation, so the message tells in which environment it is.
  */
 class UniqueAccountEmail implements ValidationRule
 {

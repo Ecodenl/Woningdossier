@@ -38,7 +38,8 @@
                     <p class="text-blue-800 w-full text-left" x-show="noBuilding" x-cloak>
                         @lang('auth.register.form.no-building')
                     </p>
-                    <p class="text-blue-800 w-full text-left" x-show="emailExists" x-cloak>
+                    {{-- An account of another cooperation is not linked to this one; see CreateNewUser. --}}
+                    <p class="text-red w-full text-left" x-show="emailExists" x-cloak>
                         @lang('auth.register.form.email-exists')
                     </p>
                 @endcomponent
@@ -46,7 +47,7 @@
                     'withInputSource' => false,
                     'class' => 'w-full -mt-5 lg:w-1/2 lg:pr-3',
                     'inputName' => 'first_name',
-                    'attr' => 'x-show="! alreadyMember && ! noBuilding"',
+                    'attr' => 'x-show="! alreadyMember && ! emailExists && ! noBuilding"',
                 ])
                     <input class="form-input" type="text" name="first_name" value="{{ old('first_name') }}"
                            placeholder="@lang('auth.register.form.first-name')">
@@ -55,14 +56,14 @@
                     'withInputSource' => false,
                     'class' => 'w-full -mt-5 lg:w-1/2 lg:pl-3',
                     'inputName' => 'last_name',
-                    'attr' => 'x-show="! alreadyMember && ! noBuilding"',
+                    'attr' => 'x-show="! alreadyMember && ! emailExists && ! noBuilding"',
                 ])
                     <input class="form-input" type="text" name="last_name" value="{{ old('last_name') }}"
                            placeholder="@lang('auth.register.form.last-name')">
                 @endcomponent
 
                 @include('cooperation.layouts.address', [
-                    'attr' => 'x-show="! alreadyMember"',
+                    'attr' => 'x-show="! alreadyMember && ! emailExists"',
                     'withLabels' => false,
                 ])
 
@@ -70,7 +71,7 @@
                     'withInputSource' => false,
                     'class' => 'w-full -mt-5',
                     'inputName' => 'phone_number',
-                    'attr' => 'x-show="! alreadyMember && ! noBuilding"',
+                    'attr' => 'x-show="! alreadyMember && ! emailExists && ! noBuilding"',
                 ])
                     <input class="form-input" type="text" name="phone_number" value="{{ old('phone_number') }}"
                            placeholder="@lang('auth.register.form.phone-number')">
@@ -79,7 +80,7 @@
                 {{-- Shown with the address: a member without a building only adds one. --}}
                 @if(\App\Services\SmartTwin\RegistrationQuestions::askedFor($cooperation))
                     @include('cooperation.layouts.registration-questions', [
-                        'attr' => 'x-show="! alreadyMember"',
+                        'attr' => 'x-show="! alreadyMember && ! emailExists"',
                     ])
                 @endif
                 <div class="flex w-full flex-col" x-show="! alreadyMember && ! emailExists && ! noBuilding">
@@ -118,7 +119,7 @@
                     'withInputSource' => false,
                     'class' => 'w-full -mt-5',
                     'inputName' => 'allow_access',
-                    'attr' => 'x-show="! alreadyMember && ! noBuilding"',
+                    'attr' => 'x-show="! alreadyMember && ! emailExists && ! noBuilding"',
                 ])
                     <div class="checkbox-wrapper mb-1">
                         <input id="allow-access" name="allow_access" type="checkbox" value="1" x-model="allowAccess">
@@ -134,7 +135,7 @@
 
                 {{-- When clicking the button, we disable it. We don't have to do anything fancy, since it won't have pointer events when disabled --}}
                 <button class="btn btn-purple w-full mt-3" type="submit" x-on:click="setTimeout(() => {submitted = true;});"
-                        x-bind:disabled="submitted || alreadyMember || (! allowAccess && ! noBuilding)">
+                        x-bind:disabled="submitted || alreadyMember || emailExists || (! allowAccess && ! noBuilding)">
                     @lang('auth.register.form.submit')
                 </button>
             </form>

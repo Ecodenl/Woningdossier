@@ -1,7 +1,7 @@
 {{-- $show, $scan and $canHandOff come from the SmartTwinCoachNoticeComposer, bound to this view in the ViewServiceProvider. --}}
 @if($show)
     <div class="w-full px-5 xl:px-20">
-        @component('cooperation.layouts.components.alert', ['color' => 'blue', 'withBackground' => true, 'dismissible' => false])
+        @component('cooperation.layouts.components.alert', ['type' => 'warning', 'withBackground' => true, 'dismissible' => false])
             <p>@lang('cooperation/frontend/tool.my-plan.coach-notice.text')</p>
             <div class="flex flex-row flex-wrap gap-2 my-3">
                 <a href="{{ route('cooperation.frontend.tool.simple-scan.my-plan.house-data', compact('cooperation', 'scan')) }}"

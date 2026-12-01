@@ -135,7 +135,9 @@ final class SmartTwinCoachNoticeTest extends TestCase
             // @lang does not escape, so neither are the quotes in the text.
             ->assertSee(__('cooperation/frontend/tool.my-plan.coach-notice.text'), false)
             ->assertSee(__('cooperation/frontend/tool.my-plan.coach-notice.warning'))
-            ->assertSee('href="' . $houseDataUrl . '"', false);
+            ->assertSee('href="' . $houseDataUrl . '"', false)
+            // A warning (orange), not a general notice.
+            ->assertSeeInOrder(['alert alert-warning', __('cooperation/frontend/tool.my-plan.coach-notice.text')], false);
     }
 
     public function test_not_on_the_other_pages_of_the_quick_scan(): void

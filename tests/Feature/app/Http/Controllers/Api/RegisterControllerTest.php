@@ -161,7 +161,7 @@ final class RegisterControllerTest extends TestCase
         $response->assertOk();
     }
 
-    public function test_existing_account_will_register_user_on_other_cooperation(): void
+    public function test_existing_account_is_not_registered_on_other_cooperation(): void
     {
         foreach ($this->formData as $country => $formData) {
             /** @var Client $client */
@@ -176,23 +176,40 @@ final class RegisterControllerTest extends TestCase
 
             $response->assertStatus(201);
 
-            // now we do it again, this time it should create another user for the existing account. But for another cooperation.
-            $cooperation = Cooperation::factory()->create(['country' => $country, 'slug' => "meteropnull-{$country}"]);
-            $response = $this->post(route('api.v1.cooperation.register.store', compact('cooperation')),
+            // The same e-mail address on another cooperation is refused: the account is not linked to it.
+            $otherCooperation = Cooperation::factory()->create(['country' => $country, 'slug' => "meteropnull-{$country}"]);
+            $response = $this->post(route('api.v1.cooperation.register.store', ['cooperation' => $otherCooperation]),
                 $formData);
 
-            $response->assertStatus(201);
+            $response->assertStatus(422);
+            $response->assertJsonValidationErrors([
+                'email' => __('validation.custom-rules.account-email.other-cooperation'),
+            ], null);
 
+            $account = DB::table('accounts')->where('email', $formData['email'])->first();
+            $this->assertCount(1, DB::table('users')->where('account_id', $account->id)->get());
+            $this->assertCount(0, $otherCooperation->users);
+        }
+    }
 
-            // there should be 1 account for this email, with 2 users.
-            $accounts = DB::table('accounts')->where('email', $formData['email'])->get();
-            $this->assertTrue($accounts->count() === 1);
+    public function test_existing_account_is_not_registered_twice_on_same_cooperation(): void
+    {
+        foreach ($this->formData as $country => $formData) {
+            /** @var Client $client */
+            $client = Client::factory()->create();
 
-            // we already asserted there is only 1 account, so we can safely retrieve the first one.
-            // now make sure there are 2 users for 1 account.
-            $account = $accounts->first();
-            $this->assertCount(2, DB::table('users')->where('account_id', $account->id)->get());
-            $this->assertDatabaseHas('accounts', ['email' => $formData['email']]);
+            Sanctum::actingAs($client, ['*']);
+
+            $cooperation = Cooperation::factory()->create(['country' => $country, 'slug' => "groen-is-gras-{$country}"]);
+            $this->post(route('api.v1.cooperation.register.store', compact('cooperation')), $formData)
+                ->assertStatus(201);
+
+            $response = $this->post(route('api.v1.cooperation.register.store', compact('cooperation')), $formData);
+
+            $response->assertStatus(422);
+            $response->assertJsonValidationErrors([
+                'email' => __('validation.custom-rules.account-email.own-cooperation'),
+            ], null);
         }
     }
 

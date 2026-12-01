@@ -79,7 +79,7 @@
                       action="{{ route('cooperation.frontend.tool.simple-scan.my-plan.smarttwin', compact('cooperation', 'scan')) }}"
                       target="_blank" rel="noopener">
                     @csrf
-                    <button type="submit" class="btn btn-green">
+                    <button type="submit" class="btn btn-purple">
                         @lang('cooperation/frontend/tool.my-plan.smarttwin.button')
                     </button>
                 </form>

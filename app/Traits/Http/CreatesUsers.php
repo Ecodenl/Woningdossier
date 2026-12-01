@@ -4,7 +4,6 @@ namespace App\Traits\Http;
 
 use App\Events\ParticipantAddedEvent;
 use App\Events\UserAllowedAccessToHisBuilding;
-use App\Events\UserAssociatedWithOtherCooperation;
 use App\Helpers\Hoomdossier;
 use App\Helpers\ScanAvailabilityHelper;
 use App\Helpers\SmallMeasuresSettingHelper;
@@ -93,15 +92,9 @@ trait CreatesUsers
             ParticipantAddedEvent::dispatch($coach, $building, $request->user(), $cooperation);
         }
 
-        // if the account is recently created we have to send a confirmation mail
-        // else we send a notification to the user he is associated with a new cooperation
-        if ($account->wasRecentlyCreated) {
-            // and send the account confirmation mail.
-            $this->sendAccountConfirmationMail($cooperation, $account, $user);
-            $account->markEmailAsVerified();
-        } else {
-            UserAssociatedWithOtherCooperation::dispatch($cooperation, $user);
-        }
+        // The account is always new: UserFormRequest refuses an e-mail address that already has an account.
+        $this->sendAccountConfirmationMail($cooperation, $account, $user);
+        $account->markEmailAsVerified();
     }
 
     /**

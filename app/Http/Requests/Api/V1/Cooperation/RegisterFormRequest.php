@@ -6,7 +6,6 @@ use App\Helpers\RoleHelper;
 use App\Helpers\ScanAvailabilityHelper;
 use App\Helpers\ToolQuestionHelper;
 use App\Http\Requests\Api\ApiRequest;
-use App\Models\Account;
 use App\Models\Cooperation;
 use App\Models\Scan;
 use App\Models\ToolQuestion;
@@ -14,6 +13,7 @@ use App\Rules\HouseNumber;
 use App\Rules\HouseNumberExtension;
 use App\Rules\PhoneNumber;
 use App\Rules\PostalCode;
+use App\Rules\UniqueAccountEmail;
 use App\Services\CooperationScanService;
 use App\Services\SmartTwin\RegistrationQuestions;
 use Illuminate\Support\Facades\DB;
@@ -53,7 +53,7 @@ class RegisterFormRequest extends ApiRequest
         $country = $this->cooperation->country;
 
         $rules = [
-            'email' => 'required|string|email|max:255|unique:accounts',
+            'email' => ['required', 'string', 'email', 'max:255', new UniqueAccountEmail($this->cooperation)],
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
             'postal_code' => ['required', new PostalCode($country)],
@@ -72,14 +72,6 @@ class RegisterFormRequest extends ApiRequest
             'scans.type' => ['nullable', 'string', Rule::in(array_keys(CooperationScanService::translationMap()))],
             'scans.small_measures_enabled' => ['nullable', 'boolean'],
         ];
-
-        // try to get the account
-        $account = Account::where('email', $this->get('email'))->first();
-        // if the account exists but the user is not associated with the current cooperation
-        // then we unset the email and password rule because we dont need to validate them, we handle them in the controller
-        if ($account instanceof Account && ! $account->isAssociatedWith($this->cooperation)) {
-            unset($rules['email']);
-        }
 
         // Optional here, also in a cooperation with SmartTwin: requiring them would break existing calls. Their
         // own validation would let the short of any question's option through, so they get their options instead.

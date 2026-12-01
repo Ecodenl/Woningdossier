@@ -155,6 +155,58 @@ final class UserControllerTest extends TestCase
             ->assertSessionHasErrors(['tool_questions.building-contract-type', 'tool_questions.monument']);
     }
 
+    public function test_store_refuses_an_account_of_another_cooperation(): void
+    {
+        $otherCooperation = Cooperation::factory()->create(['smarttwin_enabled' => false])->fresh();
+        $existing = $this->actAsCooperationAdmin($otherCooperation);
+
+        $cooperation = Cooperation::factory()->create(['smarttwin_enabled' => false])->fresh();
+        $this->actAsCooperationAdmin($cooperation);
+        $this->formData['accounts']['email'] = $existing->account->email;
+
+        $this->post(route('cooperation.admin.users.store', compact('cooperation')), $this->formData)
+            ->assertSessionHasErrors([
+                'accounts.email' => __('validation.custom-rules.account-email.other-cooperation'),
+            ]);
+
+        $this->assertFalse($existing->account->fresh()->isAssociatedWith($cooperation));
+        Mail::assertNothingSent();
+    }
+
+    public function test_store_refuses_an_account_of_the_same_cooperation(): void
+    {
+        $cooperation = Cooperation::factory()->create(['smarttwin_enabled' => false])->fresh();
+        $admin = $this->actAsCooperationAdmin($cooperation);
+        $this->formData['accounts']['email'] = $admin->account->email;
+
+        $this->post(route('cooperation.admin.users.store', compact('cooperation')), $this->formData)
+            ->assertSessionHasErrors([
+                'accounts.email' => __('validation.custom-rules.account-email.own-cooperation'),
+            ]);
+
+        $this->assertCount(1, $admin->account->users()->forAllCooperations()->get());
+    }
+
+    /**
+     * An existing e-mail address is an error (red) and stops the form; an existing address only a warning.
+     */
+    public function test_create_page_shows_existing_email_as_error_and_existing_address_as_warning(): void
+    {
+        $cooperation = Cooperation::factory()->create(['smarttwin_enabled' => false])->fresh();
+        $this->actAsCooperationAdmin($cooperation);
+
+        $this->get(route('cooperation.admin.users.create', compact('cooperation')))
+            ->assertOk()
+            ->assertSee('<p class="text-red w-full text-left mb-2" x-show="alreadyMember" x-cloak>', false)
+            ->assertSee('<p class="text-red w-full text-left mb-2" x-show="noBuilding" x-cloak>', false)
+            ->assertSee('<p class="text-red w-full text-left mb-2" x-show="emailExists" x-cloak>', false)
+            ->assertSee(__('cooperation/admin/users.create.form.already-member'))
+            ->assertSee(__('cooperation/admin/users.create.form.e-mail-exists'))
+            ->assertSee('x-bind:disabled="submitted || alreadyMember || noBuilding || emailExists"', false)
+            ->assertSee('alert alert-warning', false)
+            ->assertDontSee('alert alert-info', false);
+    }
+
     private function smartTwinCooperation(): Cooperation
     {
         config()->set('hoomdossier.services.smarttwin.enabled', true);

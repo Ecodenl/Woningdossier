@@ -147,6 +147,12 @@ final class MyPlanControllerTest extends TestCase
 
         $response->assertOk();
         $response->assertSee(__('cooperation/frontend/tool.my-plan.smarttwin.button'), false);
+        // White like a general notice, the button purple like the other buttons of the tool.
+        $response->assertSee('<div class="tile tile-white max-w-2xl text-center">', false);
+        $response->assertSeeInOrder([
+            '<button type="submit" class="btn btn-purple">',
+            __('cooperation/frontend/tool.my-plan.smarttwin.button'),
+        ], false);
     }
 
     public function test_an_empty_woonplan_shows_why_the_hand_off_failed(): void
@@ -572,6 +578,10 @@ final class MyPlanControllerTest extends TestCase
 
         $response->assertOk();
         $response->assertSee(__('cooperation/frontend/tool.my-plan.smarttwin.report-first.title'), false);
+        $response->assertSeeInOrder([
+            '<button type="submit" class="btn btn-purple">',
+            __('cooperation/frontend/tool.my-plan.smarttwin.button'),
+        ], false);
     }
 
     public function test_no_report_is_advised_once_smart_twin_advised(): void
@@ -650,6 +660,7 @@ final class MyPlanControllerTest extends TestCase
 
         $response->assertOk();
         $response->assertSee(__('cooperation/frontend/tool.my-plan.awaiting-advice.body'), false);
+        $response->assertSee('<div class="tile tile-white max-w-2xl text-center">', false);
         $response->assertDontSee(__('cooperation/frontend/tool.my-plan.smarttwin.button'), false);
     }
 }

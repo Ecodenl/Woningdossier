@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Events\UserAllowedAccessToHisBuilding;
-use App\Events\UserAssociatedWithOtherCooperation;
 use App\Helpers\RoleHelper;
 use App\Helpers\ScanAvailabilityHelper;
 use App\Helpers\SmallMeasuresSettingHelper;
@@ -63,7 +62,7 @@ class RegisterController extends Controller
      *      ),
      *      @OA\Response(
      *          response=422,
-     *          description="Error: Unprocessable Entity"
+     *          description="Error: Unprocessable Entity. Also when an account with the e-mail address already exists, in this or another cooperation: an existing account is not linked to another cooperation."
      *      ),
      * )
      */
@@ -103,15 +102,9 @@ class RegisterController extends Controller
         $user = UserService::register($cooperation, $roles, $requestData);
         $account = $user->account;
 
-        // if the account is recently created we have to send a confirmation mail
-        // else we send a notification to the user he is associated with a new cooperation
-        if ($account->wasRecentlyCreated) {
-            // and send the account confirmation mail.
-            $this->sendAccountConfirmationMail($cooperation, $account);
-            $account->markEmailAsVerified();
-        } else {
-            UserAssociatedWithOtherCooperation::dispatch($cooperation, $user);
-        }
+        // The account is always new: RegisterFormRequest refuses an e-mail address that already has an account.
+        $this->sendAccountConfirmationMail($cooperation, $account);
+        $account->markEmailAsVerified();
 
         // At this point, a user can't register without accepting the privacy terms.
         UserAllowedAccessToHisBuilding::dispatch($user, $user->building);

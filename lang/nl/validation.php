@@ -205,6 +205,12 @@ return [
         'max-filename-length' => 'De bestandsnaam van :attribute mag niet langer zijn dan :length karakters.',
         'rule-unique' => ':Attribute bestaat al.',
 
+        // Adding a user: an existing account is never linked to another cooperation (UniqueAccountEmail).
+        'account-email' => [
+            'own-cooperation' => 'Er is al een account met dit e-mailadres in jouw omgeving geregistreerd. Gebruik een ander e-mailadres.',
+            'other-cooperation' => 'Er is al een account met dit e-mailadres in een andere Hoomdossier omgeving geregistreerd. Gebruik een ander e-mailadres.',
+        ],
+
         'municipalities' => [
             'already-coupled' => ':Attribute is al gekoppeld aan een gemeente!',
         ],

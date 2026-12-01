@@ -26,8 +26,14 @@
     @apply lg:flex-1;
 }
 
+/* The dashboard tiles are light blue; tile-white is the white of a general alert (alert-info), for a
+   tile on its own such as the woonplan before the resident went to SmartTwin. */
 .tile {
     @apply w-full bg-blue-100 border border-solid border-blue-500 border-opacity-25 rounded-2xl p-6;
+}
+
+.tile-white {
+    @apply bg-white border-alert-info-border border-opacity-100;
 }
 
 .tile-heading {

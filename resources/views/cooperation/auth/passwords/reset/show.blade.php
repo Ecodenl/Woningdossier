@@ -5,11 +5,11 @@
         <div class="bg-white rounded-3xl p-20 text-center space-y-10">
             @include('cooperation.frontend.layouts.parts.logo')
             <h1 class="heading-1">
-                @lang('auth.reset.form.header')
+                {{ __('auth.reset.form.header') }}
             </h1>
-            @if(session('token_invalid'))
+            @session('token_invalid')
                 @component('cooperation.layouts.components.alert', ['color' => 'red'])
-                    {!! session('token_invalid') !!}
+                    {!! $value !!}
                 @endcomponent
             @else
                 <form class="w-full flex flex-wrap justify-center" method="POST"
@@ -24,7 +24,7 @@
                     ])
                         <input class="form-input" type="text" name="email" id="email"
                                value="{{ old('email', request()->input('email')) }}"
-                               placeholder="@lang('auth.register.form.email')">
+                               placeholder="{{ __('auth.register.form.email') }}">
                         <i class="icon-sm icon-mail-green absolute right-6 top-5/20"></i>
                     @endcomponent
                     @component('cooperation.frontend.layouts.components.form-group', [
@@ -35,7 +35,7 @@
                     ])
                         <div class="flex w-full" x-data="{showPass: false}">
                             <input class="form-input" type="password" name="password" id="password"
-                                   placeholder="@lang('auth.register.form.new-password')" x-ref="password-input">
+                                   placeholder="{{ __('auth.register.form.new-password') }}" x-ref="password-input">
                             <i class="icon-sm icon-show absolute right-6 top-5/20 cursor-pointer" x-show="showPass === false"
                                x-on:click="showPass = true; $refs['password-input'].type = 'text'"></i>
                             <i class="icon-sm icon-hide absolute right-6 top-5/20 cursor-pointer" x-show="showPass === true"
@@ -49,25 +49,25 @@
                         'id' => 'password-confirmation',
                     ])
                         <input class="form-input" type="password" name="password_confirmation" id="password-confirmation"
-                               placeholder="@lang('auth.register.form.new-password-confirmation')">
+                               placeholder="{{ __('auth.register.form.new-password-confirmation') }}">
                     @endcomponent
                     <button class="btn btn-purple w-full mt-6">
-                        @lang('auth.reset.form.set-password')
+                        {{ __('auth.reset.form.set-password') }}
                     </button>
                 </form>
-            @endif
+            @endsession
             <p>
                 <a href="{{ route('cooperation.auth.login') }}">
-                    @lang('auth.login.form.header')
+                    {{ __('auth.login.form.header') }}
                 </a>
                 <br>
                 <a href="{{ route('cooperation.auth.password.request.index') }}">
-                    @lang('auth.reset.request-new-link')
+                    {{ __('auth.reset.request-new-link') }}
                 </a>
                 <br><br>
-                @lang('auth.login.no-account')
+                {{ __('auth.login.no-account') }}
                 <a href="{{ CooperationSettingHelper::getSettingValue($cooperation, CooperationSettingHelper::SHORT_REGISTER_URL, route('cooperation.register')) }}">
-                    @lang('auth.register.form.header')
+                    {{ __('auth.register.form.header') }}
                 </a>
             </p>
         </div>

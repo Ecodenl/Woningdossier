@@ -8,10 +8,10 @@
         <table id="table" class="table fancy-table">
             <thead>
                 <tr>
-                    <th>@lang('cooperation/admin/cooperation/cooperation-admin/questionnaires.index.table.columns.questionnaire-name')</th>
-                    <th>@lang('cooperation/admin/cooperation/cooperation-admin/questionnaires.index.table.columns.step')</th>
-                    <th>@lang('cooperation/admin/cooperation/cooperation-admin/questionnaires.index.table.columns.active')</th>
-                    <th>@lang('cooperation/admin/cooperation/cooperation-admin/questionnaires.index.table.columns.actions')</th>
+                    <th>{{ __('cooperation/admin/cooperation/cooperation-admin/questionnaires.index.table.columns.questionnaire-name') }}</th>
+                    <th>{{ __('cooperation/admin/cooperation/cooperation-admin/questionnaires.index.table.columns.step') }}</th>
+                    <th>{{ __('cooperation/admin/cooperation/cooperation-admin/questionnaires.index.table.columns.active') }}</th>
+                    <th>{{ __('cooperation/admin/cooperation/cooperation-admin/questionnaires.index.table.columns.actions') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -33,13 +33,13 @@
                         <td>
                             <a class="btn btn-blue mb-2 mr-2"
                                href="{{route('cooperation.admin.cooperation.questionnaires.edit', compact('questionnaire'))}}">
-                                @lang('cooperation/admin/cooperation/cooperation-admin/questionnaires.index.table.columns.edit')
+                                {{ __('cooperation/admin/cooperation/cooperation-admin/questionnaires.index.table.columns.edit') }}
                             </a>
 
                             @can('delete', $questionnaire)
                                 <button data-questionnaire-id="{{$questionnaire->id}}" type="button"
                                         class="destroy btn btn-red">
-                                    @lang('cooperation/admin/cooperation/cooperation-admin/questionnaires.index.table.columns.destroy')
+                                    {{ __('cooperation/admin/cooperation/cooperation-admin/questionnaires.index.table.columns.destroy') }}
                                 </button>
                             @endcan
                         </td>
@@ -70,7 +70,7 @@
         });
 
         document.on('click', '.destroy', function (event) {
-            if (this.classList.contains('destroy') && confirm('@lang('cooperation/admin/cooperation/cooperation-admin/questionnaires.destroy.are-you-sure')')) {
+            if (this.classList.contains('destroy') && confirm('{{ __('cooperation/admin/cooperation/cooperation-admin/questionnaires.destroy.are-you-sure') }}')) {
                 fetch(destroyQuestionnaireRoute.replace(':questionnaire-id', $(this).data('questionnaire-id')), {
                     method: "DELETE",
                     headers: {

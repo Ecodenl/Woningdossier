@@ -72,7 +72,7 @@
                     const currentOptions = Array.from(this.selectedOptions).map((option) => option.value);
                     currentRoles.forEach((value) => removedOption = ! removedOption && ! currentOptions.includes(value) ? value : removedOption);
 
-                    if (confirm('@lang('woningdossier.cooperation.admin.users.show.remove-role')')) {
+                    if (confirm('{{ __('woningdossier.cooperation.admin.users.show.remove-role') }}')) {
                         performFetch('{{ route('cooperation.admin.roles.remove-role') }}', {
                             role_id: removedOption,
                             user_id: userId,
@@ -85,7 +85,7 @@
                     let newOption = null;
                     Array.from(this.selectedOptions).forEach((option) => newOption = ! newOption && ! currentRoles.includes(option.value) ? option.value : newOption);
 
-                    if (confirm('@lang('woningdossier.cooperation.admin.users.show.give-role')')) {
+                    if (confirm('{{ __('woningdossier.cooperation.admin.users.show.give-role') }}')) {
                         performFetch('{{ route('cooperation.admin.roles.assign-role') }}', {
                             role_id: newOption,
                             user_id: userId,

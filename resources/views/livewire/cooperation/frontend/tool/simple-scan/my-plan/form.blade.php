@@ -7,21 +7,21 @@
         <div class="flex flex-wrap items-center justify-between">
             <div class="flex items-center">
                 <h5 class="heading-5">
-                    @lang("cooperation/frontend/tool.my-plan.categories." . \App\Services\UserActionPlanAdviceService::CATEGORY_COMPLETE)
+                    {{ __("cooperation/frontend/tool.my-plan.categories." . \App\Services\UserActionPlanAdviceService::CATEGORY_COMPLETE) }}
                 </h5>
             </div>
         </div>
         <div class="flex flex-wrap items-center justify-between">
             <div class="flex items-center">
                 <h5 class="heading-5">
-                    @lang("cooperation/frontend/tool.my-plan.categories." . \App\Services\UserActionPlanAdviceService::CATEGORY_TO_DO)
+                    {{ __("cooperation/frontend/tool.my-plan.categories." . \App\Services\UserActionPlanAdviceService::CATEGORY_TO_DO) }}
                 </h5>
             </div>
         </div>
         <div class="flex flex-wrap items-center justify-between">
             <div class="flex items-center">
                 <h5 class="heading-5">
-                    @lang("cooperation/frontend/tool.my-plan.categories." . \App\Services\UserActionPlanAdviceService::CATEGORY_LATER)
+                    {{ __("cooperation/frontend/tool.my-plan.categories." . \App\Services\UserActionPlanAdviceService::CATEGORY_LATER) }}
                 </h5>
             </div>
         </div>
@@ -64,7 +64,7 @@
                                     <p>
                                         {{-- This also triggers if both values are 0 --}}
                                         @if(empty($card['costs']['from']) && empty($card['costs']['to']))
-                                            @lang('cooperation/frontend/tool.my-plan.cards.see-info')
+                                            {{ __('cooperation/frontend/tool.my-plan.cards.see-info') }}
                                         @else
                                             {{ \App\Helpers\NumberFormatter::range($card['costs']['from'], $card['costs']['to'], 0, ' - ', '€ ') }}
                                         @endif
@@ -79,9 +79,9 @@
                                            class="in-text w-fit" draggable="false">
                                             <div class="h-4 rounded-lg text-xs relative text-green p bg-green bg-opacity-10 flex items-center px-2">
                                                 @if($card['has_user_costs'])
-                                                    @lang('cooperation/frontend/tool.my-plan.cards.regulations.after-subsidy-cut')
+                                                    {{ __('cooperation/frontend/tool.my-plan.cards.regulations.after-subsidy-cut') }}
                                                 @else
-                                                    @lang('cooperation/frontend/tool.my-plan.cards.regulations.subsidy-available')
+                                                    {{ __('cooperation/frontend/tool.my-plan.cards.regulations.subsidy-available') }}
                                                 @endif
                                             </div>
                                         </a>
@@ -89,7 +89,7 @@
                                         <a href="{{ route('cooperation.frontend.tool.simple-scan.my-regulations.index', compact('cooperation', 'scan')) . "?tab=" . \App\Services\Verbeterjehuis\RegulationService::LOAN }}"
                                            class="in-text w-fit" draggable="false">
                                             <div class="h-4 rounded-lg text-xs relative text-orange p bg-red bg-opacity-10 flex items-center px-2">
-                                                @lang('cooperation/frontend/tool.my-plan.cards.regulations.loan-available')
+                                                {{ __('cooperation/frontend/tool.my-plan.cards.regulations.loan-available') }}
                                             </div>
                                         </a>
                                     @endif
@@ -116,7 +116,7 @@
                 {{-- White space --}}
             </div>
             <div class="w-full flex flex-row flex-wrap justify-center items-center">
-                <i class="w-20 h-20 p-4 icon-ventilation-fan mx-4 animate-spin-slow @if(empty($notifications)) hidden @endif"
+                <i class="w-20 h-20 p-4 icon-ventilation-fan mx-4 animate-spin-slow @empty($notifications) hidden @endempty"
                    @if(! empty($notifications)) wire:poll.1s="checkNotifications" @endif></i>
                 @if(! $scan->isLiteScan() || ! \App\Helpers\Arr::isWholeArrayEmpty($hiddenCards))
                     <div x-data="modal()" class="w-20 h-20 p-4 mx-4 flex items-center justify-center">
@@ -129,20 +129,20 @@
                                     @if(! $disabled && ! \App\Helpers\Arr::isWholeArrayEmpty($hiddenCards))
                                         <button class="btn btn-green flex w-full items-center justify-center" wire:key="trashed-button"
                                                 x-on:click="close(); document.querySelector('#trashed').triggerEvent('open-modal');">
-                                            @lang('cooperation/frontend/tool.my-plan.cards.add-advices.options.trashed.button')
+                                            {{ __('cooperation/frontend/tool.my-plan.cards.add-advices.options.trashed.button') }}
                                         </button>
                                     @endif
                                     @if(! $scan->isLiteScan())
                                         <button class="btn btn-green flex w-full items-center justify-center" wire:key="expert-button"
                                                 x-on:click="close(); document.querySelector('#expert').triggerEvent('open-modal');">
-                                            @lang('cooperation/frontend/tool.my-plan.cards.add-advices.options.expert.button')
+                                            {{ __('cooperation/frontend/tool.my-plan.cards.add-advices.options.expert.button') }}
                                         </button>
                                     @endif
                                     @if(! $disabled && ! $scan->isLiteScan())
                                         @php $lastIndex = array_key_last($customMeasureApplicationsFormData); @endphp
                                         <button class="btn btn-green flex w-full items-center justify-center" wire:key="custom-button"
                                                 x-on:click="close(); document.querySelector('#edit-{{$lastIndex}}').triggerEvent('open-modal');">
-                                            @lang('cooperation/frontend/tool.my-plan.cards.add-advices.options.add.button')
+                                            {{ __('cooperation/frontend/tool.my-plan.cards.add-advices.options.add.button') }}
                                         </button>
                                     @endif
                                 </div>
@@ -165,7 +165,7 @@
                     'id' => 'trashed',
                 ])
                     <p>
-                        @lang('cooperation/frontend/tool.my-plan.cards.add-advices.options.trashed.help')
+                        {{ __('cooperation/frontend/tool.my-plan.cards.add-advices.options.trashed.help') }}
                     </p>
 
                     <div class="w-full h-full rounded-lg mt-4 bg-blue-100 pb-3">
@@ -188,7 +188,7 @@
                                                 <p class="-mt-1">
                                                     {{-- This also triggers if both values are 0 --}}
                                                     @if(empty($card['costs']['from']) && empty($card['costs']['to']))
-                                                        @lang('cooperation/frontend/tool.my-plan.cards.see-info')
+                                                        {{ __('cooperation/frontend/tool.my-plan.cards.see-info') }}
                                                     @else
                                                         {{ \App\Helpers\NumberFormatter::range($card['costs']['from'], $card['costs']['to'], 0, ' - ', '€ ') }}
                                                     @endif
@@ -214,7 +214,7 @@
                     'id' => 'expert',
                 ])
                     <p>
-                        @lang('cooperation/frontend/tool.my-plan.cards.add-advices.options.expert.help')
+                        {{ __('cooperation/frontend/tool.my-plan.cards.add-advices.options.expert.help') }}
                     </p>
 
                     <ul class="mt-4 w-full text-blue text-sm bg-white rounded-lg border border-blue-500 border-opacity-50 divide-y divide-blue-500 py-2 list-none pl-0">
@@ -258,7 +258,7 @@
 {{--                    {{ \App\Helpers\NumberFormatter::prefix(\App\Helpers\NumberFormatter::format($expectedInvestment, 0), '€ ') }}--}}
 {{--                </span>--}}
 {{--                <p class="-mt-2">--}}
-{{--                    @lang('cooperation/frontend/tool.my-plan.cards.investment')--}}
+{{--                    {{ __('cooperation/frontend/tool.my-plan.cards.investment') }}--}}
 {{--                </p>--}}
 {{--            </div>--}}
 {{--        </div>--}}
@@ -271,7 +271,7 @@
 {{--                    {{ \App\Helpers\NumberFormatter::prefix($yearlySavings, '€ ') }}--}}
 {{--                </span>--}}
 {{--                <p class="-mt-2">--}}
-{{--                    @lang('cooperation/frontend/tool.my-plan.cards.savings')--}}
+{{--                    {{ __('cooperation/frontend/tool.my-plan.cards.savings') }}--}}
 {{--                </p>--}}
 {{--            </div>--}}
 {{--        </div>--}}

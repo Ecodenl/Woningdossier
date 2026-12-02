@@ -9,7 +9,7 @@
 
 {{--        <script type="module" nonce="{{ $cspNonce }}">--}}
         <script type="module">
-            @if (Auth::check())
+            @auth
             Raven.showReportDialog({
                 eventId: '{{ Sentry::getLastEventID() }}',
                 // use the public DSN (don't include your secret!)
@@ -27,7 +27,7 @@
                     'visitor': 'true'
                 }
             });
-            @endif
+            @endauth
         </script>
     @endif
 </div>

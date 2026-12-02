@@ -10,13 +10,13 @@
         <div class="w-full space-y-10">
             <div class="flex flex-row flex-wrap w-full border border-solid border-blue-500 border-opacity-50 rounded-lg">
                 <div class="flex flex-row flex-wrap w-full items-center bg-white px-5 h-11 rounded-lg">
-                    @lang('my-account.index.header')
+                    {{ __('my-account.index.header') }}
                 </div>
             </div>
 
             <div class="flex flex-row flex-wrap w-full border border-solid border-blue-500 border-opacity-50 rounded-lg">
                 <div class="flex flex-row flex-wrap w-full items-center bg-white px-5 h-11 rounded-t-lg border-b border-solid border-blue-500 border-opacity-50">
-                    @lang('my-account.2fa.index.title')
+                    {{ __('my-account.2fa.index.title') }}
                 </div>
 
                 @if(session('status') !== 'two-factor-authentication-enabled')
@@ -48,10 +48,10 @@
                                 @endif
                                 <div class="font-semibold text-blue text-md">
                                     <h1 class="heading-3">
-                                        @lang("my-account.2fa.index.alert.{$state}.title")
+                                        {{ __("my-account.2fa.index.alert.{$state}.title") }}
                                     </h1>
                                     <p class="font-semibold text-blue text-sm">
-                                        @lang("my-account.2fa.index.alert.{$state}.text")
+                                        {{ __("my-account.2fa.index.alert.{$state}.text") }}
                                     </p>
                                 </div>
                             </div>
@@ -62,11 +62,11 @@
                                             @method('DELETE')
                                             @csrf
                                             <button class="btn btn-purple" type="submit">
-                                                @lang("my-account.2fa.index.alert.active.button")
+                                                {{ __("my-account.2fa.index.alert.active.button") }}
                                             </button>
                                         </form>
                                     @endcan
-                                    <button x-text="showRecoveryCodes ? '@lang("my-account.2fa.index.recovery-codes.hide")' : '@lang("my-account.2fa.index.recovery-codes.show")'"
+                                    <button x-text="showRecoveryCodes ? '{{ __("my-account.2fa.index.recovery-codes.hide") }}' : '{{ __("my-account.2fa.index.recovery-codes.show") }}'"
                                             x-on:click="showRecoveryCodes = !showRecoveryCodes" class="btn btn-purple"
                                             type="button">
 
@@ -75,7 +75,7 @@
                                     <form action="{{route('cooperation.auth.two-factor.enable')}}" method="POST">
                                         @csrf
                                         <button class="btn btn-purple" type="submit">
-                                            @lang("my-account.2fa.index.alert.inactive.button")
+                                            {{ __("my-account.2fa.index.alert.inactive.button") }}
                                         </button>
                                     </form>
                                 @endif
@@ -88,11 +88,11 @@
                         <div class="w-full flex flex-col justify-center my-5" x-show="showRecoveryCodes">
                             @if (session('status') == 'two-factor-authentication-confirmed')
                             <h5 class="heading-5 text-center">
-                                @lang('my-account.2fa.index.confirmed.enabled')
+                                {{ __('my-account.2fa.index.confirmed.enabled') }}
                             </h5>
                             @endif
                             <h5 class="heading-6 text-center">
-                                @lang('my-account.2fa.index.recovery-codes.label')
+                                {{ __('my-account.2fa.index.recovery-codes.label') }}
                             </h5>
 
                             @include('cooperation.my-account.two-factor-authentication.recovery-code')
@@ -105,7 +105,7 @@
                 @if (session('status') == 'two-factor-authentication-enabled')
                     <div class="grid grid-flow-row auto-rows-max w-full place-items-center gap-y-4 my-2">
                         <h5 class="heading-5">
-                            @lang('my-account.2fa.index.setup.scan')
+                            {{ __('my-account.2fa.index.setup.scan') }}
                         </h5>
                         <div class="justify-center  flex w-full">
                             {!! $account->twoFactorQrCodeSvg();  !!}
@@ -115,14 +115,14 @@
                                 @csrf
                                 <div class="form-group">
                                     <div class="form-header">
-                                        <label for="" class="form-label">@lang('general.2fa-input')</label>
+                                        <label for="" class="form-label">{{ __('general.2fa-input') }}</label>
                                     </div>
                                     <div class="input-group ">
                                         <input class="form-input" name="code" placeholder="" type="text">
                                     </div>
                                 </div>
                                 <button class="w-full btn btn-green" type="submit">
-                                    @lang("general.confirm")
+                                    {{ __("general.confirm") }}
                                 </button>
                             </form>
                         </div>

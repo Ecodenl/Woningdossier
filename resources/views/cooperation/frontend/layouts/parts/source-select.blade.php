@@ -2,12 +2,12 @@
      class="source-select-wrapper" x-on:keyup.escape.window="close()">
     <select class="source-select" x-ref="source-select" x-model="value"
             @if(($disabled ?? false)) disabled @endif style="display: none;">
-        <option value="no-match">@lang('cooperation/frontend/shared.input-sources.view-answers')</option>
-        <option value="null">@lang('cooperation/frontend/shared.input-sources.no-answer')</option>
-        <option value="resident">@lang('cooperation/frontend/shared.input-sources.resident')</option>
-        <option value="coach">@lang('cooperation/frontend/shared.input-sources.coach')</option>
-        <option value="example-building">@lang('cooperation/frontend/shared.input-sources.example-building')</option>
-        <option value="master">@lang('cooperation/frontend/shared.input-sources.master')</option>
+        <option value="no-match">{{ __('cooperation/frontend/shared.input-sources.view-answers') }}</option>
+        <option value="null">{{ __('cooperation/frontend/shared.input-sources.no-answer') }}</option>
+        <option value="resident">{{ __('cooperation/frontend/shared.input-sources.resident') }}</option>
+        <option value="coach">{{ __('cooperation/frontend/shared.input-sources.coach') }}</option>
+        <option value="example-building">{{ __('cooperation/frontend/shared.input-sources.example-building') }}</option>
+        <option value="master">{{ __('cooperation/frontend/shared.input-sources.master') }}</option>
     </select>
 
     <input class="source-select-input select-none" readonly x-ref="source-select-input" x-model="text"

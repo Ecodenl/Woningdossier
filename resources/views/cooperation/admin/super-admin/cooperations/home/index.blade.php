@@ -10,7 +10,7 @@
 
                 <div>
                     <div class="font-bold text-xxl text-right">{{$residentCount}}</div>
-                    <div>@lang('woningdossier.cooperation.admin.super-admin.cooperations.cooperation-to-manage.home.index.resident-count')</div>
+                    <div>{{ __('woningdossier.cooperation.admin.super-admin.cooperations.cooperation-to-manage.home.index.resident-count') }}</div>
                 </div>
             </div>
         </div>
@@ -20,7 +20,7 @@
 
                 <div>
                     <div class="font-bold text-xxl text-right">{{$coachCount}}</div>
-                    <div>@lang('woningdossier.cooperation.admin.super-admin.cooperations.cooperation-to-manage.home.index.coach-count')</div>
+                    <div>{{ __('woningdossier.cooperation.admin.super-admin.cooperations.cooperation-to-manage.home.index.coach-count') }}</div>
                 </div>
             </div>
         </div>
@@ -30,7 +30,7 @@
 
                 <div>
                     <div class="font-bold text-xxl text-right">{{$coordinatorCount}}</div>
-                    <div>@lang('woningdossier.cooperation.admin.super-admin.cooperations.cooperation-to-manage.home.index.coordinator-count')</div>
+                    <div>{{ __('woningdossier.cooperation.admin.super-admin.cooperations.cooperation-to-manage.home.index.coordinator-count') }}</div>
                 </div>
             </div>
         </div>
@@ -50,7 +50,7 @@
                         @can('delete', $cooperationToManage)
                             <div class="w-full flex items-center" x-data="modal">
                                 <button class="btn btn-red" x-on:click="toggle()">
-                                    @lang('woningdossier.cooperation.admin.super-admin.cooperations.index.destroy')
+                                    {{ __('woningdossier.cooperation.admin.super-admin.cooperations.index.destroy') }}
                                 </button>
                                 @component('cooperation.frontend.layouts.components.modal', [
                                     'header' => "Verwijder {$cooperationToManage->name}",
@@ -62,15 +62,15 @@
                                         @method('DELETE')
 
                                         <p class="text-red w-full mb-4">
-                                            @lang('woningdossier.cooperation.admin.super-admin.cooperations.index.modal.text', ['cooperation' => $cooperationToManage->name])
+                                            {{ __('woningdossier.cooperation.admin.super-admin.cooperations.index.modal.text', ['cooperation' => $cooperationToManage->name]) }}
                                         </p>
 
                                         <div class="w-full flex flex-wrap justify-between">
                                             <button type="submit" class="btn btn-red">
-                                                @lang('woningdossier.cooperation.admin.super-admin.cooperations.index.modal.destroy')
+                                                {{ __('woningdossier.cooperation.admin.super-admin.cooperations.index.modal.destroy') }}
                                             </button>
                                             <button type="button" class="btn btn-outline-purple" x-on:click="close()">
-                                                @lang('woningdossier.cooperation.admin.super-admin.cooperations.index.modal.cancel')
+                                                {{ __('woningdossier.cooperation.admin.super-admin.cooperations.index.modal.cancel') }}
                                             </button>
                                         </div>
                                     </form>

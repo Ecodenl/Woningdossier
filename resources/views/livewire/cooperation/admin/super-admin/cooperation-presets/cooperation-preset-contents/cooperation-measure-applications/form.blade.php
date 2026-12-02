@@ -15,7 +15,7 @@
                     {{ $locale }}
                 </div>
                 <input id="{{ "name-{$locale}" }}" class="form-input" type="text" wire:model="content.name.{{$locale}}"
-                       placeholder="@lang('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.form.name.placeholder')">
+                       placeholder="{{ __('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.form.name.placeholder') }}">
             @endcomponent
             @component('cooperation.frontend.layouts.components.form-group', [
                 'withInputSource' => false,
@@ -28,7 +28,7 @@
                     {{ $locale }}
                 </div>
                 <textarea id="{{ "info-{$locale}" }}" class="form-input" type="text" wire:model="content.info.{{$locale}}"
-                          placeholder="@lang('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.form.info.placeholder')"
+                          placeholder="{{ __('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.form.info.placeholder') }}"
                 ></textarea>
             @endcomponent
         @endforeach
@@ -44,10 +44,10 @@
                 <select class="form-input hidden" wire:model="content.relations.mapping.measure_category"
                         id="measure-category">
                     <option value="" disabled selected>
-                        @lang('default.form.dropdown.choose')
+                        {{ __('default.form.dropdown.choose') }}
                     </option>
                     <option value="" class="text-red">
-                        @lang('default.form.dropdown.none')
+                        {{ __('default.form.dropdown.none') }}
                     </option>
                     @foreach($measures as $measure)
                         <option value="{{ $measure->id }}">
@@ -72,7 +72,7 @@
                 <i class="icon-md icon-moneybag"></i>
             </div>
             <input id="costs-from" class="form-input" type="text" wire:model="content.costs.from"
-                   placeholder="@lang('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.form.costs-from.placeholder')">
+                   placeholder="{{ __('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.form.costs-from.placeholder') }}">
         @endcomponent
         @component('cooperation.frontend.layouts.components.form-group', [
             'withInputSource' => false,
@@ -85,7 +85,7 @@
                 <i class="icon-md icon-moneybag"></i>
             </div>
             <input id="costs-to" class="form-input" type="text" wire:model="content.costs.to"
-                   placeholder="@lang('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.form.costs-to.placeholder')">
+                   placeholder="{{ __('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.form.costs-to.placeholder') }}">
         @endcomponent
 
         @component('cooperation.frontend.layouts.components.form-group', [
@@ -99,7 +99,7 @@
                 <i class="icon-md icon-moneybag"></i>
             </div>
             <input id="savings-money" class="form-input" type="text" wire:model="content.savings_money"
-                   placeholder="@lang('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.form.savings.placeholder')">
+                   placeholder="{{ __('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.form.savings.placeholder') }}">
         @endcomponent
 
         <div class="w-full"></div>
@@ -139,7 +139,7 @@
                 <label for="is-extensive-measure">
                     <span class="checkmark"></span>
                     <span>
-                        @lang('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.form.is-extensive-measure.label')
+                        {{ __('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.form.is-extensive-measure.label') }}
                     </span>
                 </label>
             </div>
@@ -147,7 +147,7 @@
 
         <div class="w-full mt-5">
             <button class="btn btn-green flex justify-center items-center" type="submit">
-                @lang('default.buttons.save')
+                {{ __('default.buttons.save') }}
             </button>
         </div>
     </form>

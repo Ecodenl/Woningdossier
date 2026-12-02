@@ -22,7 +22,7 @@
                 </div>
                 <input id="{{ "name-{$locale}" }}" class="form-input" type="text" name="measure_applications[measure_name][{{$locale}}]"
                        value="{{ old("measure_applications.measure_name.{$locale}", $measureApplication->getTranslation('measure_name', $locale))}}"
-                       placeholder="@lang('cooperation/admin/super-admin/measure-applications.form.measure-name.placeholder')">
+                       placeholder="{{ __('cooperation/admin/super-admin/measure-applications.form.measure-name.placeholder') }}">
             @endcomponent
             @component('cooperation.frontend.layouts.components.form-group', [
                 'withInputSource' => false,
@@ -35,7 +35,7 @@
                     {{ $locale }}
                 </div>
                 <textarea id="{{ "info-{$locale}" }}" class="form-input" type="text" name="measure_applications[measure_info][{{$locale}}]"
-                          placeholder="@lang('cooperation/admin/super-admin/measure-applications.form.measure-info.placeholder')"
+                          placeholder="{{ __('cooperation/admin/super-admin/measure-applications.form.measure-info.placeholder') }}"
                 >{{ old("measure_applications.measure_info.{$locale}", $measureApplication->getTranslation('measure_info', $locale))}}</textarea>
             @endcomponent
         @endforeach
@@ -54,7 +54,7 @@
                 <input id="costs-from" type="text" class="form-input"
                        name="measure_applications[cost_range][from]"
                        value="{{ old("measure_applications.cost_range.from", $measureApplication->cost_range['from'] ?? '')}}"
-                       placeholder="@lang('cooperation/admin/super-admin/measure-applications.form.costs-from.placeholder')">
+                       placeholder="{{ __('cooperation/admin/super-admin/measure-applications.form.costs-from.placeholder') }}">
             @endcomponent
             @component('cooperation.frontend.layouts.components.form-group', [
                 'withInputSource' => false,
@@ -69,7 +69,7 @@
                 <input id="costs-to" type="text" class="form-input"
                        name="measure_applications[cost_range][to]"
                        value="{{ old("measure_applications.cost_range.to", $measureApplication->cost_range['to'] ?? '')}}"
-                       placeholder="@lang('cooperation/admin/super-admin/measure-applications.form.costs-to.placeholder')">
+                       placeholder="{{ __('cooperation/admin/super-admin/measure-applications.form.costs-to.placeholder') }}">
             @endcomponent
 
             @component('cooperation.frontend.layouts.components.form-group', [
@@ -83,7 +83,7 @@
                     <i class="icon-md icon-moneybag"></i>
                 </div>
                 <input id="savings-money" class="form-input" type="text" name="measure_applications[savings_money]"
-                       placeholder="@lang('cooperation/admin/super-admin/measure-applications.form.savings.placeholder')"
+                       placeholder="{{ __('cooperation/admin/super-admin/measure-applications.form.savings.placeholder') }}"
                        value="{{ old("measure_applications.savings_money", $measureApplication->savings_money)}}">
             @endcomponent
 
@@ -119,7 +119,7 @@
 
         <div class="w-full mt-5">
             <button class="btn btn-green flex justify-center items-center" type="submit">
-                @lang('cooperation/admin/super-admin/measure-applications.edit.title')
+                {{ __('cooperation/admin/super-admin/measure-applications.edit.title') }}
             </button>
         </div>
     </form>

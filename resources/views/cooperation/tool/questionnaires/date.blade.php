@@ -1,7 +1,7 @@
 {{-- Used in cooperation/frontend/layouts/parts/custom-questionnaire.blade.php --}}
-<?php
-    $value = \App\Helpers\Hoomdossier::getMostCredibleValueFromCollection($question->questionAnswers, 'answer');
-?>
+@php
+    $value = \App\Helpers\Hoomdossier::getMostCredibleValueFromCollection($question->questionAnswers, 'answer')
+@endphp
 <div class="flex flex-row flex-wrap w-full">
     <div class="w-full">
         @component('cooperation.frontend.layouts.components.form-group', [

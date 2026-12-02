@@ -1,4 +1,4 @@
-<?php
+@php
 /**
  * @var
  * Id to trigger a collapsable alert with info about a given section
@@ -8,8 +8,8 @@
 
 // we show the help icon when there is a text available and its not empty
 $hasHelpTranslation = isset($translation) ? \App\Helpers\Translation::hasTranslation($translation . '.help') : false;
-$shouldShowHelpIcon =  $hasHelpTranslation && !empty(__($translation . '.help'));
-?>
+$shouldShowHelpIcon =  $hasHelpTranslation && !empty(__($translation . '.help'))
+@endphp
 
 <div class="section-title" x-data="modal()">
     <h4 class="heading-4" style="margin-left: -5px;">

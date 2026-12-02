@@ -8,8 +8,8 @@
         <table id="table" class="table fancy-table">
             <thead>
                 <tr>
-                    <th>@lang('cooperation/admin/super-admin/clients.column-translations.name')</th>
-                    <th>@lang('cooperation/admin/super-admin/clients.index.table.actions')</th>
+                    <th>{{ __('cooperation/admin/super-admin/clients.column-translations.name') }}</th>
+                    <th>{{ __('cooperation/admin/super-admin/clients.index.table.actions') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -19,11 +19,11 @@
                         <td>
                             <a href="{{route('cooperation.admin.super-admin.clients.edit', compact('cooperation', 'client'))}}"
                                class="btn btn-blue">
-                                @lang('cooperation/admin/super-admin/clients.index.table.edit')
+                                {{ __('cooperation/admin/super-admin/clients.index.table.edit') }}
                             </a>
                             <a href="{{route('cooperation.admin.super-admin.clients.personal-access-tokens.index', compact('cooperation', 'client'))}}"
                                class="btn btn-purple">
-                                @lang('cooperation/admin/super-admin/clients.index.table.api-tokens')
+                                {{ __('cooperation/admin/super-admin/clients.index.table.api-tokens') }}
                             </a>
                             @can('delete', $client)
                                 <form action="{{route('cooperation.admin.super-admin.clients.destroy', compact('client'))}}"
@@ -32,7 +32,7 @@
                                     @method('DELETE')
 
                                     <button class="destroy btn btn-red" type="submit">
-                                        @lang('default.buttons.destroy')
+                                        {{ __('default.buttons.destroy') }}
                                     </button>
                                 </form>
                             @endcan
@@ -66,7 +66,7 @@
         });
 
         document.on('click', '.destroy', function (event) {
-            if (! confirm('@lang('cooperation/admin/super-admin/clients.destroy.warning')')) {
+            if (! confirm('{{ __('cooperation/admin/super-admin/clients.destroy.warning') }}')) {
                 event.preventDefault();
                 return false;
             }

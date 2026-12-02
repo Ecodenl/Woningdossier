@@ -54,7 +54,7 @@
                                 @else
                                     @if(! HoomdossierSession::isUserObserving())
                                         <button class="float-right btn btn-purple submit-main-form">
-                                            @lang('default.buttons.save')
+                                            {{ __('default.buttons.save') }}
                                         </button>
                                     @endif
                                 @endif
@@ -75,7 +75,7 @@
                                         <div class="w-full sm:w-1/2">
                                             <a class="btn btn-green float-left"
                                                href="{{ route('cooperation.frontend.tool.simple-scan.my-plan.index', ['scan' => $quickScan]) }}">
-                                                @lang('default.buttons.cancel')
+                                                {{ __('default.buttons.cancel') }}
                                             </a>
                                         </div>
                                         <div class="w-full sm:w-1/2">
@@ -85,7 +85,7 @@
                                                                                                         :questionnaire="$questionnaire ?? null"/>
                                             @else
                                                 <button class="float-right btn btn-purple submit-main-form">
-                                                    @lang('default.buttons.save')
+                                                    {{ __('default.buttons.save') }}
                                                 </button>
                                             @endif
                                         </div>

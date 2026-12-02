@@ -9,7 +9,7 @@
     <hr class="w-full">
     <div class="w-full flex justify-end mb-4">
         <button class="btn btn-green" wire:click="save()">
-            @lang('default.buttons.save')
+            {{ __('default.buttons.save') }}
         </button>
     </div>
     <div id="questions" class="w-full flex flex-wrap">
@@ -19,7 +19,7 @@
                 {{-- Type title --}}
                 <div class="w-full flex justify-between border-b border-blue/25 px-4 py-2">
                     <h4 class="heading-6">
-                        @lang('cooperation/admin/cooperation/cooperation-admin/questionnaires.edit.types.' . $question['type'])
+                        {{ __('cooperation/admin/cooperation/cooperation-admin/questionnaires.edit.types.' . $question['type']) }}
                     </h4>
                     <div class="flex flex-col items-center">
                         <i class="icon-sm icon-arrow-up clickable @if($order === 0) hidden @endif"
@@ -48,7 +48,7 @@
                 @if(in_array($question['type'], ['select', 'radio', 'checkbox']))
                     <div class="w-full flex flex-wrap p-4 -mt-4">
                         <label class="w-full text-blue text-sm font-bold max-w-15/20">
-                            @lang('cooperation/admin/cooperation/cooperation-admin/questionnaires.form.option.label')
+                            {{ __('cooperation/admin/cooperation/cooperation-admin/questionnaires.form.option.label') }}
                         </label>
                         @error("questions.{$order}.options")
                             <p class="text-red text-sm -mt-3 w-full">
@@ -68,7 +68,7 @@
                                         {{ $locale }}
                                     </div>
                                     <input class="form-input with-append" type="text"
-                                           placeholder="@lang('cooperation/admin/cooperation/cooperation-admin/questionnaires.form.option.placeholder')"
+                                           placeholder="{{ __('cooperation/admin/cooperation/cooperation-admin/questionnaires.form.option.placeholder') }}"
                                            wire:model="{{ "questions.{$order}.options.{$optionOrder}.name.{$locale}" }}">
                                     <div class="input-group-append">
                                         <i class="icon-sm icon-trash-can-red clickable @if($totalOptions <= 1) hidden @endif" wire:click="removeOption('{{ $question['key'] }}', {{ $optionOrder }})"></i>
@@ -131,7 +131,7 @@
                                 'inputName' => "questions.{$order}.validation.min",
                             ])
                                 <input wire:model="{{ "questions.{$order}.validation.min" }}" class="form-input"
-                                       placeholder="@lang("cooperation/admin/cooperation/cooperation-admin/questionnaires.form-builder.extra-fields.min.placeholder")">
+                                       placeholder="{{ __("cooperation/admin/cooperation/cooperation-admin/questionnaires.form-builder.extra-fields.min.placeholder") }}">
                             @endcomponent
                             @component('cooperation.frontend.layouts.components.form-group', [
                                 'withInputSource' => false,
@@ -139,17 +139,17 @@
                                 'inputName' => "questions.{$order}.validation.max",
                             ])
                                 <input wire:model="{{ "questions.{$order}.validation.max" }}" class="form-input"
-                                       placeholder="@lang("cooperation/admin/cooperation/cooperation-admin/questionnaires.form-builder.extra-fields.max.placeholder")">
+                                       placeholder="{{ __("cooperation/admin/cooperation/cooperation-admin/questionnaires.form-builder.extra-fields.max.placeholder") }}">
                             @endcomponent
 
                             <div class="w-full">
                                 <button class="btn btn-outline-red" wire:click="removeValidation('{{ $question['key'] }}')">
-                                    @lang('cooperation/admin/cooperation/cooperation-admin/questionnaires.edit.remove-validation')
+                                    {{ __('cooperation/admin/cooperation/cooperation-admin/questionnaires.edit.remove-validation') }}
                                 </button>
                             </div>
                         @else
                             <button class="btn btn-green" wire:click="addValidation('{{ $question['key'] }}')">
-                                @lang('cooperation/admin/cooperation/cooperation-admin/questionnaires.edit.add-validation')
+                                {{ __('cooperation/admin/cooperation/cooperation-admin/questionnaires.edit.add-validation') }}
                             </button>
                         @endif
                     </div>
@@ -164,7 +164,7 @@
                         <label for="question-{{$order}}-required">
                             <span class="checkmark"></span>
                             <span>
-                                @lang('cooperation/admin/cooperation/cooperation-admin/questionnaires.form.required.label')
+                                {{ __('cooperation/admin/cooperation/cooperation-admin/questionnaires.form.required.label') }}
                             </span>
                         </label>
                     </div>

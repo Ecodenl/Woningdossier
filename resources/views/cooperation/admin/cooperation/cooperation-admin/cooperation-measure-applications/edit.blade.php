@@ -21,7 +21,7 @@
                     {{ $locale }}
                 </div>
                 <input id="{{ "name-{$locale}" }}" class="form-input" type="text" name="cooperation_measure_applications[name][{{$locale}}]"
-                       placeholder="@lang('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.form.name.placeholder')"
+                       placeholder="{{ __('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.form.name.placeholder') }}"
                        value="{{ old("cooperation_measure_applications.name.{$locale}", $cooperationMeasureApplication->getTranslation('name', $locale)) }}">
             @endcomponent
             @component('cooperation.frontend.layouts.components.form-group', [
@@ -35,7 +35,7 @@
                     {{ $locale }}
                 </div>
                 <textarea id="{{ "info-{$locale}" }}" class="form-input" type="text" name="cooperation_measure_applications[info][{{$locale}}]"
-                          placeholder="@lang('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.form.info.placeholder')"
+                          placeholder="{{ __('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.form.info.placeholder') }}"
                 >{{ old("cooperation_measure_applications.info.{$locale}", $cooperationMeasureApplication->getTranslation('info', $locale)) }}</textarea>
             @endcomponent
         @endforeach
@@ -52,10 +52,10 @@
                     <select class="form-input hidden" name="cooperation_measure_applications[measure_category]"
                             id="measure-category">
                         <option value="" disabled selected>
-                            @lang('default.form.dropdown.choose')
+                            {{ __('default.form.dropdown.choose') }}
                         </option>
                         <option value="" class="text-red">
-                            @lang('default.form.dropdown.none')
+                            {{ __('default.form.dropdown.none') }}
                         </option>
                         @foreach($measures as $measure)
                             <option value="{{ $measure->id }}"
@@ -81,7 +81,7 @@
                 <i class="icon-md icon-moneybag"></i>
             </div>
             <input id="costs-from" class="form-input" type="text" name="cooperation_measure_applications[costs][from]"
-                   placeholder="@lang('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.form.costs-from.placeholder')"
+                   placeholder="{{ __('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.form.costs-from.placeholder') }}"
                    value="{{ old("cooperation_measure_applications.costs.from", $cooperationMeasureApplication->costs['from'] ?? '') }}">
         @endcomponent
         @component('cooperation.frontend.layouts.components.form-group', [
@@ -95,7 +95,7 @@
                 <i class="icon-md icon-moneybag"></i>
             </div>
             <input id="costs-to" class="form-input" type="text" name="cooperation_measure_applications[costs][to]"
-                   placeholder="@lang('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.form.costs-to.placeholder')"
+                   placeholder="{{ __('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.form.costs-to.placeholder') }}"
                    value="{{ old("cooperation_measure_applications.costs.to", $cooperationMeasureApplication->costs['to'] ?? '') }}">
         @endcomponent
 
@@ -110,7 +110,7 @@
                 <i class="icon-md icon-moneybag"></i>
             </div>
             <input id="savings-money" class="form-input" type="text" name="cooperation_measure_applications[savings_money]"
-                   placeholder="@lang('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.form.savings.placeholder')"
+                   placeholder="{{ __('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.form.savings.placeholder') }}"
                    value="{{ old("cooperation_measure_applications.savings_money", $cooperationMeasureApplication->savings_money)}}">
         @endcomponent
 
@@ -145,7 +145,7 @@
 
         <div class="w-full mt-5">
             <button class="btn btn-green flex justify-center items-center" type="submit">
-                @lang('default.buttons.save')
+                {{ __('default.buttons.save') }}
             </button>
         </div>
     </form>

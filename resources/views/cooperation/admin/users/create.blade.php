@@ -16,7 +16,7 @@
             'display' => false,
             'attr' => 'style="display: none;" x-on:duplicates-checked.window="$el.style.display = $event.detail.showDuplicateError ? \'\' : \'none\'; ' . ($supportsLvBag ? '"' : 'duplicateData = $event.detail.addresses || [];"'),
         ])
-            @lang("auth.register.form.duplicate-address.{$country}")
+            {{ __("auth.register.form.duplicate-address.{$country}") }}
             <ul x-show="duplicateData.length > 0">
                 <template x-for="data in duplicateData">
                     <li x-text="data"></li>
@@ -31,16 +31,16 @@
              '{{ old('scans.type', $currentScan) }}'
          )">
         <form class="w-full flex flex-wrap"
-              @if(isset($cooperationToManage))
+              @isset($cooperationToManage)
                   action="{{route('cooperation.admin.super-admin.cooperations.cooperation-to-manage.users.store', compact('cooperation', 'cooperationToManage'))}}"
               @else
                   action="{{route('cooperation.admin.users.store', compact('cooperation'))}}"
-              @endif
+              @endisset
               method="POST">
             @csrf
 
             <h3 class="w-full heading-4 mb-4">
-                @lang('cooperation/admin/buildings.edit.account-user-info-title')
+                {{ __('cooperation/admin/buildings.edit.account-user-info-title') }}
             </h3>
 
             @component('cooperation.frontend.layouts.components.form-group', [
@@ -71,16 +71,16 @@
                 <input class="form-input" type="text" name="accounts[email]" value="{{ old('accounts.email') }}"
                        x-on:change="checkEmail($el)">
                 <p class="text-red w-full text-left mb-2" x-show="showEmailWarning" x-cloak>
-                    @lang('auth.register.form.possible-wrong-email')
+                    {{ __('auth.register.form.possible-wrong-email') }}
                 </p>
                 <p class="text-blue-800 w-full text-left mb-2" x-show="alreadyMember" x-cloak>
-                    @lang('cooperation/admin/users.create.form.already-member')
+                    {{ __('cooperation/admin/users.create.form.already-member') }}
                 </p>
                 <p class="text-blue-800 w-full text-left mb-2" x-show="noBuilding" x-cloak>
-                    @lang('cooperation/admin/users.create.form.no-building')
+                    {{ __('cooperation/admin/users.create.form.no-building') }}
                 </p>
                 <p class="text-blue-800 w-full text-left mb-2" x-show="emailExists" x-cloak>
-                    @lang('cooperation/admin/users.create.form.e-mail-exists')
+                    {{ __('cooperation/admin/users.create.form.e-mail-exists') }}
                 </p>
             @endcomponent
             @component('cooperation.frontend.layouts.components.form-group', [
@@ -104,7 +104,7 @@
                 @component('cooperation.frontend.layouts.components.alpine-select', ['withSearch' => true])
                     <select multiple id="role-select" class="form-input hidden" name="roles[]"
                             @cannot('editAny', $userCurrentRole) disabled @endcannot>
-                        <option selected disabled>@lang('cooperation/admin/users.create.form.select-role')</option>
+                        <option selected disabled>{{ __('cooperation/admin/users.create.form.select-role') }}</option>
                         @foreach($roles as $role)
                             @can('view', [$role, Hoomdossier::user(), HoomdossierSession::getRole(true)])
                                 <option value="{{$role->id}}"
@@ -128,7 +128,7 @@
             ])
                 @component('cooperation.frontend.layouts.components.alpine-select', ['withSearch' => true])
                     <select id="associated-coaches" class="form-input hidden" name="coach_id">
-                        <option selected disabled>@lang('cooperation/admin/users.create.form.select-coach')</option>
+                        <option selected disabled>{{ __('cooperation/admin/users.create.form.select-coach') }}</option>
                         @foreach($coaches as $coach)
                             <option value="{{$coach->id}}"
                                     @if(old('coach_id') == $coach->id) selected @endif
@@ -153,7 +153,7 @@
                     'inputName' => 'scans.type',
                 ])
                     <p class="text-sm text-gray-600 mb-2">
-                        @lang('cooperation/admin/users.create.form.scan-availability.description')
+                        {{ __('cooperation/admin/users.create.form.scan-availability.description') }}
                     </p>
                     @component('cooperation.frontend.layouts.components.alpine-select')
                         <select class="form-input hidden" name="scans[type]" id="scans-type" x-model="selectedScan">
@@ -168,12 +168,12 @@
                 <div class="form-group w-full lg:w-1/2 lg:pl-3">
                     <div class="form-header">
                         <label class="form-label max-w-16/20">
-                            @lang('cooperation/admin/users.create.form.small-measures.label')
+                            {{ __('cooperation/admin/users.create.form.small-measures.label') }}
                         </label>
                     </div>
                     <div class="w-full">
                         <p class="text-sm text-gray-600 mb-2">
-                            @lang('cooperation/admin/users.create.form.small-measures.description')
+                            {{ __('cooperation/admin/users.create.form.small-measures.description') }}
                         </p>
 
                         @foreach(['quick-scan' => __('cooperation/admin/cooperation/cooperation-admin/scans.form.small-measures.quick-scan'), 'lite-scan' => __('cooperation/admin/cooperation/cooperation-admin/scans.form.small-measures.lite-scan')] as $scanShort => $scanName)
@@ -193,10 +193,10 @@
                                            class="form-checkbox h-5 w-5 text-green-600"
                                            @if($isLiteScan) checked disabled @elseif($oldSmValue === '1') checked @endif>
                                     <span class="ml-2">
-                                        {{ $scanName }}: @lang('cooperation/admin/cooperation/cooperation-admin/scans.form.small-measures.label')
+                                        {{ $scanName }}: {{ __('cooperation/admin/cooperation/cooperation-admin/scans.form.small-measures.label') }}
                                         @if($isLiteScan)
                                             <span class="text-sm text-gray-500 italic">
-                                                (@lang('cooperation/admin/cooperation/cooperation-admin/scans.form.small-measures.always-required'))
+                                                ({{ __('cooperation/admin/cooperation/cooperation-admin/scans.form.small-measures.always-required') }})
                                             </span>
                                         @endif
                                     </span>
@@ -208,7 +208,7 @@
             </div>
 
             <h3 class="w-full heading-4 my-4" x-show="! alreadyMember && ! noBuilding">
-                @lang('cooperation/admin/buildings.edit.address-info-title')
+                {{ __('cooperation/admin/buildings.edit.address-info-title') }}
             </h3>
 
             <div class="w-full" x-show="! alreadyMember && ! noBuilding">
@@ -225,7 +225,7 @@
                 <button class="btn btn-green flex justify-center items-center w-full" type="submit"
                         x-on:click="setTimeout(() => {submitted = true;});"
                         x-bind:disabled="submitted || alreadyMember || noBuilding">
-                    @lang('cooperation/admin/users.create.form.submit')
+                    {{ __('cooperation/admin/users.create.form.submit') }}
                     <i class="w-3 h-3 icon-plus-purple ml-1"></i>
                 </button>
             </div>

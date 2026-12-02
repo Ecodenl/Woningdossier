@@ -8,9 +8,9 @@
         <table id="table" class="table fancy-table">
             <thead>
             <tr>
-                <th>@lang('cooperation/admin/super-admin/cooperations.index.table.columns.name')</th>
-                <th>@lang('cooperation/admin/super-admin/cooperations.index.table.columns.slug')</th>
-                <th>@lang('cooperation/admin/super-admin/cooperations.index.table.columns.actions')</th>
+                <th>{{ __('cooperation/admin/super-admin/cooperations.index.table.columns.name') }}</th>
+                <th>{{ __('cooperation/admin/super-admin/cooperations.index.table.columns.slug') }}</th>
+                <th>{{ __('cooperation/admin/super-admin/cooperations.index.table.columns.actions') }}</th>
             </tr>
             </thead>
             <tbody>
@@ -21,11 +21,11 @@
                         <td>
                             <a href="{{route('cooperation.admin.super-admin.cooperations.edit', ['cooperation' => $currentCooperation, 'cooperationToEdit' => $cooperation])}}"
                                class="btn btn-blue">
-                                @lang('default.buttons.edit')
+                                {{ __('default.buttons.edit') }}
                             </a>
                             <a href="{{route('cooperation.admin.super-admin.cooperations.cooperation-to-manage.home.index', ['cooperation' => $currentCooperation, 'cooperationToManage' => $cooperation])}}"
                                class="btn btn-purple ml-1">
-                                @lang('cooperation/admin/super-admin/cooperations.show.title')
+                                {{ __('cooperation/admin/super-admin/cooperations.show.title') }}
                             </a>
                         </td>
                     </tr>

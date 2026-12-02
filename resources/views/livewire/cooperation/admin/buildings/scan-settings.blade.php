@@ -3,12 +3,12 @@
     <div class="form-group w-full lg:w-1/2 lg:pr-3">
         <div class="form-header">
             <label class="form-label max-w-16/20">
-                @lang('cooperation/admin/buildings.show.scan-availability.title')
+                {{ __('cooperation/admin/buildings.show.scan-availability.title') }}
             </label>
         </div>
         <div class="w-full">
             <p class="text-sm text-gray-600 mb-2">
-                @lang('cooperation/admin/buildings.show.scan-availability.description')
+                {{ __('cooperation/admin/buildings.show.scan-availability.description') }}
             </p>
             <div wire:ignore>
                 @component('cooperation.frontend.layouts.components.alpine-select')
@@ -17,7 +17,7 @@
                         @foreach($mapping as $type => $typeTranslation)
                             <option value="{{ $type }}"
                                     @if($selectedScan === $type) selected @endif
-                                    @if(isset($disabledOptions[$type])) disabled @endif
+                                    @isset($disabledOptions[$type]) disabled @endisset
                             >{{ $typeTranslation }}</option>
                         @endforeach
                     </select>
@@ -36,12 +36,12 @@
     <div class="form-group w-full lg:w-1/2 lg:pl-3">
         <div class="form-header">
             <label class="form-label max-w-16/20">
-                @lang('cooperation/admin/buildings.show.small-measures.title')
+                {{ __('cooperation/admin/buildings.show.small-measures.title') }}
             </label>
         </div>
         <div class="w-full">
             <p class="text-sm text-gray-600 mb-2">
-                @lang('cooperation/admin/buildings.show.small-measures.description')
+                {{ __('cooperation/admin/buildings.show.small-measures.description') }}
             </p>
 
             @foreach(['quick-scan' => __('cooperation/admin/cooperation/cooperation-admin/scans.form.small-measures.quick-scan'), 'lite-scan' => __('cooperation/admin/cooperation/cooperation-admin/scans.form.small-measures.lite-scan')] as $scanShort => $scanName)
@@ -62,10 +62,10 @@
                                    @checked($smallMeasuresEnabled[$scanShort] ?? false)
                                @endif>
                         <span class="ml-2">
-                            {{ $scanName }}: @lang('cooperation/admin/cooperation/cooperation-admin/scans.form.small-measures.label')
+                            {{ $scanName }}: {{ __('cooperation/admin/cooperation/cooperation-admin/scans.form.small-measures.label') }}
                             @if($isLiteScan)
                                 <span class="text-sm text-gray-500 italic">
-                                    (@lang('cooperation/admin/cooperation/cooperation-admin/scans.form.small-measures.always-required'))
+                                    ({{ __('cooperation/admin/cooperation/cooperation-admin/scans.form.small-measures.always-required') }})
                                 </span>
                             @endif
                         </span>

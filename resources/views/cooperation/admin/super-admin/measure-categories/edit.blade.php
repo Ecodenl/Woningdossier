@@ -21,7 +21,7 @@
                 <input id="{{ "name-{$locale}" }}" name="measure_categories[name][{{$locale}}]"
                        class="form-input"
                        value="{{ old("measure_categories.name.{$locale}", $measureCategory->getTranslation('name', $locale)) }}"
-                       placeholder="@lang('cooperation/admin/super-admin/measure-categories.form.name.placeholder')">
+                       placeholder="{{ __('cooperation/admin/super-admin/measure-categories.form.name.placeholder') }}">
             @endcomponent
         @endforeach
         @component('cooperation.frontend.layouts.components.form-group', [
@@ -40,19 +40,19 @@
                 }
             @endphp
             @slot('label')
-                @lang('cooperation/admin/super-admin/measure-categories.form.vbjehuis-measure.label')
+                {{ __('cooperation/admin/super-admin/measure-categories.form.vbjehuis-measure.label') }}
                 @if(! $vbjehuisAvailable)
                     <small class="text-red">
-                        <br> @lang('api.verbeterjehuis.filters.measures.error')
+                        <br> {{ __('api.verbeterjehuis.filters.measures.error') }}
                     </small>
                 @endif
             @endslot
             @component('cooperation.frontend.layouts.components.alpine-select', ['withSearch' => true])
                 <select id="vbjehuis-measure" name="vbjehuis_measure" class="form-input hidden"
                         @if(! $vbjehuisAvailable) disabled @endif>
-                    <option value="" selected disabled>@lang('default.form.dropdown.choose')</option>
+                    <option value="" selected disabled>{{ __('default.form.dropdown.choose') }}</option>
                     <option value="" class="text-red">
-                        @lang('cooperation/admin/super-admin/measure-categories.form.vbjehuis-measure.option.none')
+                        {{ __('cooperation/admin/super-admin/measure-categories.form.vbjehuis-measure.option.none') }}
                     </option>
                     @foreach($measures as $measure)
                         <option value="{{ $measure['Value'] }}"
@@ -67,7 +67,7 @@
 
         <div class="w-full mt-5">
             <button class="btn btn-green">
-                @lang('default.buttons.save')
+                {{ __('default.buttons.save') }}
             </button>
         </div>
     </form>

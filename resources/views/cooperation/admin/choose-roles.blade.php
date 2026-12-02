@@ -5,7 +5,7 @@
 
 @section('content')
     <div class="w-full">
-        <p>@lang('woningdossier.cooperation.admin.choose-roles.text')</p>
+        <p>{{ __('woningdossier.cooperation.admin.choose-roles.text') }}</p>
     </div>
     <br>
     <div class="w-full grid grid-rows-1 grid-cols-4 grid-flow-row gap-4">

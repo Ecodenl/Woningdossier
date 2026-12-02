@@ -292,7 +292,7 @@
                 .icon-xs.icon-arrow-left <br>
                 .w-2.h-2.icon-arrow-right <br>
             </p>
-            @if(app()->isLocal())
+            @env('local')
                 <div class="flex flex-wrap items-center w-full space-x-4 space-y-4 bg-gray bg-opacity-25">
                     @foreach(File::files(public_path('icons')) as $file)
                         <img class="w-8 h-8 inline-flex" src="/icons/{{ $file->getRelativePathname() }}" title="{{ $file->getFilenameWithoutExtension() }}">
@@ -447,7 +447,7 @@
                     <i class="icon-xxl icon-persons-seven"></i>
                     <i class="icon-xxl icon-persons-more-than-seven"></i>
                 </div>
-            @endif
+            @endenv
         </div>
     </div>
     {{-- White space --}}

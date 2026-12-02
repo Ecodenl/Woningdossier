@@ -13,10 +13,10 @@
                     'userInputValues' => $question->questionAnswersForMe
                 ])
             @endslot
-            <?php
+            @php
             // explode it on pipe | and create a collection from it.
-            $answers = collect(explode('|', \App\Helpers\Hoomdossier::getMostCredibleValueFromCollection($question->questionAnswers, 'answer')));
-            ?>
+            $answers = collect(explode('|', \App\Helpers\Hoomdossier::getMostCredibleValueFromCollection($question->questionAnswers, 'answer')))
+@endphp
             @foreach($question->questionOptions as $option)
                 <div class="checkbox-wrapper pr-3">
                     <input type="checkbox" id="questions-{{$question->id}}-option-{{$option->id}}" name="questions[{{$question->id}}][]"

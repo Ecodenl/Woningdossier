@@ -6,7 +6,7 @@
 @if ($level == 'error')
 # Whoops!
 @else
-# @lang('notifications/email.greetings')
+# {{ __('notifications/email.greetings') }}
 @endif
 @endif
 
@@ -17,7 +17,7 @@
 
 {{-- Action Button --}}
 @isset($actionText)
-<?php
+@php
     switch ($level) {
         case 'success':
             $color = 'green';
@@ -28,7 +28,7 @@
         default:
             $color = 'blue';
     }
-?>
+@endphp
 @component('mail::button', ['url' => $actionUrl, 'color' => $color])
 {{ $actionText }}
 @endcomponent
@@ -44,13 +44,13 @@
 @if (! empty($salutation))
 {{ $salutation }}
 @else
-@lang('notifications/email.regards', ['app_name' => config('app.name')])
+{{ __('notifications/email.regards', ['app_name' => config('app.name')]) }}
 @endif
 
 {{-- Subcopy --}}
 @isset($actionText)
 @component('mail::subcopy')
-@lang('notifications/email.button-does-not-work', ['action_text' => $actionText, 'action_url' => $actionUrl])
+{{ __('notifications/email.button-does-not-work', ['action_text' => $actionText, 'action_url' => $actionUrl]) }}
 @endcomponent
 @endisset
 @endcomponent

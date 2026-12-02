@@ -6,7 +6,7 @@
     ])
         @slot('modalBodySlot')
             <p>
-                @lang("livewire/cooperation/frontend/tool/simple-scan/custom-changes.question.{$scan->short}.help")
+                {{ __("livewire/cooperation/frontend/tool/simple-scan/custom-changes.question.{$scan->short}.help") }}
             </p>
         @endslot
 

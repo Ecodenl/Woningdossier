@@ -44,7 +44,7 @@
                         <div class="w-1/2">
                             <a href="{{ $subStepRoute }}" class="no-underline">
                                 <h6 class="as-text font-bold @if(! $completed) text-orange @endif">
-                                    @lang("livewire/cooperation/frontend/tool/simple-scan/custom-changes.question.{$scan->short}.label")
+                                    {{ __("livewire/cooperation/frontend/tool/simple-scan/custom-changes.question.{$scan->short}.label") }}
                                 </h6>
                             </a>
                         </div>

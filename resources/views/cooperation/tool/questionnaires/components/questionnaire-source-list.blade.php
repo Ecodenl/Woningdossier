@@ -1,4 +1,4 @@
-<?php
+@php
 /**
  * @var \Illuminate\Support\Collection $inputValues
  * @var \Illuminate\Support\Collection $userInputValues
@@ -35,8 +35,7 @@ if ($userInputValues->count() > 1) {
         }
     }
 }
-
-?>
+@endphp
 @if(!$hasAnswer)
     @include('cooperation.tool.includes.no-answer-available')
 @else

@@ -27,7 +27,7 @@
                 <div class="w-full xl:w-3/20 mb-2 xl:mb-0">
                     <a class="btn btn-purple text-center"
                        href="{{route('cooperation.admin.super-admin.cooperations.index', ['search' => $cooperationToManage?->name])}}">
-                        @lang('woningdossier.cooperation.admin.super-admin.cooperations.cooperation-to-manage.back-to-normal-environment')
+                        {{ __('woningdossier.cooperation.admin.super-admin.cooperations.cooperation-to-manage.back-to-normal-environment') }}
                     </a>
                 </div>
                 <div class="w-full xl:w-10/12">
@@ -36,7 +36,7 @@
                         'class' => 'mt-0',
                         'dismissible' => false,
                     ])
-                        <strong>@lang('default.caution')</strong> @lang('woningdossier.cooperation.admin.super-admin.cooperations.cooperation-to-manage.alert-on-top', ['cooperation' => $cooperationToManage->name])
+                        <strong>{{ __('default.caution') }}</strong> {{ __('woningdossier.cooperation.admin.super-admin.cooperations.cooperation-to-manage.alert-on-top', ['cooperation' => $cooperationToManage->name]) }}
                     @endcomponent
                 </div>
             </div>

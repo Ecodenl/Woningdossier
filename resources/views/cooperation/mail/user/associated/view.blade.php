@@ -18,25 +18,25 @@
     @endphp
 
     @component('cooperation.mail.components.text')
-        @lang('cooperation/mail/account-associated-with-cooperation.salutation', [
+        {{ __('cooperation/mail/account-associated-with-cooperation.salutation', [
             'first_name' => $associatedUser->first_name,
             'last_name' => $associatedUser->last_name
-        ])
+        ]) }}
     @endcomponent
 
     @component('cooperation.mail.components.text')
-        @lang('cooperation/mail/account-associated-with-cooperation.account-created', compact('hoomdossier_href'))
+        {{ __('cooperation/mail/account-associated-with-cooperation.account-created', compact('hoomdossier_href')) }}
     @endcomponent
 
     @component('cooperation.mail.components.text')
-        @lang('cooperation/mail/account-associated-with-cooperation.text', compact('cooperation_names','hoomdossier_reset_href'))
+        {{ __('cooperation/mail/account-associated-with-cooperation.text', compact('cooperation_names','hoomdossier_reset_href')) }}
     @endcomponent
 
     @component('cooperation.mail.components.text')
-        @lang('cooperation/mail/account-associated-with-cooperation.any-questions', compact('cooperation_href'))
+        {{ __('cooperation/mail/account-associated-with-cooperation.any-questions', compact('cooperation_href')) }}
     @endcomponent
 
     @component('cooperation.mail.components.text')
-        @lang('cooperation/mail/account-associated-with-cooperation.kind_regards', ['app_name' => config('app.name')])
+        {{ __('cooperation/mail/account-associated-with-cooperation.kind_regards', ['app_name' => config('app.name')]) }}
     @endcomponent
 @endcomponent

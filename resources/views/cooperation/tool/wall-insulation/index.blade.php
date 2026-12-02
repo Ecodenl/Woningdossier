@@ -45,22 +45,22 @@
         @include('cooperation.tool.includes.savings-alert', ['buildingElement' => 'wall-insulation'])
         <div class="hideable">
 
-            @if(isset($building->buildingFeatures->build_year))
+            @isset($building->buildingFeatures->build_year)
                 <div class="flex flex-row flex-wrap w-full">
                     <div class="w-full">
                         <label for="house_has_insulation" class="text-sm text-blue font-bold">
-                            @lang('wall-insulation.intro.build-year.title', ['year' => $building->buildingFeatures->build_year])
+                            {{ __('wall-insulation.intro.build-year.title', ['year' => $building->buildingFeatures->build_year]) }}
                             @if($building->buildingFeatures->build_year >= 1985)
-                                @lang('wall-insulation.intro.build-year-post-1985.title')
+                                {{ __('wall-insulation.intro.build-year-post-1985.title') }}
                             @elseif($building->buildingFeatures->build_year >= 1930)
-                                @lang('wall-insulation.intro.build-year-post-1930.title')
+                                {{ __('wall-insulation.intro.build-year-post-1930.title') }}
                             @else
-                                @lang('wall-insulation.intro.build-year-pre-1930.title')
+                                {{ __('wall-insulation.intro.build-year-pre-1930.title') }}
                             @endif
                         </label>
                     </div>
                 </div>
-            @endif
+            @endisset
 
             <div class="flex flex-row flex-wrap w-full">
                 <div class="w-full">
@@ -83,7 +83,7 @@
                                    @if(old('building_features.cavity_wall', \App\Helpers\Hoomdossier::getMostCredibleValueFromCollection($buildingFeaturesOrderedOnCredibility, 'cavity_wall')) == 1) checked @endif>
                             <label for="building-features-cavity-wall-1">
                                 <span class="checkmark"></span>
-                                <span>@lang('general.options.yes.title')</span>
+                                <span>{{ __('general.options.yes.title') }}</span>
                             </label>
                         </div>
 
@@ -93,7 +93,7 @@
                                    @if(old('building_features.cavity_wall', \App\Helpers\Hoomdossier::getMostCredibleValueFromCollection($buildingFeaturesOrderedOnCredibility, 'cavity_wall')) == 2) checked @endif>
                             <label for="building-features-cavity-wall-2">
                                 <span class="checkmark"></span>
-                                <span>@lang('general.options.no.title')</span>
+                                <span>{{ __('general.options.no.title') }}</span>
                             </label>
                         </div>
 
@@ -103,7 +103,7 @@
                                    @if(old('building_features.cavity_wall', \App\Helpers\Hoomdossier::getMostCredibleValueFromCollection($buildingFeaturesOrderedOnCredibility, 'cavity_wall')) == 0) checked @endif>
                             <label for="building-features-cavity-wall-0">
                                 <span class="checkmark"></span>
-                                <span>@lang('general.options.unknown.title')</span>
+                                <span>{{ __('general.options.unknown.title') }}</span>
                             </label>
                         </div>
                     @endcomponent
@@ -132,7 +132,7 @@
                                @if(old('building_features.facade_plastered_painted', \App\Helpers\Hoomdossier::getMostCredibleValueFromCollection($buildingFeaturesOrderedOnCredibility, 'facade_plastered_painted')) == 1) checked @endif>
                         <label for="building-features-facade-plastered-painted-1">
                             <span class="checkmark"></span>
-                            <span>@lang('general.options.yes.title')</span>
+                            <span>{{ __('general.options.yes.title') }}</span>
                         </label>
                     </div>
                     <div class="radio-wrapper pl-3">
@@ -141,7 +141,7 @@
                                @if(old('building_features.facade_plastered_painted', \App\Helpers\Hoomdossier::getMostCredibleValueFromCollection($buildingFeaturesOrderedOnCredibility, 'facade_plastered_painted')) == 2) checked @endif>
                         <label for="building-features-facade-plastered-painted-2">
                             <span class="checkmark"></span>
-                            <span>@lang('general.options.no.title')</span>
+                            <span>{{ __('general.options.no.title') }}</span>
                         </label>
                     </div>
                     <div class="radio-wrapper pr-3">
@@ -150,7 +150,7 @@
                                @if(old('building_features.facade_plastered_painted', \App\Helpers\Hoomdossier::getMostCredibleValueFromCollection($buildingFeaturesOrderedOnCredibility, 'facade_plastered_painted')) == 3) checked @endif>
                         <label for="building-features-facade-plastered-painted-3">
                             <span class="checkmark"></span>
-                            <span>@lang('general.options.unknown.title')</span>
+                            <span>{{ __('general.options.unknown.title') }}</span>
                         </label>
                     </div>
                 @endcomponent
@@ -231,7 +231,7 @@
                         <input id="wall_surface" type="text" name="building_features[wall_surface]"
                                value="{{ \App\Helpers\NumberFormatter::format(old('building_features.wall_surface', \App\Helpers\Hoomdossier::getMostCredibleValueFromCollection($buildingFeaturesOrderedOnCredibility, 'wall_surface')),1) }}"
                                class="form-input with-append" required="required">
-                        <span class="input-group-append">@lang('general.unit.square-meters.title')</span>
+                        <span class="input-group-append">{{ __('general.unit.square-meters.title') }}</span>
                     @endcomponent
                 </div>
                 <div class="w-full sm:w-1/2 sm:pl-3">
@@ -249,7 +249,7 @@
                         <input id="insulation_wall_surface" type="text" name="building_features[insulation_wall_surface]" required="required"
                                value="{{ \App\Helpers\NumberFormatter::format(old('building_features.insulation_wall_surface', \App\Helpers\Hoomdossier::getMostCredibleValueFromCollection($buildingFeaturesOrderedOnCredibility, 'insulation_wall_surface')),1) }}"
                                class="form-input with-append">
-                        <span class="input-group-append">@lang('general.unit.square-meters.title')</span>
+                        <span class="input-group-append">{{ __('general.unit.square-meters.title') }}</span>
                     @endcomponent
                 </div>
             </div>
@@ -261,7 +261,7 @@
                             'color' => 'blue-900', 'dismissible' => false
                         ])
                             <p class="text-blue-800">
-                                @lang('wall-insulation.insulation-advice.text.title')
+                                {{ __('wall-insulation.insulation-advice.text.title') }}
                             </p>
                             <p class="text-blue-800" id="insulation-advice"></p>
                         @endcomponent
@@ -390,7 +390,7 @@
             <div id="taking-into-account">
                 <hr>
                 @include('cooperation.tool.includes.section-title', ['translation' => 'wall-insulation.taking-into-account.title', 'id' => 'taking-into-account'])
-                <p>@lang('wall-insulation.taking-into-account.sub-title.title')</p>
+                <p>{{ __('wall-insulation.taking-into-account.sub-title.title') }}</p>
 
                 <div class="flex flex-row flex-wrap w-full">
                     <div class="w-full sm:w-1/2 sm:pr-3">
@@ -582,9 +582,9 @@
 
                         checkInterestAndCurrentInsulation();
 
-                        @if(App::environment('local'))
+                        @env('local')
                         console.log(data);
-                        @endif
+                        @endenv
                     }
                 })
             }

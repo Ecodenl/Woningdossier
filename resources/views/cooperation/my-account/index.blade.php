@@ -5,7 +5,7 @@
         <div class="w-full space-y-10">
             <div class="flex flex-row flex-wrap w-full border border-solid border-blue-500 border-opacity-50 rounded-lg">
                 <div class="flex flex-row flex-wrap w-full items-center bg-white px-5 h-11 rounded-lg">
-                    @lang('my-account.index.header')
+                    {{ __('my-account.index.header') }}
                 </div>
             </div>
 
@@ -17,13 +17,13 @@
 
                 <div class="flex flex-row flex-wrap w-full border border-solid border-blue-500 border-opacity-50 rounded-lg">
                     <div class="flex flex-row flex-wrap w-full items-center bg-white px-5 h-11 rounded-t-lg border-b border-solid border-blue-500 border-opacity-50">
-                        @lang('my-account.settings.index.header')
+                        {{ __('my-account.settings.index.header') }}
                     </div>
 
                     <div class="flex flex-row flex-wrap w-full items-center bg-white px-5 py-8 rounded-b-lg">
                         <div class="w-full flex flex-row flex-wrap">
                             <div class="w-full">
-                                @lang('my-account.settings.index.text')
+                                {{ __('my-account.settings.index.text') }}
                             </div>
                         </div>
                         <br>
@@ -71,7 +71,7 @@
                         <div class="w-full flex flex-row flex-wrap mt-5">
                             <div class="w-full">
                                 <h4 class="heading-4">
-                                    @lang('my-account.settings.index.header-building')
+                                    {{ __('my-account.settings.index.header-building') }}
                                 </h4>
                             </div>
                         </div>
@@ -87,7 +87,7 @@
                             <div class="form-group">
                                 <div class="w-full">
                                     <button type="submit" class="btn btn-green">
-                                        @lang('my-account.settings.index.form.submit')
+                                        {{ __('my-account.settings.index.form.submit') }}
                                     </button>
                                 </div>
                             </div>
@@ -103,13 +103,13 @@
 
                 <div class="flex flex-row flex-wrap w-full border border-solid border-blue-500 border-opacity-50 rounded-lg">
                     <div class="flex flex-row flex-wrap w-full items-center bg-white px-5 h-11 rounded-t-lg border-b border-solid border-blue-500 border-opacity-50">
-                        @lang('my-account.hoom-settings.index.header')
+                        {{ __('my-account.hoom-settings.index.header') }}
                     </div>
 
                     <div class="flex flex-row flex-wrap w-full items-center bg-white px-5 py-8 rounded-b-lg">
                         <div class="w-full flex flex-row flex-wrap">
                             <div class="w-full">
-                                <p>@lang('my-account.hoom-settings.index.text')</p>
+                                <p>{{ __('my-account.hoom-settings.index.text') }}</p>
                             </div>
                         </div>
                         <div class="w-full flex flex-row flex-wrap">
@@ -127,7 +127,7 @@
 
                             <div class="w-full mt-5">
                                 <h4 class="heading-4">
-                                    @lang('my-account.hoom-settings.index.header-password')
+                                    {{ __('my-account.hoom-settings.index.header-password') }}
                                 </h4>
                             </div>
                             <div class="w-full">
@@ -174,7 +174,7 @@
                             <div class="form-group">
                                 <div class="w-full">
                                     <button type="submit" class="btn btn-green">
-                                        @lang('my-account.hoom-settings.index.form.submit')
+                                        {{ __('my-account.hoom-settings.index.form.submit') }}
                                     </button>
                                 </div>
                             </div>
@@ -185,12 +185,12 @@
 
             <div class="flex flex-row flex-wrap w-full border border-solid border-blue-500 border-opacity-50 rounded-lg">
                 <div class="flex flex-row flex-wrap w-full items-center bg-white px-5 h-11 rounded-t-lg border-b border-solid border-blue-500 border-opacity-50">
-                    @lang('my-account.settings.reset-file.header')
+                    {{ __('my-account.settings.reset-file.header') }}
                 </div>
 
                 <div class="flex flex-row flex-wrap w-full items-center bg-white px-5 py-8 rounded-b-lg" x-data="modal()">
                     <p class="w-full">
-                        @lang('my-account.settings.reset-file.description')
+                        {{ __('my-account.settings.reset-file.description') }}
                     </p>
 
                     @component('cooperation.frontend.layouts.components.form-group', [
@@ -199,7 +199,7 @@
                         'id' => 'reset-file',
                     ])
                         <a class="btn btn-red" x-on:click="toggle()">
-                            @lang('my-account.settings.reset-file.submit')
+                            {{ __('my-account.settings.reset-file.submit') }}
                         </a>
                     @endcomponent
 
@@ -207,7 +207,7 @@
                         'header' => __('my-account.settings.reset-file.modal.title'),
                     ])
                         <p>
-                            @lang('my-account.settings.reset-file.modal.text')
+                            {{ __('my-account.settings.reset-file.modal.text') }}
                         </p>
 
                         <div class="w-full mt-3 space-y-3">
@@ -218,7 +218,7 @@
                                        value="{{\App\Models\InputSource::findByShort(\App\Models\InputSource::RESIDENT_SHORT)->id}}">
                                 <button type="button"
                                         class="reset-account btn btn-red">
-                                    @lang('my-account.settings.reset-file.modal.reset-resident')
+                                    {{ __('my-account.settings.reset-file.modal.reset-resident') }}
                                 </button>
                             </form>
                             <form method="POST"
@@ -230,7 +230,7 @@
                                        value="{{\App\Models\InputSource::findByShort(\App\Models\InputSource::COACH_SHORT)->id}}">
                                 <button type="button"
                                         class="reset-account btn btn-red">
-                                    @lang('my-account.settings.reset-file.modal.reset-both')
+                                    {{ __('my-account.settings.reset-file.modal.reset-both') }}
                                 </button>
                             </form>
                         </div>
@@ -240,7 +240,7 @@
 
             @can('delete-own-account')
                 <div class="flex flex-row flex-wrap w-full border border-solid border-blue-500 border-opacity-50 rounded-lg">
-                    <div class="flex flex-row flex-wrap w-full items-center bg-white px-5 h-11 rounded-t-lg border-b border-solid border-blue-500 border-opacity-50">@lang('my-account.settings.destroy.header')</div>
+                    <div class="flex flex-row flex-wrap w-full items-center bg-white px-5 h-11 rounded-t-lg border-b border-solid border-blue-500 border-opacity-50">{{ __('my-account.settings.destroy.header') }}</div>
 
                     <div class="flex flex-row flex-wrap w-full items-center bg-white px-5 py-8 rounded-b-lg">
                         <form method="POST"
@@ -257,7 +257,7 @@
                                         'class' => '-mt-4',
                                     ])
                                         <button type="submit" id="delete-account" class="btn btn-red">
-                                            @lang('my-account.settings.destroy.submit')
+                                            {{ __('my-account.settings.destroy.submit') }}
                                         </button>
                                     @endcomponent
                                 </div>
@@ -270,7 +270,7 @@
             {{-- Notification settings --}}
             <div class="flex flex-row flex-wrap w-full border border-solid border-blue-500 border-opacity-50 rounded-lg">
                 <div class="flex flex-row flex-wrap w-full items-center bg-white px-5 h-11 rounded-t-lg border-b border-solid border-blue-500 border-opacity-50">
-                    @lang('my-account.notification-settings.index.header')
+                    {{ __('my-account.notification-settings.index.header') }}
                 </div>
 
                 <div class="flex flex-row flex-wrap w-full items-center bg-white px-5 py-8 rounded-b-lg">
@@ -279,9 +279,9 @@
                             <table id="table" class="table fancy-table">
                                 <thead>
                                 <tr>
-                                    <th>@lang('my-account.notification-settings.index.table.columns.name')</th>
-                                    <th>@lang('my-account.notification-settings.index.table.columns.interval')</th>
-                                    <th>@lang('my-account.notification-settings.index.table.columns.last-notified-at')</th>
+                                    <th>{{ __('my-account.notification-settings.index.table.columns.name') }}</th>
+                                    <th>{{ __('my-account.notification-settings.index.table.columns.interval') }}</th>
+                                    <th>{{ __('my-account.notification-settings.index.table.columns.last-notified-at') }}</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -320,7 +320,7 @@
             {{--Access--}}
             <div class="flex flex-row flex-wrap w-full border border-solid border-blue-500 border-opacity-50 rounded-lg">
                 <div class="flex flex-row flex-wrap w-full items-center bg-white px-5 h-11 rounded-t-lg border-b border-solid border-blue-500 border-opacity-50">
-                    @lang('my-account.access.index.header')
+                    {{ __('my-account.access.index.header') }}
                 </div>
 
                 <div class="flex flex-row flex-wrap w-full items-center bg-white px-5 py-8 rounded-b-lg">
@@ -341,12 +341,12 @@
                                         <label for="allow_access">
                                             <span class="checkmark"></span>
                                             <span>
-                                                @lang('my-account.access.index.form.allow_access', ['cooperation' => \App\Helpers\HoomdossierSession::getCooperation(true)->name])
+                                                {{ __('my-account.access.index.form.allow_access', ['cooperation' => \App\Helpers\HoomdossierSession::getCooperation(true)->name]) }}
                                             </span>
                                         </label>
                                     </div>
                                     <p class="text-left">
-                                        @lang('my-account.access.index.text-allow-access')
+                                        {{ __('my-account.access.index.text-allow-access') }}
                                     </p>
                                 @endcomponent
                             </form>
@@ -357,8 +357,8 @@
                             <table id="table" class="table fancy-table">
                                 <thead>
                                 <tr>
-                                    <th>@lang('my-account.access.index.table.columns.coach')</th>
-                                    <th>@lang('my-account.access.index.table.columns.actions')</th>
+                                    <th>{{ __('my-account.access.index.table.columns.coach') }}</th>
+                                    <th>{{ __('my-account.access.index.table.columns.actions') }}</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -423,7 +423,7 @@
             });
 
 
-            var areYouSure = '@lang('my-account.settings.reset-file.are-you-sure')';
+            var areYouSure = '{{ __('my-account.settings.reset-file.are-you-sure') }}';
             $('.reset-account').click(function (event) {
                 if (confirm(areYouSure)) {
                     $(this).closest('form').submit();
@@ -432,10 +432,10 @@
 
             var userCooperationCount = '{{$account->users()->count()}}';
 
-            var areYouSureToDestroy = '@lang('my-account.settings.destroy.are-you-sure.delete-from-cooperation')';
+            var areYouSureToDestroy = '{{ __('my-account.settings.destroy.are-you-sure.delete-from-cooperation') }}';
 
             if (userCooperationCount === 1) {
-                areYouSureToDestroy = '@lang('my-account.settings.destroy.are-you-sure.complete-delete')';
+                areYouSureToDestroy = '{{ __('my-account.settings.destroy.are-you-sure.complete-delete') }}';
             }
 
             $('#delete-account').click(function (event) {

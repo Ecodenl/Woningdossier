@@ -3,7 +3,7 @@
         {{ strip_tags(__('pdf/user-report.pages.simple-scan-answers.title')) }}
     </h1>
     <p>
-        @lang('pdf/user-report.pages.simple-scan-answers.text')
+        {{ __('pdf/user-report.pages.simple-scan-answers.text') }}
     </p>
 
     @foreach($simpleDump as $stepShort => $results)

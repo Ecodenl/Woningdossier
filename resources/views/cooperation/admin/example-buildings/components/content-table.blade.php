@@ -4,11 +4,11 @@
 
 @if($buildYear == 'new')
     <div class="p-4">
-        @if(isset($exampleBuilding))
+        @isset($exampleBuilding)
             @component('cooperation.layouts.components.alert', ['color' => 'red', 'dismissible' => false])
-                @lang('cooperation/admin/example-buildings.edit.new-warning')
+                {{ __('cooperation/admin/example-buildings.edit.new-warning') }}
             @endcomponent
-        @endif
+        @endisset
 
         @component('cooperation.frontend.layouts.components.form-group', [
             'class' => 'w-full sm:w-1/2',
@@ -25,8 +25,8 @@
 <table class="table simple-table">
     <thead>
         <tr>
-            <th>@lang('cooperation/admin/example-buildings.form.field-name')</th>
-            <th>@lang('cooperation/admin/example-buildings.form.field-value')</th>
+            <th>{{ __('cooperation/admin/example-buildings.form.field-name') }}</th>
+            <th>{{ __('cooperation/admin/example-buildings.form.field-value') }}</th>
         </tr>
     </thead>
     <tbody>
@@ -51,16 +51,16 @@
                         <tr>
                             <td>
                                 {{$toolQuestion->name}}
-                                @if(isset($toolQuestion->options['min']))
+                                @isset($toolQuestion->options['min'])
                                     <small>
                                         Minimaal {{$toolQuestion->options['min']}}
                                     </small>
-                                @endif
-                                @if(isset($toolQuestion->options['max']))
+                                @endisset
+                                @isset($toolQuestion->options['max'])
                                     <small>
                                         Maximaal {{$toolQuestion->options['max']}}
                                     </small>
-                                @endif
+                                @endisset
                             </td>
                             <td>
 

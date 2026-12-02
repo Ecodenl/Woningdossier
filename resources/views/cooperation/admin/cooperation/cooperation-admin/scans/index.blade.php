@@ -28,11 +28,11 @@
         {{-- Kleine Maatregelen Instellingen --}}
         <div class="w-full mt-6">
             <h3 class="text-lg font-semibold mb-4">
-                @lang('cooperation/admin/cooperation/cooperation-admin/scans.form.small-measures.title')
+                {{ __('cooperation/admin/cooperation/cooperation-admin/scans.form.small-measures.title') }}
             </h3>
 
             <p class="text-sm text-gray-600 mb-4">
-                @lang('cooperation/admin/cooperation/cooperation-admin/scans.form.small-measures.description')
+                {{ __('cooperation/admin/cooperation/cooperation-admin/scans.form.small-measures.description') }}
             </p>
 
             @foreach(['quick-scan' => __('cooperation/admin/cooperation/cooperation-admin/scans.form.small-measures.quick-scan'), 'lite-scan' => __('cooperation/admin/cooperation/cooperation-admin/scans.form.small-measures.lite-scan')] as $scanShort => $scanName)
@@ -48,10 +48,10 @@
                                class="form-checkbox h-5 w-5 text-green-600"
                                @if($isLiteScan) checked disabled @elseif($smallMeasuresSettings[$scanShort] ?? true) checked @endif>
                         <span class="ml-2">
-                            {{ $scanName }}: @lang('cooperation/admin/cooperation/cooperation-admin/scans.form.small-measures.label')
+                            {{ $scanName }}: {{ __('cooperation/admin/cooperation/cooperation-admin/scans.form.small-measures.label') }}
                             @if($isLiteScan)
                                 <span class="text-sm text-gray-500 italic">
-                                    (@lang('cooperation/admin/cooperation/cooperation-admin/scans.form.small-measures.always-required'))
+                                    ({{ __('cooperation/admin/cooperation/cooperation-admin/scans.form.small-measures.always-required') }})
                                 </span>
                             @endif
                         </span>
@@ -62,7 +62,7 @@
 
         <div class="w-full mt-5">
             <button type="submit" class="btn btn-green">
-                @lang('default.buttons.update')
+                {{ __('default.buttons.update') }}
             </button>
         </div>
     </form>

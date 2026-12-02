@@ -7,9 +7,9 @@
         <table id="table" class="table fancy-table">
             <thead>
                 <tr>
-                    <th>@lang('cooperation/admin/super-admin/tool-questions.index.table.columns.name')</th>
-                    <th>@lang('cooperation/admin/super-admin/tool-questions.index.table.columns.short')</th>
-                    <th>@lang('cooperation/admin/super-admin/tool-questions.index.table.columns.actions')</th>
+                    <th>{{ __('cooperation/admin/super-admin/tool-questions.index.table.columns.name') }}</th>
+                    <th>{{ __('cooperation/admin/super-admin/tool-questions.index.table.columns.short') }}</th>
+                    <th>{{ __('cooperation/admin/super-admin/tool-questions.index.table.columns.actions') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -20,7 +20,7 @@
                         <td>
                             <a href="{{route('cooperation.admin.super-admin.tool-questions.edit', compact('toolQuestion'))}}"
                                class="btn btn-blue">
-                                @lang('cooperation/admin/super-admin/tool-questions.index.table.columns.edit')
+                                {{ __('cooperation/admin/super-admin/tool-questions.index.table.columns.edit') }}
                             </a>
                         </td>
                     </tr>

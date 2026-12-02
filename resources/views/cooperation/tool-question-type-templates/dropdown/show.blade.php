@@ -17,7 +17,7 @@
                 x-on:input-update-processed.window="$el.removeAttribute('disabled');"
             @endif>
         <option value="">
-            @lang('default.form.dropdown.choose')
+            {{ __('default.form.dropdown.choose') }}
         </option>
         @foreach($questionValues as $toolQuestionValue)
             <option value="{{ $toolQuestionValue['value'] }}">

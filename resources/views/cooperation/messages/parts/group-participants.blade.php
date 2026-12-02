@@ -28,7 +28,7 @@
 
                     var groupMember = $(this).parent();
 
-                    if (confirm('@lang('woningdossier.cooperation.chat.group-participants.revoke-access')')) {
+                    if (confirm('{{ __('woningdossier.cooperation.chat.group-participants.revoke-access') }}')) {
 
                         $.ajax({
                             url: '{{route('cooperation.messages.participants.revoke-access')}}',

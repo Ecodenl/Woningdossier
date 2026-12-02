@@ -42,26 +42,26 @@
         {!! $customMail !!}
     @else
         @component('cooperation.mail.components.text')
-            @lang('cooperation/mail/confirm-account.salutation', [
+            {{ __('cooperation/mail/confirm-account.salutation', [
                  'first_name' => $user->first_name,
                  'last_name' => $user->last_name
-             ])
+             ]) }}
         @endcomponent
 
         @component('cooperation.mail.components.text')
-            @lang('cooperation/mail/confirm-account.text', [
+            {{ __('cooperation/mail/confirm-account.text', [
                 'hoomdossier_link' => $cooperationHoomdossierHref,
-            ])
+            ]) }}
         @endcomponent
 
         {!! $verifyLinkContent !!}
 
         @component('cooperation.mail.components.text')
-            @lang('cooperation/mail/confirm-account.any-questions', ['cooperation_link' => $cooperationWebsiteHref])
+            {{ __('cooperation/mail/confirm-account.any-questions', ['cooperation_link' => $cooperationWebsiteHref]) }}
         @endcomponent
 
         @component('cooperation.mail.components.text')
-            @lang('cooperation/mail/confirm-account.kind_regards', ['app_name' => config('app.name')])
+            {{ __('cooperation/mail/confirm-account.kind_regards', ['app_name' => config('app.name')]) }}
         @endcomponent
     @endif
 @endcomponent

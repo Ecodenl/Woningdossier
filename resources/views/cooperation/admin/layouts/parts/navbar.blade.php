@@ -17,7 +17,7 @@
                             <li>
                                 <a href="{{ route('cooperation.switch-language', ['cooperation' => $cooperation, 'locale' => $locale]) }}"
                                    class="in-text">
-                                    @lang('default.languages.'. $locale)
+                                    {{ __('default.languages.'. $locale) }}
                                 </a>
                             </li>
                         @endif
@@ -52,7 +52,7 @@
         @if(Hoomdossier::user()->hasRoleAndIsCurrentRole(['super-admin','superuser']))
             <div>
                 <a href="{{ route('cooperation.admin.example-buildings.index') }}" class="in-text">
-                    @lang('woningdossier.cooperation.admin.navbar.example-buildings')
+                    {{ __('woningdossier.cooperation.admin.navbar.example-buildings') }}
                 </a>
             </div>
         @endif
@@ -66,21 +66,21 @@
             <li>
                 <a href="{{ route('cooperation.my-account.index', compact('cooperation')) }}"
                    class="in-text">
-                    @lang('woningdossier.cooperation.navbar.my-account')
+                    {{ __('woningdossier.cooperation.navbar.my-account') }}
                 </a>
 
-                @if(app()->isLocal())
+                @env('local')
                     <p>
                         B: {{ $building->id }}
                         <br>
                         U: {{ $building->user->id }}
                     </p>
-                @endif
+                @endenv
             </li>
             <li>
                 <a href="{{ route('cooperation.my-account.two-factor-authentication.index', compact('cooperation')) }}"
                    class="in-text">
-                    @lang('woningdossier.cooperation.navbar.two-factor-authentication')
+                    {{ __('woningdossier.cooperation.navbar.two-factor-authentication') }}
                 </a>
             </li>
             <li>

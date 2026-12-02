@@ -40,7 +40,7 @@
                             <span class="checkmark @if($disabled) cursor-not-allowed @endif" x-on:click.stop></span>
                             <span>{{$customMeasureApplicationFormData['name']}}</span>
                         @else
-                            <span>@lang('cooperation/frontend/tool.form.add-option')</span>
+                            <span>{{ __('cooperation/frontend/tool.form.add-option') }}</span>
                         @endif
                     </label>
                     @include('livewire.cooperation.frontend.layouts.parts.custom-measure-modal', [

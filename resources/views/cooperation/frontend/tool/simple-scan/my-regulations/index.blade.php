@@ -16,7 +16,7 @@
                 <div class="w-full sm:w-1/2">
                     <a class="btn btn-green float-left"
                        href="{{ route('cooperation.frontend.tool.simple-scan.my-plan.index', compact('scan')) }}">
-                         @lang('cooperation/frontend/tool.my-plan.label')
+                         {{ __('cooperation/frontend/tool.my-plan.label') }}
                     </a>
                 </div>
             </div>

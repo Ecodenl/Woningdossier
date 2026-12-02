@@ -51,7 +51,7 @@
                         {{-- Image --}}
                         <a href="{{ route('cooperation.media.serve', ['cooperation' => $cooperation, 'media' => $image]) }}"
                            target="_blank" class="inline-flex"
-                           title="@lang('cooperation/frontend/tool.my-plan.uploader.form.header-view')">
+                           title="{{ __('cooperation/frontend/tool.my-plan.uploader.form.header-view') }}">
                             <img src="{{ route('cooperation.media.serve', ['cooperation' => $cooperation, 'media' => $image]) }}" class="object-cover w-full rounded-lg max-w-[25rem]">
                         </a>
                     @else
@@ -60,9 +60,9 @@
                     @endif
 
                     @can('delete', [$image, $currentInputSource])
-                        <button x-on:click="if (confirm('@lang('cooperation/frontend/tool.my-plan.uploader.form.delete.confirm')')) {$wire.call('deleteOldImage'); close(); document.getElementById('uploaded-image').fadeOut(250);}"
+                        <button x-on:click="if (confirm('{{ __('cooperation/frontend/tool.my-plan.uploader.form.delete.confirm') }}')) {$wire.call('deleteOldImage'); close(); document.getElementById('uploaded-image').fadeOut(250);}"
                                 class="flex px-4 btn btn-outline-red items-center">
-                            @lang('cooperation/frontend/tool.my-plan.uploader.form.delete.title')
+                            {{ __('cooperation/frontend/tool.my-plan.uploader.form.delete.title') }}
                             <i class="ml-2 icon-md icon-trash-can-red"></i>
                         </button>
                     @endcan

@@ -13,7 +13,7 @@
 <div class="flex flex-row flex-wrap w-full items-center bg-white px-5 py-2 rounded-b-lg border-t border-solid border-blue-500 border-opacity-50">
     @component('cooperation.messages.parts.input', compact('building', 'url', 'isPublic'))
         <button type="submit" class="btn btn-green">
-            @lang('my-account.messages.edit.chat.button')
+            {{ __('my-account.messages.edit.chat.button') }}
         </button>
     @endcomponent
 </div>

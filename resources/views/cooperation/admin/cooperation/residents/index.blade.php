@@ -7,13 +7,13 @@
         <table id="table" class="table fancy-table">
             <thead>
                 <tr>
-                    <th>@lang('cooperation/admin/cooperation/residents.index.table.columns.date')</th>
-                    <th>@lang('cooperation/admin/cooperation/residents.index.table.columns.name')</th>
-                    <th>@lang('cooperation/admin/cooperation/residents.index.table.columns.street-house-number')</th>
-                    <th>@lang('cooperation/admin/cooperation/residents.index.table.columns.zip-code')</th>
-                    <th>@lang('cooperation/admin/cooperation/residents.index.table.columns.city')</th>
-                    <th>@lang('cooperation/admin/cooperation/residents.index.table.columns.status')</th>
-                    <th>@lang('cooperation/admin/cooperation/residents.index.table.columns.email-verified')</th>
+                    <th>{{ __('cooperation/admin/cooperation/residents.index.table.columns.date') }}</th>
+                    <th>{{ __('cooperation/admin/cooperation/residents.index.table.columns.name') }}</th>
+                    <th>{{ __('cooperation/admin/cooperation/residents.index.table.columns.street-house-number') }}</th>
+                    <th>{{ __('cooperation/admin/cooperation/residents.index.table.columns.zip-code') }}</th>
+                    <th>{{ __('cooperation/admin/cooperation/residents.index.table.columns.city') }}</th>
+                    <th>{{ __('cooperation/admin/cooperation/residents.index.table.columns.status') }}</th>
+                    <th>{{ __('cooperation/admin/cooperation/residents.index.table.columns.email-verified') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -54,7 +54,7 @@
                             <td data-order="0">
                                 <a class="btn btn-green btn-sm"
                                    href="{{ route('cooperation.admin.actions.verify-email', ['account' => $user->account]) }}">
-                                    @lang('default.verify')
+                                    {{ __('default.verify') }}
                                 </a>
                             </td>
                         @else

@@ -9,10 +9,10 @@
     @endphp
 
     @component('cooperation.mail.components.text')
-        @lang('cooperation/mail/account-created.salutation', [
+        {{ __('cooperation/mail/account-created.salutation', [
             'first_name' => $createdUser->first_name,
             'last_name' => $createdUser->last_name,
-        ])
+        ]) }}
     @endcomponent
 
     @component('cooperation.mail.components.text')
@@ -20,15 +20,15 @@
     @endcomponent
 
     @component('cooperation.mail.components.text')
-        @lang('cooperation/mail/account-created.confirm')
+        {{ __('cooperation/mail/account-created.confirm') }}
     @endcomponent
 
     @component('cooperation.mail.parts.centered-button', ['href' => $confirmUrl])
-        @lang('cooperation/mail/account-created.button')
+        {{ __('cooperation/mail/account-created.button') }}
     @endcomponent
 
     @component('cooperation.mail.components.text')
-        @lang('cooperation/mail/account-created.button-does-not-work')
+        {{ __('cooperation/mail/account-created.button-does-not-work') }}
     @endcomponent
 
     @include('cooperation.mail.parts.long-ahref', ['href' => $confirmUrl])
@@ -38,6 +38,6 @@
     @endcomponent
 
     @component('cooperation.mail.components.text')
-        @lang('cooperation/mail/account-created.kind_regards', ['app_name' => config('app.name')])
+        {{ __('cooperation/mail/account-created.kind_regards', ['app_name' => config('app.name')]) }}
     @endcomponent
 @endcomponent

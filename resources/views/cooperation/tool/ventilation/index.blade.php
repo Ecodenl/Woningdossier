@@ -11,7 +11,7 @@
         <div class="flex flex-row flex-wrap w-full">
             <div class="w-full">
                 <p style="margin-left: -5px">
-                    @lang('cooperation/tool/ventilation.index.intro.'.\Illuminate\Support\Str::slug($buildingVentilation->value))
+                    {{ __('cooperation/tool/ventilation.index.intro.'.\Illuminate\Support\Str::slug($buildingVentilation->value)) }}
                 </p>
             </div>
         </div>
@@ -421,9 +421,9 @@
                             $("p#improvement").html(data.improvement);
                         }
 
-                        @if(app()->isLocal())
+                        @env('local')
                         console.log(data.considerables);
-                        @endif
+                        @endenv
                         if (data.hasOwnProperty('considerables') && data.considerables.length !== 0) {
                             advices.html('<div class="w-full sm:w-3/4"><span class="heading-5">Verbetering</span></div><div class="w-full sm:w-1/4"><span class="heading-5">Meenemen in berekening ?</span></div>');
                             $.each(data.considerables, function (considerableId, considerable) {
@@ -465,9 +465,9 @@
                             indicationForCosts.hide();
                         }
 
-                        @if(App::environment('local'))
+                        @env('local')
                         console.log(data);
-                        @endif
+                        @endenv
                     }
                 });
             }

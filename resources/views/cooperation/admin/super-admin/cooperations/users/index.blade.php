@@ -7,10 +7,10 @@
         <table id="table" class="table fancy-table">
             <thead>
                 <tr>
-                    <th>@lang('woningdossier.cooperation.admin.super-admin.cooperations.cooperation-to-manage.users.index.table.created-at')</th>
-                    <th>@lang('woningdossier.cooperation.admin.super-admin.cooperations.cooperation-to-manage.users.index.table.name')</th>
-                    <th>@lang('woningdossier.cooperation.admin.super-admin.cooperations.cooperation-to-manage.users.index.table.email')</th>
-                    <th>@lang('woningdossier.cooperation.admin.super-admin.cooperations.cooperation-to-manage.users.index.table.actions')</th>
+                    <th>{{ __('woningdossier.cooperation.admin.super-admin.cooperations.cooperation-to-manage.users.index.table.created-at') }}</th>
+                    <th>{{ __('woningdossier.cooperation.admin.super-admin.cooperations.cooperation-to-manage.users.index.table.name') }}</th>
+                    <th>{{ __('woningdossier.cooperation.admin.super-admin.cooperations.cooperation-to-manage.users.index.table.email') }}</th>
+                    <th>{{ __('woningdossier.cooperation.admin.super-admin.cooperations.cooperation-to-manage.users.index.table.actions') }}</th>
                 </tr>
             </thead>
             <tbody>

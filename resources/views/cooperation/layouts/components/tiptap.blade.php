@@ -297,7 +297,7 @@
         </form>
 
         <button id="tiptap-modal-ok" type="button" class="btn btn-green w-full mx-0 mt-3 md:mt-0">
-            @lang('default.buttons.save')
+            {{ __('default.buttons.save') }}
         </button>
     @endcomponent
 

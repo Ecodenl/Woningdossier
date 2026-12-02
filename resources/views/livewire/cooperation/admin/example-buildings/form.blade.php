@@ -88,11 +88,11 @@
 
     <button wire:click="save" wire:loading.attr="disabled" wire:target="save" type="submit"
             class="btn btn-green w-full my-5">
-        @lang('default.buttons.save')
+        {{ __('default.buttons.save') }}
     </button>
 
     <h4 class="heading-4 mb-2">
-        @lang('cooperation/admin/example-buildings.components.contents.title')
+        {{ __('cooperation/admin/example-buildings.components.contents.title') }}
     </h4>
     <div x-data="tabs()">
         <nav class="nav-tabs tabs-square" wire:ignore>

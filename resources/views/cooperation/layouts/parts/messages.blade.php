@@ -1,14 +1,14 @@
 <div class="w-full relative z-100 flex flex-wrap justify-center {{$class ?? ''}}">
-    @if(session('success'))
+    @session('success')
         @component('cooperation.layouts.components.alert', ['color' => 'green'])
-            {{ session('success') }}
+            {{ $value }}
         @endcomponent
-    @endif
-    @if(session('warning'))
+    @endsession
+    @session('warning')
         @component('cooperation.layouts.components.alert', ['color' => 'yellow'])
-            {{ session('warning') }}
+            {{ $value }}
         @endcomponent
-    @endif
+    @endsession
     @if($errors->any())
         @component('cooperation.layouts.components.alert', ['color' => 'red'])
             <ul>

@@ -7,8 +7,8 @@
         <table id="table" class="table fancy-table">
             <thead>
                 <tr>
-                    <th>@lang('cooperation/admin/super-admin/translations.index.table.columns.name')</th>
-                    <th>@lang('cooperation/admin/super-admin/translations.index.table.columns.actions')</th>
+                    <th>{{ __('cooperation/admin/super-admin/translations.index.table.columns.name') }}</th>
+                    <th>{{ __('cooperation/admin/super-admin/translations.index.table.columns.actions') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -19,7 +19,7 @@
                         <td>
                             <a class="btn btn-blue"
                                href="{{route('cooperation.admin.super-admin.translations.edit', ['group' => str_replace('/', '_', $group)])}}">
-                                @lang('cooperation/admin/super-admin/translations.index.table.see')
+                                {{ __('cooperation/admin/super-admin/translations.index.table.see') }}
                             </a>
                         </td>
                     </tr>
@@ -30,26 +30,26 @@
                         <td>
                             <a class="btn btn-blue"
                                href="{{route('cooperation.admin.super-admin.translations.edit', ['group' => $step->short])}}">
-                                @lang('cooperation/admin/super-admin/translations.index.table.see')
+                                {{ __('cooperation/admin/super-admin/translations.index.table.see') }}
                             </a>
                         </td>
                     </tr>
                 @endforeach
                 <tr>
-                    <td>@lang('cooperation/admin/super-admin/translations.index.table.main-translations')</td>
+                    <td>{{ __('cooperation/admin/super-admin/translations.index.table.main-translations') }}</td>
                     <td>
                         <a class="btn btn-blue"
                            href="{{route('cooperation.admin.super-admin.translations.edit', ['group' => 'general'])}}">
-                            @lang('cooperation/admin/super-admin/translations.index.table.see')
+                            {{ __('cooperation/admin/super-admin/translations.index.table.see') }}
                         </a>
                     </td>
                 </tr>
                 <tr>
-                    <td>@lang('cooperation/admin/super-admin/translations.index.table.pdf')</td>
+                    <td>{{ __('cooperation/admin/super-admin/translations.index.table.pdf') }}</td>
                     <td>
                         <a class="btn btn-blue"
                            href="{{route('cooperation.admin.super-admin.translations.edit', ['group' => 'pdf-user-report'])}}">
-                            @lang('cooperation/admin/super-admin/translations.index.table.see')
+                            {{ __('cooperation/admin/super-admin/translations.index.table.see') }}
                         </a>
                     </td>
                 </tr>
@@ -58,7 +58,7 @@
                     <td>
                         <a class="btn btn-blue"
                            href="{{route('cooperation.admin.super-admin.translations.edit', ['group' => 'my-plan'])}}">
-                            @lang('cooperation/admin/super-admin/translations.index.table.see')
+                            {{ __('cooperation/admin/super-admin/translations.index.table.see') }}
                         </a>
                     </td>
                 </tr>
@@ -67,7 +67,7 @@
                     <td>
                         <a class="btn btn-blue"
                            href="{{route('cooperation.admin.super-admin.translations.edit', ['group' => 'home'])}}">
-                            @lang('cooperation/admin/super-admin/translations.index.table.see')
+                            {{ __('cooperation/admin/super-admin/translations.index.table.see') }}
                         </a>
                     </td>
                 </tr>
@@ -76,7 +76,7 @@
                     <td>
                         <a class="btn btn-blue"
                            href="{{route('cooperation.admin.super-admin.translations.edit', ['group' => 'cooperation_frontend_help'])}}">
-                            @lang('cooperation/admin/super-admin/translations.index.table.see')
+                            {{ __('cooperation/admin/super-admin/translations.index.table.see') }}
                         </a>
                     </td>
                 </tr>

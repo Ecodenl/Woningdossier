@@ -14,7 +14,7 @@
         @if($alerts->isEmpty())
             <li>
                 <p class="text-green text-sm">
-                    @lang('cooperation/frontend/layouts.navbar.alerts.empty')
+                    {{ __('cooperation/frontend/layouts.navbar.alerts.empty') }}
                 </p>
             </li>
         @else

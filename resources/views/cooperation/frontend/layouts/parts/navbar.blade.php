@@ -9,13 +9,13 @@
         @auth
             @if (Auth::check() && Hoomdossier::user()->isFillingToolForOtherBuilding())
                 <a href="{{route('cooperation.admin.stop-session')}}" class="btn btn-yellow">
-                    @lang('cooperation/frontend/layouts.navbar.stop-session')
+                    {{ __('cooperation/frontend/layouts.navbar.stop-session') }}
                 </a>
             @endif
             {{-- only show the "back to cooperation button when the user is an admin without resident role AND we're on the settings page AND there's only one --}}
             @if(Auth::check() && Hoomdossier::user()->can('access-admin') && ! Hoomdossier::user()->hasRole('resident') && Hoomdossier::user()->getRoleNames()->count() <= 1 && ! Hoomdossier::user()->isFillingToolForOtherBuilding())
                 <a href="{{ route('cooperation.admin.index') }}" class="btn btn-green">
-                    @lang('cooperation/frontend/layouts.navbar.back-to-cooperation')
+                    {{ __('cooperation/frontend/layouts.navbar.back-to-cooperation') }}
                 </a>
             @endif
 
@@ -36,7 +36,7 @@
                             <li>
                                 <a href="{{ route('cooperation.switch-language', ['cooperation' => $cooperation, 'locale' => $locale]) }}"
                                    class="in-text">
-                                    @lang('default.languages.'. $locale)
+                                    {{ __('default.languages.'. $locale) }}
                                 </a>
                             </li>
                         @endif
@@ -68,18 +68,18 @@
             @if (! Hoomdossier::user()->isFillingToolForOtherBuilding())
                 <p>
                     <a href="{{ route('cooperation.home') }}">
-                        @lang('default.start')
+                        {{ __('default.start') }}
                     </a>
                 </p>
             @endif
 {{--            <p>--}}
 {{--                <a class="text-blue" href="{{ route('cooperation.tool.ventilation.index') }}">--}}
-{{--                    @lang('cooperation/frontend/layouts.navbar.advise')--}}
+{{--                    {{ __('cooperation/frontend/layouts.navbar.advise') }}--}}
 {{--                </a>--}}
 {{--            </p>--}}
         @endif
 
-        @if(Auth::check())
+        @auth
             @include('cooperation.layouts.parts.role-switcher')
 
             <div>
@@ -93,10 +93,10 @@
                                                                 :inputSource="$masterInputSource"/>
             @can('viewAny', \App\Models\PrivateMessage::class)
                 <livewire:cooperation.frontend.layouts.parts.messages/>
-            @endif
+            @endauth
 
             {{-- Keep local for ease of use --}}
-            @if(app()->isLocal())
+            @env('local')
 {{--                @if($building instanceof \App\Models\Building && $building->hasCompletedScan(Scan::quick(), $masterInputSource))--}}
                     @component('cooperation.layouts.components.dropdown', ['label' => '<i class="icon-md icon-check-circle"></i>'])
                         {{-- Loaded in NavbarComposer --}}
@@ -114,7 +114,7 @@
                         @endforeach
                     @endcomponent
 {{--                @endif--}}
-            @endif
+            @endenv
 
             @component('cooperation.layouts.components.dropdown', ['label' => '<i class="icon-md icon-info"></i>'])
                 {{-- Loaded in NavbarComposer --}}
@@ -129,14 +129,14 @@
                 @endforeach
             @endcomponent
 
-            @if(app()->isLocal())
+            @env('local')
                 <div>
                     <a href="{{ route('cooperation.frontend.tool.simple-scan.my-plan.index', compact('scan')) }}"
                        class="flex flex-wrap justify-center items-center">
                         <i class="icon-md icon-house"></i>
                     </a>
                 </div>
-            @endif
+            @endenv
 
             @can('viewAny', [\App\Models\Media::class, \App\Helpers\HoomdossierSession::getInputSource(true), $building])
                 <div>
@@ -152,45 +152,45 @@
                     <li>
                         <a href="{{ route('cooperation.my-account.index', compact('cooperation')) }}"
                            class="in-text">
-                            @lang('woningdossier.cooperation.navbar.my-account')
+                            {{ __('woningdossier.cooperation.navbar.my-account') }}
                         </a>
 
-                        @if(app()->isLocal())
+                        @env('local')
                             <p>
                                 B: {{ $building->id }}
                                 <br>
                                 U: {{ $building->user->id }}
                             </p>
-                        @endif
+                        @endenv
                     </li>
                     <li>
                         <a href="{{ route('cooperation.my-account.two-factor-authentication.index', compact('cooperation')) }}"
                            class="in-text">
-                            @lang('woningdossier.cooperation.navbar.two-factor-authentication')
+                            {{ __('woningdossier.cooperation.navbar.two-factor-authentication') }}
                         </a>
                     </li>
                     <li>
                         <a href="{{ route('cooperation.privacy.index', compact('cooperation')) }}"
                            class="in-text">
-                            @lang('woningdossier.cooperation.navbar.privacy')
+                            {{ __('woningdossier.cooperation.navbar.privacy') }}
                         </a>
                     </li>
                     <li>
                         <a href="{{ route('cooperation.disclaimer.index', compact('cooperation')) }}"
                            class="in-text">
-                            @lang('woningdossier.cooperation.navbar.disclaimer')
+                            {{ __('woningdossier.cooperation.navbar.disclaimer') }}
                         </a>
                     </li>
                     <li>
                         <a href="{{ route('cooperation.frontend.help.index', compact('cooperation')) }}"
                            class="in-text">
-                            @lang('woningdossier.cooperation.navbar.help')
+                            {{ __('woningdossier.cooperation.navbar.help') }}
                         </a>
                     </li>
 {{--                    <li>--}}
 {{--                        <a href="{{ route('cooperation.my-account.cooperations.index', ['cooperation' => $cooperation->slug]) }}"--}}
 {{--                           class="in-text">--}}
-{{--                            @lang('my-account.cooperations.form.header')--}}
+{{--                            {{ __('my-account.cooperations.form.header') }}--}}
 {{--                        </a>--}}
 {{--                    </li>--}}
                     <li>

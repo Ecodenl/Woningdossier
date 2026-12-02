@@ -1,4 +1,4 @@
-<?php
+@php
     // where we will putt the answer by input source id
     $userInputValuesArray = [];
 
@@ -9,8 +9,7 @@
             'input_source' => $userInputValue->inputSource,
         ];
     }
-
-?>
+@endphp
 
 @foreach($userInputValuesArray as $userInputValue)
     @foreach ($inputValues as $inputValue)

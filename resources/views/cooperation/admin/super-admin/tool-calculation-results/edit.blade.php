@@ -47,7 +47,7 @@
 
         <div class="w-full mt-5">
             <button class="btn btn-green">
-                @lang('cooperation/admin/super-admin/tool-calculation-results.edit.form.submit')
+                {{ __('cooperation/admin/super-admin/tool-calculation-results.edit.form.submit') }}
             </button>
         </div>
     </form>

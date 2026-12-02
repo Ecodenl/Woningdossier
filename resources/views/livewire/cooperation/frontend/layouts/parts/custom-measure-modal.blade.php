@@ -12,14 +12,14 @@
             <input class="form-input"
                    wire:model.live="customMeasureApplicationsFormData.{{$index}}.name"
                    id="custom-measure-application-{{$index}}-name"
-                   placeholder="@lang('cooperation/frontend/shared.modals.add-measure.subject-placeholder')"
+                   placeholder="{{ __('cooperation/frontend/shared.modals.add-measure.subject-placeholder') }}"
                    @if($disabled) disabled @endif
             >
         @endcomponent
         <div class="w-full flex items-center">
             <i class="icon-sm icon-info mr-3"></i>
             <h6 class="heading-6">
-                @lang('cooperation/frontend/shared.modals.add-measure.info')
+                {{ __('cooperation/frontend/shared.modals.add-measure.info') }}
             </h6>
         </div>
         @component('cooperation.frontend.layouts.components.form-group', [
@@ -31,14 +31,14 @@
             <textarea class="form-input"
                       wire:model.live="customMeasureApplicationsFormData.{{$index}}.info"
                       id="custom-measure-application-{{$index}}-info"
-                      placeholder="@lang('cooperation/frontend/shared.modals.add-measure.info-placeholder')"
+                      placeholder="{{ __('cooperation/frontend/shared.modals.add-measure.info-placeholder') }}"
                       @if($disabled) disabled @endif
             ></textarea>
         @endcomponent
         <div class="w-full flex flex-wrap items-center">
             <i class="icon-sm icon-info mr-3"></i>
             <h6 class="heading-6">
-                @lang('cooperation/frontend/shared.modals.add-measure.measure-category')
+                {{ __('cooperation/frontend/shared.modals.add-measure.measure-category') }}
             </h6>
         </div>
         @component('cooperation.frontend.layouts.components.form-group', [
@@ -54,10 +54,10 @@
                         @if($disabled) disabled @endif
                 >
                     <option disabled selected value="">
-                        @lang('default.form.dropdown.choose')
+                        {{ __('default.form.dropdown.choose') }}
                     </option>
                     <option value="" class="text-red">
-                        @lang('default.form.dropdown.none')
+                        {{ __('default.form.dropdown.none') }}
                     </option>
                     @foreach($measures as $measure)
                         <option value="{{ $measure->id }}">
@@ -70,7 +70,7 @@
         <div class="w-full flex items-center">
             <i class="icon-sm icon-info mr-3"></i>
             <h6 class="heading-6">
-                @lang('cooperation/frontend/shared.modals.add-measure.costs')
+                {{ __('cooperation/frontend/shared.modals.add-measure.costs') }}
             </h6>
         </div>
          @component('cooperation.frontend.layouts.components.form-group', [
@@ -85,7 +85,7 @@
                        wire:model.live="customMeasureApplicationsFormData.{{$index}}.hide_costs">
                 <label for="custom-measure-application-{{$index}}-hide-costs">
                     <span class="checkmark"></span>
-                    <span>@lang('cooperation/frontend/shared.modals.add-measure.hide-costs')</span>
+                    <span>{{ __('cooperation/frontend/shared.modals.add-measure.hide-costs') }}</span>
                 </label>
             </div>
         @endcomponent
@@ -98,7 +98,7 @@
             <input class="form-input"
                    wire:model.live="customMeasureApplicationsFormData.{{$index}}.costs.from"
                    @if($disabled) disabled @endif
-                   id="custom-measure-application-{{$index}}-costs-from" placeholder="@lang('default.from')">
+                   id="custom-measure-application-{{$index}}-costs-from" placeholder="{{ __('default.from') }}">
         @endcomponent
         @component('cooperation.frontend.layouts.components.form-group', [
             'inputName' => "customMeasureApplicationsFormData.{$index}.costs.to",
@@ -109,12 +109,12 @@
             <input class="form-input"
                    wire:model.live="customMeasureApplicationsFormData.{{$index}}.costs.to"
                    @if($disabled) disabled @endif
-                   id="custom-measure-application-{{$index}}-costs-to" placeholder="@lang('default.to')">
+                   id="custom-measure-application-{{$index}}-costs-to" placeholder="{{ __('default.to') }}">
         @endcomponent
         <div class="w-full flex items-center">
             <i class="icon-sm icon-info mr-3"></i>
             <h6 class="heading-6">
-                @lang('cooperation/frontend/shared.modals.add-measure.savings-money')
+                {{ __('cooperation/frontend/shared.modals.add-measure.savings-money') }}
             </h6>
         </div>
         @component('cooperation.frontend.layouts.components.form-group', [
@@ -127,7 +127,7 @@
                    wire:model.live="customMeasureApplicationsFormData.{{$index}}.savings_money"
                    id="custom-measure-application-{{$index}}-savings-money"
                    @if($disabled) disabled @endif
-                   placeholder="@lang('cooperation/frontend/shared.modals.add-measure.savings-money')">
+                   placeholder="{{ __('cooperation/frontend/shared.modals.add-measure.savings-money') }}">
         @endcomponent
     </div>
     <div class="w-full border border-gray fixed left-0"></div>
@@ -137,9 +137,9 @@
                 class="btn btn-purple w-full">
             <i class="icon-xs icon-plus-purple mr-3"></i>
             @if($isNew)
-                @lang('cooperation/frontend/shared.modals.add-measure.save')
+                {{ __('cooperation/frontend/shared.modals.add-measure.save') }}
             @else
-                @lang('cooperation/frontend/shared.modals.add-measure.update')
+                {{ __('cooperation/frontend/shared.modals.add-measure.update') }}
             @endif
         </button>
     </div>

@@ -12,11 +12,11 @@
         <table id="table" class="table fancy-table">
             <thead>
                 <tr>
-                    <th>@lang('cooperation/admin/example-buildings.index.table.name')</th>
-                    <th>@lang('cooperation/admin/example-buildings.index.table.order')</th>
-                    <th>@lang('cooperation/admin/example-buildings.index.table.cooperation')</th>
-                    <th>@lang('cooperation/admin/example-buildings.index.table.default')</th>
-                    <th>@lang('cooperation/admin/example-buildings.index.table.actions')</th>
+                    <th>{{ __('cooperation/admin/example-buildings.index.table.name') }}</th>
+                    <th>{{ __('cooperation/admin/example-buildings.index.table.order') }}</th>
+                    <th>{{ __('cooperation/admin/example-buildings.index.table.cooperation') }}</th>
+                    <th>{{ __('cooperation/admin/example-buildings.index.table.default') }}</th>
+                    <th>{{ __('cooperation/admin/example-buildings.index.table.actions') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -51,7 +51,7 @@
                                   action="{{ route('cooperation.admin.example-buildings.destroy', compact('exampleBuilding')) }}">
                                 @csrf
                                 @method('DELETE')
-                                <button title="@lang('default.buttons.destroy')"
+                                <button title="{{ __('default.buttons.destroy') }}"
                                         type="submit" class="btn btn-outline-red inline-flex items-center destroy-example-building">
                                     <i class="icon-md icon-trash-can-red"></i>
                                 </button>
@@ -95,7 +95,7 @@
         });
 
         document.on('click', '.destroy-example-building', function (event) {
-            if (! this.classList.contains('destroy-example-building') || ! confirm('@lang('cooperation/admin/example-buildings.destroy.confirm')')) {
+            if (! this.classList.contains('destroy-example-building') || ! confirm('{{ __('cooperation/admin/example-buildings.destroy.confirm') }}')) {
                 event.preventDefault();
                 return false;
             }

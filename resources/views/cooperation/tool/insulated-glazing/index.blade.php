@@ -176,7 +176,7 @@
                             ])
                         @endslot
 
-                        <span class="input-group-prepend">@lang('general.unit.square-meters.title')</span>
+                        <span class="input-group-prepend">{{ __('general.unit.square-meters.title') }}</span>
                         <input type="text" name="building_features[window_surface]"
                                value="{{ old('building_features.window_surface', \App\Helpers\Hoomdossier::getMostCredibleValue($building->buildingFeatures(), 'window_surface')) }}"
                                class="form-input">
@@ -281,7 +281,7 @@
                         ])
                     @endslot
 
-                    <span class="input-group-prepend">@lang('general.unit.year.title')</span>
+                    <span class="input-group-prepend">{{ __('general.unit.year.title') }}</span>
                     <input type="text" name="building_paintwork_statuses[last_painted_year]"
                            class="form-input"
                            value="{{ old('building_paintwork_statuses.last_painted_year', Hoomdossier::getMostCredibleValueFromCollection($buildingPaintworkStatusesOrderedOnInputSourceCredibility, 'last_painted_year')) }}">
@@ -410,7 +410,7 @@
                         'translation' => 'insulated-glazing.taking-into-account.paintwork_year',
                         'withInputSource' => false,
                     ])
-                        <span class="input-group-prepend">@lang('general.unit.year.title')</span>
+                        <span class="input-group-prepend">{{ __('general.unit.year.title') }}</span>
                         <input type="text" id="paintwork_year" class="form-input disabled" disabled=""
                                value="0">
                     @endcomponent
@@ -497,9 +497,9 @@
                             $("input#paintwork_year").val(data.paintwork.year);
                         }
 
-                        @if(App::environment('local'))
+                        @env('local')
                         console.log(data);
-                        @endif
+                        @endenv
 
                     }
                 });

@@ -19,7 +19,7 @@
             @method('PUT')
 
             <h3 class="w-full heading-4 mb-4">
-                @lang('cooperation/admin/buildings.edit.account-user-info-title')
+                {{ __('cooperation/admin/buildings.edit.account-user-info-title') }}
             </h3>
 
             @component('cooperation.frontend.layouts.components.form-group', [
@@ -51,13 +51,13 @@
                        value="{{ old('accounts.email', $account->email) }}"
                        x-on:change="checkEmail($el, @js($account->email));">
                 <p class="text-red w-full text-left mb-2" x-show="showEmailWarning" x-cloak>
-                    @lang('auth.register.form.possible-wrong-email')
+                    {{ __('auth.register.form.possible-wrong-email') }}
                 </p>
                 <p class="text-red w-full text-left mb-2" x-show="alreadyMember" x-cloak>
-                    @lang('cooperation/admin/users.create.form.already-member')
+                    {{ __('cooperation/admin/users.create.form.already-member') }}
                 </p>
                 <p class="text-red w-full text-left mb-2" x-show="emailExists" x-cloak>
-                    @lang('cooperation/admin/users.create.form.already-member')
+                    {{ __('cooperation/admin/users.create.form.already-member') }}
                 </p>
             @endcomponent
             @component('cooperation.frontend.layouts.components.form-group', [
@@ -95,7 +95,7 @@
             {{-- TODO: Roles? --}}
 
             <h3 class="w-full heading-4 my-4">
-                @lang('cooperation/admin/buildings.edit.address-info-title')
+                {{ __('cooperation/admin/buildings.edit.address-info-title') }}
             </h3>
 
             <div class="w-full sm:w-8/12">
@@ -107,7 +107,7 @@
 
             <div class="w-full mt-5">
                 <button type="submit" class="btn btn-green">
-                    @lang('cooperation/admin/buildings.edit.form.submit')
+                    {{ __('cooperation/admin/buildings.edit.form.submit') }}
                 </button>
             </div>
         </form>

@@ -33,7 +33,7 @@
                                id="current-{{ $tag }}">
                         <div class="flex w-full items-center">
                             <span class="whitespace-nowrap text-center rounded font-bold bg-green text-white p-1 py-2 text-xs overflow-hidden">
-                                @lang('cooperation/admin/cooperation/cooperation-admin/settings.index.current')
+                                {{ __('cooperation/admin/cooperation/cooperation-admin/settings.index.current') }}
                                 {{$image->filename}}
                             </span>
                             @can('delete', [$image, HoomdossierSession::getInputSource(true)])
@@ -67,13 +67,13 @@
                         <input id="{{$kebabShort}}" type="text"
                                value="{{old("cooperation_settings.{$short}", $setting?->value)}}"
                                class="form-input"
-                               placeholder="@lang("cooperation/admin/cooperation/cooperation-admin/settings.form.{$kebabShort}.placeholder")"
+                               placeholder="{{ __("cooperation/admin/cooperation/cooperation-admin/settings.form.{$kebabShort}.placeholder") }}"
                                name="cooperation_settings[{{$short}}]">
                         @break
                     @case('textarea')
                         <textarea id="{{$kebabShort}}" type="text"
                                   class="form-input h-64"
-                                  placeholder="@lang("cooperation/admin/cooperation/cooperation-admin/settings.form.{$kebabShort}.placeholder")"
+                                  placeholder="{{ __("cooperation/admin/cooperation/cooperation-admin/settings.form.{$kebabShort}.placeholder") }}"
                                   name="cooperation_settings[{{$short}}]"
                         >{{old("cooperation_settings.{$short}", $setting?->value)}}</textarea>
                         @break
@@ -83,7 +83,7 @@
 
         <div class="w-full mt-5">
             <button type="submit" class="btn btn-green">
-                @lang('default.buttons.update')
+                {{ __('default.buttons.update') }}
             </button>
         </div>
     </form>

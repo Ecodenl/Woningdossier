@@ -30,9 +30,9 @@
 
         <td>
             @if($questionnaireBeingProcessed)
-                <div title="@lang('woningdossier.cooperation.admin.cooperation.reports.index.table.report-in-queue')">
+                <div title="{{ __('woningdossier.cooperation.admin.cooperation.reports.index.table.report-in-queue') }}">
                     <button class="btn btn-green flex items-center" type="button" disabled>
-                        @lang('cooperation/frontend/tool.my-plan.downloads.create-report')
+                        {{ __('cooperation/frontend/tool.my-plan.downloads.create-report') }}
                         <i class="icon-sm icon-ventilation-fan animate-spin-slow ml-1"></i>
                     </button>
                 </div>
@@ -45,7 +45,7 @@
                            value="{{$questionnaire->id}}">
 
                     <button class="btn btn-green" type="submit">
-                        @lang('cooperation/frontend/tool.my-plan.downloads.create-report')
+                        {{ __('cooperation/frontend/tool.my-plan.downloads.create-report') }}
                     </button>
                 </form>
             @endif

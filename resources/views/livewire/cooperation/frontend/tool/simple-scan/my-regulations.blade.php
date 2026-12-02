@@ -17,27 +17,27 @@
                         <span class="w-full mx-1 flex justify-between items-center">
                             @if($isRefreshing)
                                 <i class="icon-md icon-ventilation-fan animate-spin-slow"></i>
-                                @lang('cooperation/frontend/tool.my-regulations.refreshed.busy')
+                                {{ __('cooperation/frontend/tool.my-regulations.refreshed.busy') }}
                             @else
-                                @lang('cooperation/frontend/tool.my-regulations.refreshed.ready')
+                                {{ __('cooperation/frontend/tool.my-regulations.refreshed.ready') }}
                             @endif
                         </span>
                     </button>
                     @if($building->user->regulations_refreshed_at instanceof DateTime)
-                        <h6 class="heading-6 text-purple">@lang('cooperation/frontend/tool.my-regulations.refreshed.last', ['date' => $building->user->regulations_refreshed_at->format('Y-m-d H:i')])</h6>
+                        <h6 class="heading-6 text-purple">{{ __('cooperation/frontend/tool.my-regulations.refreshed.last', ['date' => $building->user->regulations_refreshed_at->format('Y-m-d H:i')]) }}</h6>
                     @else
-                        <h6 class="heading-6 text-purple">@lang('cooperation/frontend/tool.my-regulations.refreshed.not')</h6>
+                        <h6 class="heading-6 text-purple">{{ __('cooperation/frontend/tool.my-regulations.refreshed.not') }}</h6>
                     @endif
                 </div>
             @else
                 <div class="flex items-center gap-x-2">
                     <button class="btn btn-purple" type="button" disabled>
                         <span class="w-full mx-1 flex justify-between items-center">
-                            @lang('cooperation/frontend/tool.my-regulations.refreshed.ready')
+                            {{ __('cooperation/frontend/tool.my-regulations.refreshed.ready') }}
                         </span>
                     </button>
                     <h6 class="heading-6 text-red">
-                        @lang('cooperation/frontend/tool.my-regulations.refreshed.not-available')
+                        {{ __('cooperation/frontend/tool.my-regulations.refreshed.not-available') }}
                     </h6>
                 </div>
             @endcan
@@ -46,7 +46,7 @@
                 @foreach($relevantRegulations as $regulationType => $relevantRegulationsForType)
                     <div x-bind="container" data-tab="{{ $regulationType }}">
                         <p x-show="selected === null">
-                            @lang("cooperation/frontend/tool.my-regulations.container.intro.{$regulationType}")
+                            {{ __("cooperation/frontend/tool.my-regulations.container.intro.{$regulationType}") }}
                         </p>
 
                         @foreach($relevantRegulationsForType as $regulation)
@@ -84,7 +84,7 @@
                                             </span>
                                         @endif
                                     </div>
-                                    @if(App::isLocal())
+                                    @env('local')
                                         <div class="flex flex-wrap flex-row w-full items-center">
                                             <span class="flex as-text mr-1">
                                                 Verbeterjehuis maatregelen:
@@ -96,7 +96,7 @@
                                                 </span>
                                             @endforeach
                                         </div>
-                                    @endif
+                                    @endenv
                                 </div>
 
                                 <div x-show="selected === '{{ $regulation['Id'] }}'" class="detail-wrapper">
@@ -105,7 +105,7 @@
                                     @if(! empty($regulation['ProviderUrl']))
                                         <a target="_blank" rel="nofollow" href="{{ $regulation['ProviderUrl'] }}"
                                            class="btn btn-green">
-                                            @lang('cooperation/frontend/tool.my-regulations.provider.to')
+                                            {{ __('cooperation/frontend/tool.my-regulations.provider.to') }}
                                         </a>
                                     @endif
                                 </div>

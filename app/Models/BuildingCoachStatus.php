@@ -30,8 +30,6 @@ use Illuminate\Database\Eloquent\Model;
  */
 class BuildingCoachStatus extends Model
 {
-    protected $table = 'building_coach_statuses';
-
     protected $fillable = [
         'coach_id', 'status', 'building_id',
     ];

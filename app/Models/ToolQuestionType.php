@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use App\Traits\HasShortTrait;
 use App\Traits\Models\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
@@ -30,6 +31,7 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|ToolQuestionType whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('name', 'short')]
 class ToolQuestionType extends Model
 {
     use HasTranslations, HasShortTrait;
@@ -38,10 +40,6 @@ class ToolQuestionType extends Model
         'name',
     ];
 
-    protected $fillable = [
-        'name',
-        'short'
-    ];
 
     protected function casts(): array
     {

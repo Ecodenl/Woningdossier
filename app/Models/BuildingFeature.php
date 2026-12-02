@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use App\Observers\BuildingFeatureObserver;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use App\Traits\GetMyValuesTrait;
@@ -96,6 +97,7 @@ use OwenIt\Auditing\Contracts\Auditable;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|BuildingFeature whereWindowSurface($value)
  * @mixin \Eloquent
  */
+#[Fillable('example_building_id', 'element_values', 'plastered_wall_surface', 'building_type_category_id', 'building_type_id', 'building_id', 'wall_joints', 'cavity_wall', 'contaminated_wall_joints', 'wall_surface', 'insulation_wall_surface', 'building_layers', 'surface', 'floor_surface', 'monument', 'insulation_surface', 'build_year', 'input_source_id', 'facade_plastered_painted', 'facade_plastered_surface_id', 'facade_damaged_paintwork_id', 'window_surface', 'roof_type_id', 'energy_label_id')]
 #[ObservedBy([BuildingFeatureObserver::class])]
 class BuildingFeature extends Model implements Auditable
 {
@@ -104,32 +106,6 @@ class BuildingFeature extends Model implements Auditable
         \App\Traits\Models\Auditable,
         HasFactory;
 
-    protected $fillable = [
-        'example_building_id',
-        'element_values',
-        'plastered_wall_surface',
-        'building_type_category_id',
-        'building_type_id',
-        'building_id',
-        'wall_joints',
-        'cavity_wall',
-        'contaminated_wall_joints',
-        'wall_surface',
-        'insulation_wall_surface',
-        'building_layers',
-        'surface',
-        'floor_surface',
-        'monument',
-        'insulation_surface',
-        'build_year',
-        'input_source_id',
-        'facade_plastered_painted',
-        'facade_plastered_surface_id',
-        'facade_damaged_paintwork_id',
-        'window_surface',
-        'roof_type_id',
-        'energy_label_id',
-    ];
 
     public function building(): BelongsTo
     {

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -59,19 +60,12 @@ use Illuminate\Support\Facades\App;
  * @method static Builder<static>|SubStep whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('name', 'slug', 'order', 'step_id', 'conditions', 'sub_step_template_id')]
 class SubStep extends Model
 {
     use HasFactory,
         HasTranslations;
 
-    protected $fillable = [
-        'name',
-        'slug',
-        'order',
-        'step_id',
-        'conditions',
-        'sub_step_template_id'
-    ];
     protected $translatable = [
         'name',
         'slug',

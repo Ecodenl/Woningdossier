@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use App\Traits\GetMyValuesTrait;
 use App\Traits\GetValueTrait;
 use Illuminate\Database\Eloquent\Model;
@@ -37,17 +38,11 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Considerable whereUserId($value)
  * @mixin \Eloquent
  */
+#[Fillable('user_id', 'input_source_id', 'considerable_id', 'considerable_type', 'is_considering')]
 class Considerable extends Model
 {
     use GetMyValuesTrait, GetValueTrait;
 
-    protected $fillable = [
-        'user_id',
-        'input_source_id',
-        'considerable_id',
-        'considerable_type',
-        'is_considering',
-    ];
 
     protected function casts(): array
     {

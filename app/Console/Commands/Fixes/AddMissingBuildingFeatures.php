@@ -2,25 +2,17 @@
 
 namespace App\Console\Commands\Fixes;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Models\InputSource;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
+#[Signature('fixes:add-missing-building-features')]
+#[Description('Command description')]
 class AddMissingBuildingFeatures extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'fixes:add-missing-building-features';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Command description';
 
     /**
      * Execute the console command.

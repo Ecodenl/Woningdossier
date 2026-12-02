@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\RouteKey;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -63,6 +65,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @method static Builder<static>|Step withoutChildren()
  * @mixin \Eloquent
  */
+#[Fillable('slug', 'name', 'order')]
+#[RouteKey('slug')]
 #[ScopedBy([NoGeneralDataScope::class])]
 class Step extends Model
 {
@@ -70,7 +74,6 @@ class Step extends Model
         HasShortTrait,
         HasTranslations;
 
-    protected $fillable = ['slug', 'name', 'order'];
 
     protected $translatable = [
         'name',
@@ -118,10 +121,6 @@ class Step extends Model
         return parent::resolveChildRouteBinding($childType, $value, $field);
     }
 
-    public function getRouteKeyName(): string
-    {
-        return 'slug';
-    }
 
     public function isDynamic(): bool
     {

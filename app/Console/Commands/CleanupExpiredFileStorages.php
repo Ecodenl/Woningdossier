@@ -2,25 +2,17 @@
 
 namespace App\Console\Commands;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Models\FileStorage;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Storage;
 
+#[Signature('file-storages:cleanup-expired')]
+#[Description('This will delete all file storages with its files that are considered to be expired.')]
 class CleanupExpiredFileStorages extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'file-storages:cleanup-expired';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'This will delete all file storages with its files that are considered to be expired.';
 
     /**
      * Execute the console command.

@@ -2,25 +2,17 @@
 
 namespace App\Console\Commands\AVG;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Support\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
+#[Signature('avg:cleanup-password-resets')]
+#[Description('Cleanup the old password resets')]
 class CleanupPasswordResets extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'avg:cleanup-password-resets';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Cleanup the old password resets';
 
     /**
      * Execute the console command.

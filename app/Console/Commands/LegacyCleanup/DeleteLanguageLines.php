@@ -2,27 +2,17 @@
 
 namespace App\Console\Commands\LegacyCleanup;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Models\LanguageLine;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
+#[Signature('language-lines:delete')]
+#[Description('This command deletes the groups or/and keys given in the properties set, this command is here to be updated each time with new language lines to delete.')]
 class DeleteLanguageLines extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'language-lines:delete';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    // previously we had to create a migration each time language lines had to be removed from the database
-    // these were just migrations with identical code, but different groups or keys
-    protected $description = 'This command deletes the groups or/and keys given in the properties set, this command is here to be updated each time with new language lines to delete.';
 
     protected array $translationKeys = [
         'pdf/user-report.general-data.resume-energy-saving-measures.table.planned-year',

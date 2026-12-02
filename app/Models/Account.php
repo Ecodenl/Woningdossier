@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use App\Observers\AccountObserver;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -55,17 +57,14 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Account whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('email', 'password', 'email_verified_at', 'old_email', 'old_email_token')]
+#[Hidden('password', 'remember_token')]
 #[ObservedBy([AccountObserver::class])]
 class Account extends Authenticatable implements MustVerifyEmail
 {
     use HasFactory, Notifiable, TwoFactorAuthenticatable;
 
-    protected $fillable = ['email', 'password', 'email_verified_at', 'old_email', 'old_email_token',
-    ];
 
-    protected $hidden = [
-        'password', 'remember_token',
-    ];
 
     /**
      * Get the attributes that should be cast.

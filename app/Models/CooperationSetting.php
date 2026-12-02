@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use App\Traits\HasMedia;
 use Illuminate\Database\Eloquent\Builder;
@@ -44,14 +45,12 @@ use Plank\Mediable\MediableInterface;
  * @method static Builder<static>|CooperationSetting withMediaMatchAll(bool $tags = [], bool $withVariants = false)
  * @mixin \Eloquent
  */
+#[Fillable('cooperation_id', 'short', 'value')]
 class CooperationSetting extends Model implements Auditable, MediableInterface
 {
     use HasMedia,
         \App\Traits\Models\Auditable;
 
-    public $fillable = [
-        'cooperation_id', 'short', 'value',
-    ];
 
     # Model methods
     //

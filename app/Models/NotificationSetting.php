@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Model;
 
@@ -29,11 +30,9 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|NotificationSetting whereUserId($value)
  * @mixin \Eloquent
  */
+#[Fillable('user_id', 'type_id', 'interval_id', 'last_notified_at')]
 class NotificationSetting extends Model
 {
-    protected $fillable = [
-        'user_id', 'type_id', 'interval_id', 'last_notified_at',
-    ];
 
     /**
      * Get the attributes that should be cast.

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Traits\GetMyValuesTrait;
 use App\Traits\GetValueTrait;
@@ -42,15 +43,13 @@ use OwenIt\Auditing\Contracts\Auditable;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|StepComment whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('comment', 'input_source_id', 'building_id', 'short', 'step_id')]
 class StepComment extends Model implements Auditable
 {
     use GetValueTrait,
         GetMyValuesTrait,
         \App\Traits\Models\Auditable;
 
-    protected $fillable = [
-        'comment', 'input_source_id', 'building_id', 'short', 'step_id',
-    ];
 
     /**
      * Return the step of a comment.

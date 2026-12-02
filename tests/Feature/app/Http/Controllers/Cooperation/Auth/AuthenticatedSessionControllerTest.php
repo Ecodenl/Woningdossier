@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Http\Controllers\Cooperation\Auth;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\MappingType;
 use App\Jobs\CheckBuildingAddress;
 use App\Jobs\RefreshRegulationsForBuildingUser;
@@ -19,14 +21,14 @@ use Illuminate\Support\Facades\Hash;
 use Tests\MocksLvbag;
 use Tests\TestCase;
 
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class AuthenticatedSessionControllerTest extends TestCase
 {
     use WithFaker,
         MocksLvbag,
         RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     protected $followRedirects = true;
 

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Support\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -28,16 +29,11 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|IntegrationProcess whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('integration_id', 'building_id', 'process', 'synced_at')]
 class IntegrationProcess extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'integration_id',
-        'building_id',
-        'process',
-        'synced_at',
-    ];
 
     protected function casts(): array
     {

@@ -2,6 +2,9 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\RouteKey;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use App\Observers\CooperationObserver;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use App\Enums\Country;
@@ -76,6 +79,9 @@ use Plank\Mediable\MediableInterface;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Cooperation withoutTrashed()
  * @mixin \Eloquent
  */
+#[Fillable('name', 'slug', 'country', 'cooperation_email', 'website_url', 'econobis_wildcard', 'econobis_api_key')]
+#[Hidden('econobis_api_key')]
+#[RouteKey('slug')]
 #[ObservedBy([CooperationObserver::class])]
 class Cooperation extends Model implements MediableInterface
 {
@@ -83,18 +89,8 @@ class Cooperation extends Model implements MediableInterface
         HasMedia,
         SoftDeletes;
 
-    protected $fillable = [
-        'name', 'slug', 'country', 'cooperation_email', 'website_url', 'econobis_wildcard', 'econobis_api_key',
-    ];
 
-    protected $hidden = [
-        'econobis_api_key',
-    ];
 
-    public function getRouteKeyName()
-    {
-        return 'slug';
-    }
 
     // Model methods
     public function getCountry(): Country

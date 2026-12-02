@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Cooperation\Admin\SuperAdmin;
 
+use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -51,10 +52,9 @@ class ClientController extends Controller
             ->with('success', __('cooperation/admin/super-admin/clients.update.success'));
     }
 
+    #[Authorize('delete', 'client')]
     public function destroy(Cooperation $cooperation, Client $client): RedirectResponse
     {
-        Gate::authorize('delete', $client);
-
         $client->delete();
 
         return to_route('cooperation.admin.super-admin.clients.index')

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -44,21 +45,11 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  * @method static Builder<static>|Mapping whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('conditions', 'from_model_type', 'from_model_id', 'from_value', 'target_model_type', 'target_model_id', 'target_value', 'target_data')]
 class Mapping extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'conditions',
-        'from_model_type',
-        'from_model_id',
-        'from_value',
-
-        'target_model_type',
-        'target_model_id',
-        'target_value',
-        'target_data'
-    ];
 
     protected function casts(): array
     {

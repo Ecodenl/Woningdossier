@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Model;
 
@@ -26,9 +27,9 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|BuildingPermission whereUserId($value)
  * @mixin \Eloquent
  */
+#[Fillable('user_id', 'building_id')]
 class BuildingPermission extends Model
 {
-    protected $fillable = ['user_id', 'building_id'];
 
     /**
      * Get the attributes that should be cast.

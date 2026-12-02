@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Http\Controllers\Api;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\Country;
 use App\Helpers\Arr;
 use App\Models\Client;
@@ -16,14 +18,14 @@ use Laravel\Sanctum\Sanctum;
 use Tests\MocksLvbag;
 use Tests\TestCase;
 
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class RegisterControllerTest extends TestCase
 {
     use WithFaker,
         RefreshDatabase,
         MocksLvbag;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private array $formData;
 

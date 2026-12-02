@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -49,6 +50,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Questionnaire whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('name', 'step_id', 'cooperation_id', 'is_active', 'order')]
 class Questionnaire extends Model
 {
     use HasFactory,
@@ -59,9 +61,6 @@ class Questionnaire extends Model
         'name',
     ];
 
-    protected $fillable = [
-        'name', 'step_id', 'cooperation_id', 'is_active', 'order',
-    ];
 
     protected function casts(): array
     {

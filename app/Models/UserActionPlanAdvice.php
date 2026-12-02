@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use App\Observers\UserActionPlanAdviceObserver;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
@@ -90,6 +92,8 @@ use OwenIt\Auditing\Contracts\Auditable;
  * @method static Builder<static>|UserActionPlanAdvice withInvisible()
  * @mixin \Eloquent
  */
+#[Table('user_action_plan_advices')]
+#[Fillable('user_id', 'input_source_id', 'user_action_plan_advisable_type', 'user_action_plan_advisable_id', 'category', 'visible', 'order', 'costs', 'savings_gas', 'savings_electricity', 'savings_money', 'year', 'planned', 'planned_year', 'step_id', 'loan_available', 'subsidy_available')]
 #[ObservedBy([UserActionPlanAdviceObserver::class])]
 #[ScopedBy(VisibleScope::class)]
 class UserActionPlanAdvice extends Model implements Auditable
@@ -99,27 +103,7 @@ class UserActionPlanAdvice extends Model implements Auditable
         GetMyValuesTrait,
         \App\Traits\Models\Auditable;
 
-    protected $table = 'user_action_plan_advices';
 
-    protected $fillable = [
-        'user_id',
-        'input_source_id',
-        'user_action_plan_advisable_type',
-        'user_action_plan_advisable_id',
-        'category',
-        'visible',
-        'order',
-        'costs',
-        'savings_gas',
-        'savings_electricity',
-        'savings_money',
-        'year',
-        'planned',
-        'planned_year',
-        'step_id',
-        'loan_available',
-        'subsidy_available'
-    ];
 
     protected array $ignoreAttributes = [
         'loan_available',

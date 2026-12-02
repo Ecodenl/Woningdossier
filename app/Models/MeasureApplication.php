@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Appends;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use App\Observers\MeasureApplicationObserver;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
@@ -73,6 +75,8 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
  * @method static Builder<static>|MeasureApplication whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('measure_name', 'measure_info', 'configurations', 'cost_range', 'savings_money')]
+#[Appends('name')]
 #[ObservedBy([MeasureApplicationObserver::class])]
 class MeasureApplication extends Model
 {
@@ -87,13 +91,7 @@ class MeasureApplication extends Model
         'measure_name', 'measure_info', 'cost_unit', 'maintenance_unit',
     ];
 
-    protected $fillable = [
-        'measure_name', 'measure_info', 'configurations', 'cost_range', 'savings_money',
-    ];
 
-    protected $appends = [
-        'name',
-    ];
 
     protected function casts(): array
     {

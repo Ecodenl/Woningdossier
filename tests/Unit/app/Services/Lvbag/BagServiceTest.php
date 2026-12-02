@@ -2,6 +2,8 @@
 
 namespace Tests\Unit\app\Services\Lvbag;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Services\Lvbag\BagService;
 use Database\Seeders\DatabaseSeeder;
 use Ecodenl\LvbagPhpWrapper\Client;
@@ -11,12 +13,12 @@ use Illuminate\Support\Facades\Artisan;
 use Mockery\MockInterface;
 use Tests\TestCase;
 
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class BagServiceTest extends TestCase
 {
     use RefreshDatabase, WithFaker;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     protected function setUp(): void
     {

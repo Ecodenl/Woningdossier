@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Jobs\SendUnreadMessageCountEmail;
 use App\Models\Building;
 use App\Models\Cooperation;
@@ -17,22 +19,11 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
+#[Signature('send:notifications {--type=private-message : Notification type to send, if left empty all notification types will be sent.}')]
+#[Description('Send the user notifications based on their interval and last_notified_at')]
 class SendNotifications extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'send:notifications
-                            {--type=private-message : Notification type to send, if left empty all notification types will be sent.}';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Send the user notifications based on their interval and last_notified_at';
 
     /**
      * Execute the console command.

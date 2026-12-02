@@ -15,6 +15,7 @@ return [
 
     // The navigation shown when SmartTwin drives the technical part of the scan.
     'nav' => [
+        'menu' => 'Menu',
         'dashboard' => 'Dashboard',
         'woningdossier' => 'Woningdossier',
         'files' => '{0} Bestanden|{1} 1 Bestand|[2,*] :count Bestanden',

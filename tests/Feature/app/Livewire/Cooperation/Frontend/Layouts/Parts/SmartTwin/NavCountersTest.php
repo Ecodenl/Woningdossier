@@ -10,6 +10,8 @@ use App\Models\Building;
 use App\Models\Cooperation;
 use App\Models\InputSource;
 use App\Models\Media;
+use App\Models\PrivateMessage;
+use App\Models\PrivateMessageView;
 use App\Models\Role;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
@@ -93,6 +95,24 @@ final class NavCountersTest extends TestCase
     private function residentComponent(): Testable
     {
         return $this->componentFor($this->building->user, InputSource::resident(), RoleHelper::ROLE_RESIDENT);
+    }
+
+    /** The menu button of a small screen shows the count while the items are closed, so it has to hear of it. */
+    public function test_it_tells_the_menu_button_how_many_messages_are_unread(): void
+    {
+        $component = $this->residentComponent()->assertSeeHtml("\$dispatch('nav-unread', 0)");
+
+        $message = PrivateMessage::create([
+            'message' => 'Hoi', 'building_id' => $this->building->id, 'from_user' => 'Coach',
+            'from_cooperation_id' => $this->cooperation->id, 'is_public' => true,
+        ]);
+        PrivateMessageView::where('private_message_id', $message->id)->delete();
+        PrivateMessageView::create([
+            'private_message_id' => $message->id, 'user_id' => $this->building->user_id,
+            'input_source_id' => InputSource::resident()->id,
+        ]);
+
+        $component->call('$refresh')->assertSeeHtml("\$dispatch('nav-unread', 1)");
     }
 
     public function test_the_label_has_no_count_without_files(): void

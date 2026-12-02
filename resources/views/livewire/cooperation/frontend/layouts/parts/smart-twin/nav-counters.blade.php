@@ -1,4 +1,6 @@
-<div class="flex flex-row items-center space-x-8 xl:space-x-12" wire:poll.10s>
+<div class="nav-group" wire:poll.10s>
+    {{-- Tells the menu button of a small screen. Keyed by the count, so it says so again when that changes. --}}
+    <span class="hidden" wire:key="nav-unread-{{ $messageCount }}" x-data x-init="$nextTick(() => $dispatch('nav-unread', {{ $messageCount }}))"></span>
     @if($canViewFiles)
         <a href="{{ $fileUrl }}"
            class="nav-item @if(RouteLogic::inSharedFiles(Route::currentRouteName())) is-active @endif">

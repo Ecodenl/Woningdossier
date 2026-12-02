@@ -38,5 +38,4 @@ class QuestionOption extends Model
     protected $translatable = [
         'name',
     ];
-
 }

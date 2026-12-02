@@ -39,5 +39,4 @@ class UserActionPlanAdviceComments extends Model
 {
     use GetValueTrait;
     use GetMyValuesTrait;
-
 }

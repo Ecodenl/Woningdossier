@@ -41,5 +41,4 @@ use Illuminate\Database\Eloquent\Model;
 class DossierSetting extends Model
 {
     use HasFactory, GetMyValuesTrait, GetValueTrait;
-
 }

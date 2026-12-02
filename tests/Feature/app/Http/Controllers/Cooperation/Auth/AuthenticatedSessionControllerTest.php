@@ -183,5 +183,4 @@ final class AuthenticatedSessionControllerTest extends TestCase
 
         Bus::assertDispatched(RefreshRegulationsForBuildingUser::class);
     }
-
 }

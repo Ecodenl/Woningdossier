@@ -19,6 +19,7 @@ use App\Models\User;
 use App\Models\UserActionPlanAdvice;
 use App\Services\ExecutedAdviceService;
 use App\Services\SmartTwin\HouseData;
+use App\Services\SmartTwin\SmartTwinLabels;
 use App\Services\SmartTwin\WoonplanLock;
 use App\Services\ToolQuestionService;
 use Database\Seeders\DatabaseSeeder;
@@ -85,9 +86,12 @@ final class HouseDataPageTest extends TestCase
 
     /**
      * The woonplan SmartTwin's import leaves: a card for cavity wall insulation for everyone, and the
-     * package with SmartTwin's calculation of the dwelling as it is.
+     * package with SmartTwin's calculation and description of the dwelling as it is.
+     *
+     * @param  array<string, mixed>       $currentResult
+     * @param  null|array<string, mixed>  $currentProperties
      */
-    private function switchToSmartTwin(): UserActionPlanAdvice
+    private function switchToSmartTwin(array $currentResult = ['energyLabel' => 'C'], ?array $currentProperties = null): UserActionPlanAdvice
     {
         $measure = MeasureApplication::findByShort('cavity-wall-insulation');
         $rows = [];
@@ -110,7 +114,8 @@ final class HouseDataPageTest extends TestCase
             'building_id'             => $this->building->id,
             'input_source_id'         => InputSource::coach()->id,
             'measure_application_ids' => [$measure->id],
-            'current_result'          => ['energyLabel' => 'C'],
+            'current_result'          => $currentResult,
+            'current_properties'      => $currentProperties,
             'scenario_result'         => ['energyLabel' => 'A+++'],
             'imported_at'             => Carbon::parse('2026-10-14 10:00'),
         ]);
@@ -138,14 +143,93 @@ final class HouseDataPageTest extends TestCase
         $this->page()
             ->assertOk()
             ->assertSee(__('cooperation/frontend/tool.my-plan.house-data.title'))
+            ->assertSeeInOrder([
+                __('cooperation/frontend/tool.my-plan.house-data.characteristics'),
+                __('cooperation/frontend/tool.my-plan.house-data.energy'),
+                __('cooperation/frontend/tool.my-plan.house-data.building'),
+            ])
             ->assertSee('1975')
             ->assertSee(__('cooperation/frontend/tool.my-plan.house-data.parts.facade'))
-            ->assertSee('Geveloppervlakte van de woning')
+            ->assertSee('80,0 m²')
             // Officially D; SmartTwin calculates C for the dwelling as it is. Not the label after the package.
             ->assertSee('icon-label-d', false)
             ->assertSee('icon-label-c', false)
             ->assertDontSee('A+++')
-            ->assertSee(__('cooperation/frontend/tool.my-plan.house-data.according-to', ['date' => '14 oktober 2026']));
+            // Once, at the top, in the default text colour.
+            ->assertSee('<p class="text-sm text-blue">' . __('cooperation/frontend/tool.my-plan.house-data.according-to', ['date' => '14 oktober 2026']), false)
+            ->assertDontSee('text-blue-500', false);
+    }
+
+    public function test_the_address_is_among_the_characteristics(): void
+    {
+        $this->switchToSmartTwin();
+
+        $address = HouseData::for($this->building)->address;
+
+        $this->assertSame($this->building->getAddress(), $address);
+        $this->page()->assertSee($address);
+    }
+
+    public function test_energy_shows_smart_twins_calculation_of_the_dwelling_as_it_is(): void
+    {
+        $this->switchToSmartTwin([
+            'energyLabel'                  => 'C',
+            'energyCostPerMonth'           => 333,
+            'energyConsumptionGas'         => 2619.4,
+            'energyConsumptionElectricity' => 3295,
+            'totalElectricityProduction'   => 3865,
+            'energyConsumptionWarmth'      => 0,
+            'totalCo2Emission'             => 5454.2,
+            'heatDemand'                   => 156,
+            'heatingStandard'              => 66,
+        ]);
+
+        $this->assertSame([
+            'costs'            => '€ 333 per maand',
+            'gas'              => '2.619 m³ per jaar',
+            'electricity'      => '3.295 kWh per jaar',
+            'production'       => '3.865 kWh per jaar',
+            'co2'              => '5.454 kg per jaar',
+            'heat-demand'      => '156 kWh/m² per jaar',
+            'heating-standard' => '66 kWh/m² per jaar',
+        ], HouseData::for($this->building)->energy);
+
+        $this->page()
+            ->assertSee(__('cooperation/frontend/tool.my-plan.house-data.energy-labels.costs'))
+            ->assertSee('€ 333 per maand')
+            ->assertDontSee(__('cooperation/frontend/tool.my-plan.house-data.energy-labels.warmth'));
+    }
+
+    public function test_the_warmth_shows_only_with_a_heat_network(): void
+    {
+        $this->switchToSmartTwin(['energyLabel' => 'C', 'energyConsumptionWarmth' => 21.6]);
+
+        $this->assertSame(['warmth' => '22 GJ per jaar'], HouseData::for($this->building)->energy);
+    }
+
+    public function test_the_number_of_residents_shows_under_energy_where_given(): void
+    {
+        $this->switchToSmartTwin();
+        $this->assertArrayNotHasKey('residents', HouseData::for($this->building)->energy);
+
+        $this->answer('resident-count', 3, InputSource::resident());
+
+        // As the question offers it, like the dossier's summaries show it.
+        $this->assertSame('Drie', HouseData::for($this->building)->energy['residents']);
+    }
+
+    public function test_the_rest_of_usage_is_not_shown(): void
+    {
+        $this->switchToSmartTwin();
+        // Left from before SmartTwin; it calculates with its own prices and its own usage (H3).
+        $this->answer('gas-price-euro', '1.45', InputSource::resident());
+        $this->answer('electricity-price-euro', '0.32', InputSource::resident());
+        $this->answer('amount-gas', 1800, InputSource::resident());
+
+        $this->page()
+            ->assertDontSee(ToolQuestion::findByShort('gas-price-euro')->name)
+            ->assertDontSee(ToolQuestion::findByShort('electricity-price-euro')->name)
+            ->assertDontSee(ToolQuestion::findByShort('amount-gas')->name);
     }
 
     public function test_a_measure_carried_out_shows_at_its_part(): void
@@ -156,10 +240,23 @@ final class HouseDataPageTest extends TestCase
 
         $data = HouseData::for($this->building);
 
-        $this->assertSame('Spouw gevuld door Isobouw', $data->parts['facade']['executed'][0]['description']);
-        $this->assertSame('2026-09-01', $data->parts['facade']['executed'][0]['date']->toDateString());
-        $this->assertArrayNotHasKey('roof', $data->parts);
-        $this->page()->assertSee('Spouw gevuld door Isobouw');
+        $this->assertSame('Spouw gevuld door Isobouw', $data->building['facade']['executed'][0]['description']);
+        $this->assertSame('2026-09-01', $data->building['facade']['executed'][0]['date']->toDateString());
+        $this->assertArrayNotHasKey('roof', $data->building);
+        $this->page()
+            ->assertSee(__('cooperation/frontend/tool.my-plan.house-data.executed-badge'))
+            ->assertSee('Spouw gevuld door Isobouw');
+    }
+
+    public function test_a_part_with_only_a_measure_carried_out_still_shows(): void
+    {
+        $advice = $this->switchToSmartTwin();
+        app(ExecutedAdviceService::class)->markExecuted($advice, Carbon::parse('2026-09-01'), null);
+
+        $facade = HouseData::for($this->building)->building['facade'];
+
+        $this->assertSame([null, null, null, []], [$facade['execution'], $facade['quality'], $facade['area'], $facade['lines']]);
+        $this->assertCount(1, $facade['executed']);
     }
 
     public function test_only_the_questions_smart_twin_fills_make_up_the_state(): void
@@ -170,80 +267,88 @@ final class HouseDataPageTest extends TestCase
         $this->answer('crack-sealing-type', ToolQuestion::findByShort('crack-sealing-type')->getQuestionValues()->first()['value'], InputSource::resident());
         $this->answer('wall-surface', 80);
 
+        $this->assertArrayNotHasKey('ventilation', HouseData::for($this->building)->installations);
+        $this->page()->assertDontSee(ToolQuestion::findByShort('crack-sealing-type')->name);
+    }
+
+    public function test_the_lines_under_a_row_are_smart_twins_last_description(): void
+    {
+        $facade = fn (int $type, float $rcValue, float $area, string $id) => ['facadeType' => $type, 'rcValue' => $rcValue, 'area' => $area, 'id' => $id];
+        $window = fn (int $glassType, int $frameType, float $area, string $id) => ['glassType' => $glassType, 'frameType' => $frameType, 'frameMaterial' => 0, 'uValue' => 2.9, 'area' => $area, 'id' => $id];
+
+        $this->switchToSmartTwin(currentProperties: [
+            'facadeAssemblies' => [[
+                'inclination' => 90,
+                'orientation' => 5,
+                'facades'     => [$facade(1, 0.35, 25.8, 'f1'), $facade(0, 0.35, 20.0, 'f2')],
+                'windows'     => [$window(1, 0, 12.6, 'w1'), $window(4, 1, 4.8, 'w2')],
+                'doors'       => [],
+                'panels'      => [],
+            ]],
+            'pvSystems' => [
+                ['numberOfPanels' => 3, 'surfaceArea' => 5, 'wattPeakPerM2' => 150, 'orientation' => 5, 'inclination' => 30, 'id' => 'pv1'],
+                ['numberOfPanels' => 6, 'surfaceArea' => 10, 'wattPeakPerM2' => 150, 'orientation' => 7, 'inclination' => 30, 'id' => 'pv2'],
+            ],
+            'solarSystems' => [
+                ['systemType' => 1, 'collectorType' => 1, 'collectorArea' => 3.5, 'numberOfCollectors' => 2, 'orientation' => 5, 'inclination' => 30, 'isPVT' => false, 'id' => 'st'],
+            ],
+        ]);
+        $this->answer('wall-surface', 45.8);
+
         $data = HouseData::for($this->building);
+        $south = SmartTwinLabels::orientation(5);
 
-        $labels = collect($data->parts)->flatMap(fn (array $part) => array_column($part['rows'], 'label'))->all();
-        $this->assertContains('Geveloppervlakte van de woning', $labels);
-        $this->assertNotContains(ToolQuestion::findByShort('crack-sealing-type')->name, $labels);
+        // The construction covering the most surface, and a line per construction and Rc value.
+        $this->assertSame('Spouwmuur', $data->building['facade']['execution']);
+        $this->assertSame('45,8 m²', $data->building['facade']['area']);
+        $this->assertSame([
+            ['execution' => 'Spouwmuur', 'quality' => 'Rc 0,35 m²K/W', 'area' => '25,8 m²'],
+            ['execution' => 'Steensmuur', 'quality' => 'Rc 0,35 m²K/W', 'area' => '20,0 m²'],
+        ], $data->building['facade']['lines']);
+        // The windows per glass type and frame, as the dossier's options name them.
+        $this->assertSame([
+            ['execution' => SmartTwinLabels::frameType(0), 'quality' => SmartTwinLabels::glassType(1), 'area' => '12,6 m²'],
+            ['execution' => SmartTwinLabels::frameType(1), 'quality' => SmartTwinLabels::glassType(4), 'area' => '4,8 m²'],
+        ], $data->building['windows']['lines']);
+        // A line per solar panel system.
+        $this->assertSame([
+            "3 panelen, 750 Wp, {$south}, 30°",
+            '6 panelen, 1.500 Wp, ' . SmartTwinLabels::orientation(7) . ', 30°',
+        ], $data->installations['pv']['lines']);
+        // The solar boiler only SmartTwin knows about.
+        $this->assertSame("3,5 m², {$south}, 30°", $data->installations['solar-thermal']['summary']);
+
+        $this->page()
+            ->assertSee('Steensmuur')
+            ->assertSee(__('cooperation/frontend/tool.my-plan.house-data.parts.solar-thermal'))
+            ->assertSee(__('cooperation/frontend/tool.my-plan.house-data.toggle'));
     }
 
-    public function test_the_glass_question_is_asked_about_the_whole_dwelling_on_the_page_only(): void
+    public function test_without_smart_twins_description_the_rows_stand_without_lines(): void
     {
-        $this->switchToSmartTwin();
-        $toolQuestion = ToolQuestion::findByShort('current-living-rooms-windows');
-        $this->answer('current-living-rooms-windows', $toolQuestion->getQuestionValues()->first()['value']);
-
-        $labels = array_column(HouseData::for($this->building)->parts['windows']['rows'], 'label');
-
-        $this->assertContains('Welk type glas heb je in jouw huis?', $labels);
-        // The quick scan keeps asking about the living rooms.
-        $this->assertNotSame('Welk type glas heb je in jouw huis?', $toolQuestion->fresh()->name);
-        $this->page()->assertSee('Welk type glas heb je in jouw huis?');
-    }
-
-    public function test_the_calculation_date_uses_the_default_text_colour(): void
-    {
+        // A package recorded before SmartTwin's description was kept.
         $this->switchToSmartTwin();
         $this->answer('wall-surface', 80);
 
-        $this->page()
-            ->assertOk()
-            ->assertSee('<p class="text-sm text-blue mb-1">', false)
-            ->assertDontSee('text-blue-500', false);
+        $facade = HouseData::for($this->building)->building['facade'];
+
+        $this->assertSame('80,0 m²', $facade['area']);
+        $this->assertSame([], $facade['lines']);
+        $this->page()->assertDontSee(__('cooperation/frontend/tool.my-plan.house-data.toggle'));
     }
 
-    public function test_nothing_known_uses_the_default_text_colour(): void
-    {
-        // A measure carried out at the facade, without anything SmartTwin knows about it.
-        $advice = $this->switchToSmartTwin();
-        app(ExecutedAdviceService::class)->markExecuted($advice, Carbon::parse('2026-09-01'), null);
-
-        $this->page()
-            ->assertOk()
-            ->assertSee('<p class="text-blue">' . __('cooperation/frontend/tool.my-plan.house-data.nothing-known'), false)
-            ->assertDontSee('text-blue-500', false);
-    }
-
-    public function test_usage_shows_what_the_dossier_holds(): void
+    public function test_a_dwelling_without_a_crawlspace_says_so(): void
     {
         $this->switchToSmartTwin();
-        $this->assertSame([], HouseData::for($this->building)->usage);
+        $this->answer('has-crawlspace', 'no');
 
-        $this->answer('resident-count', 3, InputSource::resident());
-
-        $usage = HouseData::for($this->building)->usage;
-        $this->assertCount(1, $usage);
-        // As the question offers it, like the dossier's summaries show it.
-        $this->assertSame(['label' => 'Hoeveel mensen wonen er in de woning?', 'answer' => 'Drie'], $usage[0]);
+        $this->assertSame(
+            __('cooperation/frontend/tool.my-plan.house-data.no-crawlspace'),
+            HouseData::for($this->building)->building['crawlspace']['execution'],
+        );
     }
 
-    public function test_usage_leaves_out_the_own_energy_prices(): void
-    {
-        $this->switchToSmartTwin();
-        $this->answer('resident-count', 3, InputSource::resident());
-        // Left from before SmartTwin; it calculates with its own prices.
-        $this->answer('gas-price-euro', '1.45', InputSource::resident());
-        $this->answer('electricity-price-euro', '0.32', InputSource::resident());
-
-        $labels = array_column(HouseData::for($this->building)->usage, 'label');
-
-        $this->assertSame(['Hoeveel mensen wonen er in de woning?'], $labels);
-        $this->page()
-            ->assertDontSee(ToolQuestion::findByShort('gas-price-euro')->name)
-            ->assertDontSee(ToolQuestion::findByShort('electricity-price-euro')->name);
-    }
-
-    public function test_rented_or_owned_and_monument_show_under_general_where_answered(): void
+    public function test_rented_or_owned_and_monument_show_under_the_characteristics_where_answered(): void
     {
         $this->switchToSmartTwin();
         $this->assertSame([], HouseData::for($this->building)->general);

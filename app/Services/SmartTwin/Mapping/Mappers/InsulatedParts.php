@@ -199,4 +199,34 @@ abstract class InsulatedParts
 
         return $lines;
     }
+
+    /**
+     * lines() for more than one field: the roof by its shape and its construction. Each line holds
+     * the given fields under their own names, with the Rc value and the surface.
+     *
+     * @param  array<int, string>  $fields
+     * @return array<int, array<string, mixed>>
+     */
+    public function linesBy(array $fields): array
+    {
+        $lines = [];
+
+        foreach ($this->parts as $part) {
+            $values = [];
+            foreach ($fields as $field) {
+                $values[$field] = $part[$field] ?? null;
+            }
+
+            $rcValue = round((float) ($part['rcValue'] ?? 0), 2);
+            $key = serialize([$values, $rcValue]);
+
+            $lines[$key] ??= array_merge($values, ['rc_value' => $rcValue, 'area' => 0.0]);
+            $lines[$key]['area'] += (float) ($part['area'] ?? 0);
+        }
+
+        $lines = array_map(fn (array $line) => array_merge($line, ['area' => round($line['area'], 2)]), array_values($lines));
+        usort($lines, fn (array $a, array $b) => $b['area'] <=> $a['area']);
+
+        return $lines;
+    }
 }

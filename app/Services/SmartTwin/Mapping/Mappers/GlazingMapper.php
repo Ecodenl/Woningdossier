@@ -63,7 +63,7 @@ class GlazingMapper implements FieldMapper
     ];
 
     /** SmartTwin's glassType. */
-    private const GLASS_TYPES = [
+    public const GLASS_TYPES = [
         0 => GlassType::TRIPLE,
         1 => GlassType::HR_PLUS_PLUS,
         2 => GlassType::HR_PLUS,
@@ -77,7 +77,7 @@ class GlazingMapper implements FieldMapper
      * SmartTwin's window frameType => the order of the frames' option, see ElementsValuesTableSeeder.
      * SmartTwin numbers them from good to worse, which a tie goes by.
      */
-    private const FRAME_TYPES = [
+    public const FRAME_TYPES = [
         0 => 5, // Hout
         1 => 6, // Kunststof
         2 => 7, // Aluminium thermisch gescheiden
@@ -85,13 +85,13 @@ class GlazingMapper implements FieldMapper
     ];
 
     /** insulationInConstruction => door-quality, worst first. */
-    private const DOOR_QUALITY = [false => 'not-insulated', true => 'insulated'];
+    public const DOOR_QUALITY = [false => 'not-insulated', true => 'insulated'];
 
     /** SmartTwin's insulationPresent => panel-quality, worst first. */
-    private const PANEL_QUALITY = [1 => 'not-insulated', 2 => 'unknown', 0 => 'insulated'];
+    public const PANEL_QUALITY = [1 => 'not-insulated', 2 => 'unknown', 0 => 'insulated'];
 
     /** SmartTwin's panel frameType => panel-frame-type, worst first. */
-    private const PANEL_FRAME_TYPES = [2 => 'metal', 1 => 'metal-thermally-broken', 0 => 'wood-or-plastic'];
+    public const PANEL_FRAME_TYPES = [2 => 'metal', 1 => 'metal-thermally-broken', 0 => 'wood-or-plastic'];
 
     public function __construct(private readonly ElementValues $elementValues)
     {

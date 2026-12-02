@@ -194,9 +194,17 @@ final class PdfReportSmartTwinTest extends TestCase
 
         $html = $this->reportHtml();
 
-        $this->assertStringContainsString(__('cooperation/frontend/tool.my-plan.house-data.state'), $html);
-        $this->assertStringContainsString('Geveloppervlakte van de woning', $html);
+        $this->assertStringContainsString(__('pdf/user-report.pages.simple-scan-answers.current-state'), $html);
+        $this->assertStringContainsString(__('cooperation/frontend/tool.my-plan.house-data.building'), $html);
+        $this->assertStringContainsString('80,0 m²', $html);
         $this->assertStringContainsString(ucfirst(trim($monument->name)), $html);
+        // SmartTwin's calculation of the dwelling as it is.
+        $this->assertStringContainsString('1.500 m³ per jaar', $html);
+        // "You filled in" goes below the current state, above the steps that are still the resident's (H6).
+        $this->assertGreaterThan(
+            strpos($html, __('pdf/user-report.pages.simple-scan-answers.current-state')),
+            strpos($html, __('pdf/user-report.pages.simple-scan-answers.text')),
+        );
         // The steps SmartTwin takes over are not summarised as well (a question SmartTwin does not
         // fill would be there); Woonwensen still is.
         $this->assertStringNotContainsString(trim(ToolQuestion::findByShort('ventilation-type')->name), $html);

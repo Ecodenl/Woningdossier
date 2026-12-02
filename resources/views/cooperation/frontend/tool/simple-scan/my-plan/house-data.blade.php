@@ -23,8 +23,9 @@
         $date = fn (\Illuminate\Support\Carbon $date) => $date->translatedFormat('j F Y');
     @endphp
 
-    <div class="w-full space-y-8">
-        <div class="w-full flex flex-wrap justify-between items-center">
+    {{-- The layout has no side padding below sm. --}}
+    <div class="w-full space-y-8 px-4 sm:px-0">
+        <div class="w-full flex flex-wrap justify-between items-center gap-y-4">
             <h4 class="heading-4">@lang("{$lang}.title")</h4>
             <a href="{{ route('cooperation.frontend.tool.simple-scan.my-plan.index', compact('scan')) }}" class="btn btn-outline-purple">
                 @lang("{$lang}.back")
@@ -37,8 +38,8 @@
             @endif
         </div>
 
-        <div class="w-full flex flex-wrap -mx-3">
-            <div class="w-full md:w-1/2 px-3 mb-8 md:mb-0" id="house-data-characteristics">
+        <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-6">
+            <div class="min-w-0" id="house-data-characteristics">
                 <h5 class="heading-5 mb-2">@lang("{$lang}.characteristics")</h5>
                 <dl class="building-facts">
                     @include('cooperation.frontend.dashboard.parts.fact', [
@@ -86,7 +87,7 @@
                 </dl>
             </div>
 
-            <div class="w-full md:w-1/2 px-3" id="house-data-energy">
+            <div class="min-w-0" id="house-data-energy">
                 <h5 class="heading-5 mb-2">@lang("{$lang}.energy")</h5>
                 <dl class="building-facts">
                     @include('cooperation.frontend.dashboard.parts.fact', [
@@ -105,9 +106,9 @@
             </div>
         </div>
 
-        <div class="w-full flex flex-wrap -mx-3">
+        <div class="w-full grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-6">
             @if(! empty($houseData->building))
-                <div class="w-full xl:w-7/12 px-3 mb-8 xl:mb-0" id="house-data-building">
+                <div class="min-w-0 xl:col-span-7" id="house-data-building">
                     <h5 class="heading-5 mb-2">@lang("{$lang}.building")</h5>
                     <div class="w-full overflow-x-auto">
                         <table class="table fancy-table w-full">
@@ -150,7 +151,7 @@
             @endif
 
             @if(! empty($houseData->installations))
-                <div class="w-full xl:w-5/12 px-3" id="house-data-installations">
+                <div class="min-w-0 xl:col-span-5" id="house-data-installations">
                     <h5 class="heading-5 mb-2">@lang("{$lang}.installations")</h5>
                     <div class="w-full overflow-x-auto">
                         <table class="table fancy-table w-full">

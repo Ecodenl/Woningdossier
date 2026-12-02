@@ -16,12 +16,12 @@
     @endcomponent
 
     @component('cooperation.mail.components.text')
-        @lang('cooperation/mail/user/notify-resident-participant-added.any-questions', [
+        {{ __('cooperation/mail/user/notify-resident-participant-added.any-questions', [
             'cooperation_link' => $cooperationWebsiteHref
-        ])
+        ]) }}
     @endcomponent
 
     @component('cooperation.mail.components.text')
-        @lang('cooperation/mail/user/notify-resident-participant-added.kind_regards', ['app_name' => config('app.name')])
+        {{ __('cooperation/mail/user/notify-resident-participant-added.kind_regards', ['app_name' => config('app.name')]) }}
     @endcomponent
 @endcomponent

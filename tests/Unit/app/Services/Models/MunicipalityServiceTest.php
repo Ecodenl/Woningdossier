@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\app\Services\Models;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
 use App\Enums\MappingType;
 use App\Models\Mapping;
 use App\Models\Municipality;
@@ -12,12 +13,12 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
+#[Seeder(DatabaseSeeder::class)]
 final class MunicipalityServiceTest extends TestCase
 {
     use RefreshDatabase;
 
     public $seed = false;
-    public $seeder = DatabaseSeeder::class;
 
     /**
      * This test checks whether the `getAvailableBagMunicipalities` method returns the correct BAG municipalities

@@ -12,13 +12,13 @@
             <table id="table" class="table fancy-table">
                 <thead>
                     <tr>
-                        <th>@lang('cooperation/admin/super-admin/users.show.table.columns.cooperation')</th>
-                        <th>@lang('cooperation/admin/super-admin/users.show.table.columns.email')</th>
-                        <th>@lang('cooperation/admin/super-admin/users.show.table.columns.name')</th>
-                        <th>@lang('cooperation/admin/super-admin/users.show.table.columns.street-house-number')</th>
-                        <th>@lang('cooperation/admin/super-admin/users.show.table.columns.zip-code')</th>
-                        <th>@lang('cooperation/admin/super-admin/users.show.table.columns.city')</th>
-                        <th>@lang('cooperation/admin/super-admin/users.show.table.columns.roles')</th>
+                        <th>{{ __('cooperation/admin/super-admin/users.show.table.columns.cooperation') }}</th>
+                        <th>{{ __('cooperation/admin/super-admin/users.show.table.columns.email') }}</th>
+                        <th>{{ __('cooperation/admin/super-admin/users.show.table.columns.name') }}</th>
+                        <th>{{ __('cooperation/admin/super-admin/users.show.table.columns.street-house-number') }}</th>
+                        <th>{{ __('cooperation/admin/super-admin/users.show.table.columns.zip-code') }}</th>
+                        <th>{{ __('cooperation/admin/super-admin/users.show.table.columns.city') }}</th>
+                        <th>{{ __('cooperation/admin/super-admin/users.show.table.columns.roles') }}</th>
                     </tr>
                 </thead>
                 <tbody>

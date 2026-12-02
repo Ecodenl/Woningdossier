@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use App\Traits\GetMyValuesTrait;
 use App\Traits\GetValueTrait;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -36,9 +37,8 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|DossierSetting whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('building_id', 'input_source_id', 'type', 'done_at')]
 class DossierSetting extends Model
 {
     use HasFactory, GetMyValuesTrait, GetValueTrait;
-
-    public $fillable = ['building_id', 'input_source_id', 'type', 'done_at'];
 }

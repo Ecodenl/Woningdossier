@@ -8,8 +8,8 @@
         <table id="table" class="table fancy-table">
             <thead>
                 <tr>
-                    <th>@lang('cooperation/admin/super-admin/measure-categories.index.table.columns.name')</th>
-                    <th>@lang('cooperation/admin/super-admin/measure-categories.index.table.columns.actions')</th>
+                    <th>{{ __('cooperation/admin/super-admin/measure-categories.index.table.columns.name') }}</th>
+                    <th>{{ __('cooperation/admin/super-admin/measure-categories.index.table.columns.actions') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -19,7 +19,7 @@
                         <td>
                             <a href="{{ route('cooperation.admin.super-admin.measure-categories.edit', compact('measureCategory')) }}"
                                class="btn btn-blue">
-                                @lang('cooperation/admin/super-admin/measure-categories.edit.title')
+                                {{ __('cooperation/admin/super-admin/measure-categories.edit.title') }}
                             </a>
                         </td>
                     </tr>

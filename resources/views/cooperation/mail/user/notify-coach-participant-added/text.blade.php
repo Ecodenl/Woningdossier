@@ -10,8 +10,8 @@
     'address' => $user->building->getAddress(),
 ])
 
-@lang('cooperation/mail/user/notify-coach-participant-added.any-questions', [
+{{ __('cooperation/mail/user/notify-coach-participant-added.any-questions', [
     'cooperation_link' => $cooperationWebsiteHref,
-])
+]) }}
 
-@lang('cooperation/mail/user/notify-coach-participant-added.kind_regards', ['app_name' => config('app.name')])
+{{ __('cooperation/mail/user/notify-coach-participant-added.kind_regards', ['app_name' => config('app.name')]) }}

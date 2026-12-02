@@ -6,5 +6,5 @@
         x-on:click="$el.setAttribute('disabled', true);"
         @endif
         x-on:validation-failed.window="$el.removeAttribute('disabled');">
-    @lang('default.buttons.save')
+    {{ __('default.buttons.save') }}
 </button>

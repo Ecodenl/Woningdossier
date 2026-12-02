@@ -57,7 +57,7 @@
             @endcomponent
             <div class="flex w-2/3 justify-end pt-4">
                 <p>
-                    @lang('cooperation/frontend/tool.my-plan.uploader.help')
+                    {{ __('cooperation/frontend/tool.my-plan.uploader.help') }}
                 </p>
             </div>
         </div>
@@ -104,13 +104,13 @@
                         </div>
                         <div>
                             <h3 class="font-medium text-gray-900">
-                                @lang('cooperation/frontend/tool.my-plan.uploader.info.title')
+                                {{ __('cooperation/frontend/tool.my-plan.uploader.info.title') }}
                             </h3>
                             <dl class="mt-2 divide-y divide-gray-200 border-t border-gray-200">
                                 @if(! empty($fileData[$file->id]['title']))
                                     <div class="flex justify-between py-3 text-sm font-medium">
                                         <dt class="text-gray-500">
-                                            @lang('cooperation/frontend/tool.my-plan.uploader.form.title.label')
+                                            {{ __('cooperation/frontend/tool.my-plan.uploader.form.title.label') }}
                                         </dt>
                                         <dd class="whitespace-nowrap text-gray-900">
                                             {{ $fileData[$file->id]['title'] }}
@@ -119,7 +119,7 @@
                                 @endif
                                 <div class="flex justify-between py-3 text-sm font-medium">
                                     <dt class="text-gray-500">
-                                        @lang('cooperation/frontend/tool.my-plan.uploader.info.uploaded-by')
+                                        {{ __('cooperation/frontend/tool.my-plan.uploader.info.uploaded-by') }}
                                     </dt>
                                     <dd class="whitespace-nowrap text-gray-900">
                                         {{ $file->inputSource->name }}
@@ -127,7 +127,7 @@
                                 </div>
                                 <div class="flex justify-between py-3 text-sm font-medium">
                                     <dt class="text-gray-500">
-                                        @lang('cooperation/frontend/tool.my-plan.uploader.info.created-at')
+                                        {{ __('cooperation/frontend/tool.my-plan.uploader.info.created-at') }}
                                     </dt>
                                     <dd class="whitespace-nowrap text-gray-900">
                                         {{ $file->created_at->format('d-m-Y') }}
@@ -135,16 +135,16 @@
                                 </div>
                                 <div class="flex justify-between py-3 text-sm font-medium">
                                     <dt class="text-gray-500">
-                                        @lang('cooperation/frontend/tool.my-plan.uploader.info.type')
+                                        {{ __('cooperation/frontend/tool.my-plan.uploader.info.type') }}
                                     </dt>
                                     <dd class="whitespace-nowrap text-gray-900">
-                                        @lang("models/media.tags.{$fileData[$file->id]['tag']}")
+                                        {{ __("models/media.tags.{$fileData[$file->id]['tag']}") }}
                                     </dd>
                                 </div>
                                 <div class="flex py-3">
                                     <button x-on:click="toggle()" class="btn btn-purple">
                                         @php $headerShort = $canUpdate ? 'header' : 'header-view'; @endphp
-                                        @lang("cooperation/frontend/tool.my-plan.uploader.form.{$headerShort}")
+                                        {{ __("cooperation/frontend/tool.my-plan.uploader.form.{$headerShort}") }}
                                     </button>
                                 </div>
                             </dl>
@@ -164,7 +164,7 @@
                             ])
                                 <input class="form-input" wire:model.live.debounce.500ms="fileData.{{$file->id}}.title"
                                        id="edit-file-title-{{$file->id}}" @if(! $canUpdate) disabled @endif
-                                       placeholder="@lang('cooperation/frontend/tool.my-plan.uploader.form.title.label')"
+                                       placeholder="{{ __('cooperation/frontend/tool.my-plan.uploader.form.title.label') }}"
                                 >
                             @endcomponent
                             @component('cooperation.frontend.layouts.components.form-group', [
@@ -176,7 +176,7 @@
                             ])
                                 <textarea class="form-input" wire:model.live.debounce.500ms="fileData.{{$file->id}}.description"
                                           id="edit-file-description-{{$file->id}}" @if(! $canUpdate) disabled @endif
-                                          placeholder="@lang('cooperation/frontend/tool.my-plan.uploader.form.description.label')"
+                                          placeholder="{{ __('cooperation/frontend/tool.my-plan.uploader.form.description.label') }}"
                                 ></textarea>
                             @endcomponent
                             @can('shareWithCooperation', [$file, $currentInputSource])
@@ -194,7 +194,7 @@
                                         <label for="edit-file-share-with-cooperation-{{$file->id}}">
                                             <span class="checkmark"></span>
                                             <span class="flex items-center">
-                                                @lang("cooperation/frontend/tool.my-plan.uploader.form.share-with-cooperation.options.show")
+                                                {{ __("cooperation/frontend/tool.my-plan.uploader.form.share-with-cooperation.options.show") }}
                                                 <i class="ml-1 {{ "icon-{$shareVal}" }}"></i>
                                             </span>
                                         </label>
@@ -214,7 +214,7 @@
                                                 wire:model.live="fileData.{{$file->id}}.tag">
                                             @foreach(MediaHelper::getFillableTagsForClass(\App\Models\Building::class) as $tag)
                                                 <option value="{{ $tag }}">
-                                                    @lang("models/media.tags.{$tag}")
+                                                    {{ __("models/media.tags.{$tag}") }}
                                                 </option>
                                             @endforeach
                                         </select>
@@ -226,13 +226,13 @@
                         <div class="flex flex-wrap justify-between mt-10">
                             <a href="{{ route('cooperation.media.download', $fileParameters) }}" download
                                class="flex px-4 btn btn-purple items-center">
-                                @lang('cooperation/frontend/tool.my-plan.uploader.form.download.title')
+                                {{ __('cooperation/frontend/tool.my-plan.uploader.form.download.title') }}
                                 <i class="ml-2 icon-sm icon-arrow-down"></i>
                             </a>
                             @can('delete', [$file, $currentInputSource])
-                                <button x-on:click="if (confirm('@lang('cooperation/frontend/tool.my-plan.uploader.form.delete.confirm')')) {$wire.call('delete', {{$file->id}}); close(); $el.closest('{{"[wire\\\\:key=\"{$file->id}\"]"}}').fadeOut(250);}"
+                                <button x-on:click="if (confirm('{{ __('cooperation/frontend/tool.my-plan.uploader.form.delete.confirm') }}')) {$wire.call('delete', {{$file->id}}); close(); $el.closest('{{"[wire\\\\:key=\"{$file->id}\"]"}}').fadeOut(250);}"
                                         class="flex px-4 btn btn-outline-red items-center">
-                                    @lang('cooperation/frontend/tool.my-plan.uploader.form.delete.title')
+                                    {{ __('cooperation/frontend/tool.my-plan.uploader.form.delete.title') }}
                                     <i class="ml-2 icon-md icon-trash-can-red"></i>
                                 </button>
                             @endcan

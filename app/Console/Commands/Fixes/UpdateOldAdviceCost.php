@@ -2,25 +2,17 @@
 
 namespace App\Console\Commands\Fixes;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Services\UserActionPlanAdviceService;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
+#[Signature('fixes:update-old-advice-costs')]
+#[Description('Fixes old user action plan advices that for some reason still have a numeric value')]
 class UpdateOldAdviceCost extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'fixes:update-old-advice-costs';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Fixes old user action plan advices that for some reason still have a numeric value';
 
     /**
      * Execute the console command.

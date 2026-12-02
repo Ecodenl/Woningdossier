@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Http\Controllers\Cooperation\Admin;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use PHPUnit\Framework\Attributes\DataProvider;
 use App\Events\FillingToolForUserEvent;
 use App\Events\ObservingToolForUserEvent;
@@ -30,14 +32,14 @@ use Illuminate\Support\Facades\Hash;
 use Tests\MocksLvbag;
 use Tests\TestCase;
 
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class ToolControllerTest extends TestCase
 {
     use WithFaker,
         MocksLvbag,
         RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     protected $followRedirects = true;
 

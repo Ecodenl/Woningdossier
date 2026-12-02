@@ -48,10 +48,10 @@
                 $currentValue = old('vbjehuis_municipality', ! empty($currentMunicipality) ? $currentMunicipality['Id'] . '~' . $currentMunicipality['Name'] : null);
             @endphp
             @slot('label')
-                @lang('cooperation/admin/super-admin/municipalities.form.vbjehuis-municipality.label')
+                {{ __('cooperation/admin/super-admin/municipalities.form.vbjehuis-municipality.label') }}
                 @if(! $vbjehuisAvailable)
                     <small class="text-red">
-                        <br> @lang('api.verbeterjehuis.filters.measures.error')
+                        <br> {{ __('api.verbeterjehuis.filters.measures.error') }}
                     </small>
                 @endif
             @endslot
@@ -59,10 +59,10 @@
                 <select name="vbjehuis_municipality" id="vbjehuis-municipality"
                         class="form-input hidden" @if(! $vbjehuisAvailable) disabled @endif>
                     <option value="" disabled selected>
-                        @lang('default.form.dropdown.choose')
+                        {{ __('default.form.dropdown.choose') }}
                     </option>
                     <option value="" class="text-red">
-                        @lang('default.form.dropdown.none')
+                        {{ __('default.form.dropdown.none') }}
                     </option>
                     @foreach($vbjehuisMunicipalities as $vbjehuisMunicipality)
                         @php $vbjehuisVal = $vbjehuisMunicipality['Id'] . '~' . $vbjehuisMunicipality['Name']; @endphp
@@ -76,7 +76,7 @@
 
         <div class="w-full mt-5">
             <button class="btn btn-green">
-                @lang('default.buttons.save')
+                {{ __('default.buttons.save') }}
             </button>
         </div>
     </form>

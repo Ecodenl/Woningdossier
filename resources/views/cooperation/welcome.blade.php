@@ -14,19 +14,19 @@
             @if(\Illuminate\Support\Facades\Auth::guest())
                 <p>
                     <a class="btn btn-purple" href="{{ route('cooperation.auth.login') }}">
-                        @lang('auth.login.form.header')
+                        {{ __('auth.login.form.header') }}
                     </a>
                     <br><br>
-                    @lang('auth.login.no-account')
+                    {{ __('auth.login.no-account') }}
                     <a href="{{ CooperationSettingHelper::getSettingValue($cooperation, CooperationSettingHelper::SHORT_REGISTER_URL, route('cooperation.register')) }}">
-                        @lang('auth.register.form.header')
+                        {{ __('auth.register.form.header') }}
                     </a>
                 </p>
             @elseif(\Illuminate\Support\Facades\Auth::check())
                 <div class="w-full flex flex-row flex-wrap justify-center">
                     <a class="btn btn-purple w-full xl:w-1/4 flex items-center justify-center mt-5"
                        href="{{ route('cooperation.home') }}">
-                        @lang('default.start')
+                        {{ __('default.start') }}
                         <i class="icon-sm icon-arrow-right-circle ml-5"></i>
                     </a>
                 </div>

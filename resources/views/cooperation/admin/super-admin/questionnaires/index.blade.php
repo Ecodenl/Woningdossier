@@ -7,9 +7,9 @@
         <table id="table" class="table fancy-table">
             <thead>
                 <tr>
-                    <th>@lang('cooperation/admin/super-admin/questionnaires.index.table.columns.questionnaire-name')</th>
-                    <th>@lang('cooperation/admin/super-admin/questionnaires.index.table.columns.step')</th>
-                    <th>@lang('cooperation/admin/super-admin/questionnaires.index.table.columns.actions')</th>
+                    <th>{{ __('cooperation/admin/super-admin/questionnaires.index.table.columns.questionnaire-name') }}</th>
+                    <th>{{ __('cooperation/admin/super-admin/questionnaires.index.table.columns.step') }}</th>
+                    <th>{{ __('cooperation/admin/super-admin/questionnaires.index.table.columns.actions') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -20,7 +20,7 @@
                         <td>
                             <a href="{{route('cooperation.admin.super-admin.questionnaires.show', compact('questionnaire'))}}"
                                class="btn btn-blue">
-                                @lang('cooperation/admin/super-admin/questionnaires.index.table.columns.copy')
+                                {{ __('cooperation/admin/super-admin/questionnaires.index.table.columns.copy') }}
                             </a>
                         </td>
                     </tr>

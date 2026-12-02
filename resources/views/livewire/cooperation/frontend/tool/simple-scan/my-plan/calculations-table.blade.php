@@ -1,6 +1,6 @@
 <div class="flex w-1/4 justify-center" x-data="modal()">
     <button class="btn btn-outline-purple" x-on:click="toggle()">
-        @lang('cooperation/frontend/tool.my-plan.calculations.title')
+        {{ __('cooperation/frontend/tool.my-plan.calculations.title') }}
     </button>
 
     @component('cooperation.frontend.layouts.components.modal', [
@@ -16,13 +16,13 @@
             <thead>
                 <tr>
                     <th>
-                        @lang('cooperation/frontend/tool.my-plan.calculations.table.info')
+                        {{ __('cooperation/frontend/tool.my-plan.calculations.table.info') }}
                     </th>
                     <th>
-                        @lang('cooperation/frontend/tool.my-plan.calculations.table.value')
+                        {{ __('cooperation/frontend/tool.my-plan.calculations.table.value') }}
                     </th>
                     <th>
-                        @lang('cooperation/frontend/tool.my-plan.calculations.table.source')
+                        {{ __('cooperation/frontend/tool.my-plan.calculations.table.source') }}
                     </th>
                 </tr>
             </thead>

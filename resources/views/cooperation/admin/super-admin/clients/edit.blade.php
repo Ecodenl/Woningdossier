@@ -22,7 +22,7 @@
 
         <div class="w-full mt-5">
             <button class="btn btn-green">
-                @lang('cooperation/admin/super-admin/clients.edit.form.submit')
+                {{ __('cooperation/admin/super-admin/clients.edit.form.submit') }}
             </button>
         </div>
     </form>

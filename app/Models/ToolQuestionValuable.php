@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -40,16 +41,9 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  * @method static Builder<static>|ToolQuestionValuable whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('show', 'order', 'tool_question_id', 'tool_question_valuable_type', 'tool_question_valuable_id', 'extra')]
 class ToolQuestionValuable extends Model
 {
-    protected $fillable = [
-        'show',
-        'order',
-        'tool_question_id',
-        'tool_question_valuable_type',
-        'tool_question_valuable_id',
-        'extra',
-    ];
 
     protected function casts(): array
     {

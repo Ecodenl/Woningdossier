@@ -46,8 +46,6 @@ class SubSteppable extends MorphPivot
 {
     use HasFactory;
 
-    protected $table = 'sub_steppables';
-
     protected function casts(): array
     {
         return [

@@ -10,13 +10,13 @@
         @csrf
 
         <input type="hidden" name="building_id" value="{{ $buildingId }}">
-        @if(isset($isPublic))
+        @isset($isPublic)
             <input type="hidden" name="is_public" value="{{$isPublic ? 1 : 0}}">
-        @endif
+        @endisset
 
         <div class="w-full flex flex-row flex-wrap items-center">
             <textarea required autofocus autocomplete="false" name="message" type="text"
-                   class="form-input w-10/12 m-0" placeholder="@lang('my-account.messages.edit.chat.input')"
+                   class="form-input w-10/12 m-0" placeholder="{{ __('my-account.messages.edit.chat.input') }}"
             ></textarea>
 
             <div class="w-2/12 pl-3 flex justify-center">

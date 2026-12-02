@@ -32,7 +32,7 @@
                             ])
                         @endslot
 
-                        <span class="input-group-prepend">kWh / @lang('general.unit.year.title')</span>
+                        <span class="input-group-prepend">kWh / {{ __('general.unit.year.title') }}</span>
                         <input type="number" min="0" class="form-input" name="user_energy_habits[amount_electricity]"
                                value="{{ old('user_energy_habits.amount_electricity', Hoomdossier::getMostCredibleValueFromCollection($energyHabitsOrderedOnInputSourceCredibility, 'amount_electricity', 0)) }}"/>
                         {{--<input type="number" min="0" class="form-input" name="user_energy_habits[amount_electricity]" value="{{ old('user_energy_habits.amount_electricity', $amountElectricity) }}" />--}}
@@ -144,7 +144,7 @@
                             ])
                         @endslot
 
-                        <span class="input-group-prepend">@lang('general.unit.wp.title')</span>
+                        <span class="input-group-prepend">{{ __('general.unit.wp.title') }}</span>
                         <input type="text" class="form-input" name="building_pv_panels[total_installed_power]"
                                value="{{ old('building_pv_panels.total_installed_power', Hoomdossier::getMostCredibleValueFromCollection($pvPanelsOrderedOnInputSourceCredibility, 'total_installed_power', 0)) }}"/>
                     @endcomponent
@@ -161,7 +161,7 @@
                             ])
                         @endslot
 
-                        <span class="input-group-prepend">@lang('general.unit.year.title')</span>
+                        <span class="input-group-prepend">{{ __('general.unit.year.title') }}</span>
                         <input type="text" class="form-input"
                                name="building_services[{{$totalSolarPanelService->id}}][extra][year]"
                                value="{{ old("building_services.{$totalSolarPanelService->id}.extra.year", Hoomdossier::getMostCredibleValueFromCollection($totalSolarPanelBuildingServicesOrderedOnInputSourceCredibility, 'extra.year')) }}"/>
@@ -182,7 +182,7 @@
                             ])
                         @endslot
 
-                        <span class="input-group-prepend">@lang('general.unit.pieces.title')</span>
+                        <span class="input-group-prepend">{{ __('general.unit.pieces.title') }}</span>
                         <input type="text" class="form-input"
                                name="building_services[{{$totalSolarPanelService->id}}][extra][value]"
                                value="{{ old("building_services.{$totalSolarPanelService->id}.extra.value", Hoomdossier::getMostCredibleValueFromCollection($totalSolarPanelBuildingServicesOrderedOnInputSourceCredibility, 'extra.value', 0)) }}"/>
@@ -200,7 +200,7 @@
                             ])
                         @endslot
 
-                        <span class="input-group-prepend">@lang('general.unit.pieces.title')</span>
+                        <span class="input-group-prepend">{{ __('general.unit.pieces.title') }}</span>
                         <input type="text" class="form-input" name="building_pv_panels[number]"
                                value="{{ old('building_pv_panels.number', Hoomdossier::getMostCredibleValueFromCollection($pvPanelsOrderedOnInputSourceCredibility, 'number', 0)) }}"/>
                     @endcomponent
@@ -288,7 +288,7 @@
                             'translation' => 'solar-panels.indication-for-costs.yield-electricity',
                             'required' => false, 'withInputSource' => false,
                         ])
-                            <span class="input-group-prepend">kWh / @lang('general.unit.year.title')</span>
+                            <span class="input-group-prepend">kWh / {{ __('general.unit.year.title') }}</span>
                             <input type="text" id="yield_electricity" class="form-input disabled"
                                    disabled="" value="0">
                         @endcomponent
@@ -431,9 +431,9 @@
                             $(".total-power").hide();
                         }
 
-                        @if(App::environment('local'))
+                        @env('local')
                         console.log(data);
-                        @endif
+                        @endenv
                     }
                 });
             }

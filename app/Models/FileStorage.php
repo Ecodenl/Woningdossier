@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use App\Scopes\AvailableScope;
@@ -60,16 +61,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @method static Builder<static>|FileStorage withExpired()
  * @mixin \Eloquent
  */
+#[Fillable('cooperation_id', 'questionnaire_id', 'filename', 'building_id', 'input_source_id', 'file_type_id', 'is_being_processed', 'available_until')]
 #[ScopedBy([AvailableScope::class])]
 class FileStorage extends Model
 {
     use GetValueTrait, GetMyValuesTrait, HasCooperationTrait;
 
 
-    protected $fillable = [
-        'cooperation_id', 'questionnaire_id', 'filename', 'building_id', 'input_source_id', 'file_type_id',
-        'is_being_processed', 'available_until',
-    ];
 
     /**
      * Get the attributes that should be cast.

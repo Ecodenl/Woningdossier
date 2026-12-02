@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Services\DiscordNotifier;
@@ -73,6 +74,7 @@ use Illuminate\Support\Collection;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|ToolQuestion whereValidation($value)
  * @mixin \Eloquent
  */
+#[Fillable('short', 'placeholder', 'data_type', 'name', 'help_text', 'save_in', 'for_specific_input_source_id', 'unit_of_measure', 'options', 'validation', 'coach', 'resident')]
 class ToolQuestion extends Model
 {
     use HasFactory;
@@ -85,20 +87,6 @@ class ToolQuestion extends Model
         'help_text'
     ];
 
-    protected $fillable = [
-        'short',
-        'placeholder',
-        'data_type',
-        'name',
-        'help_text',
-        'save_in',
-        'for_specific_input_source_id',
-        'unit_of_measure',
-        'options',
-        'validation',
-        'coach',
-        'resident'
-    ];
 
     protected function casts(): array
     {

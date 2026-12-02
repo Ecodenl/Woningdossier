@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\app\Http\Controllers\Api;
 
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Models\Building;
 use App\Models\BuildingCoachStatus;
 use App\Models\BuildingPermission;
@@ -14,6 +15,7 @@ use Illuminate\Foundation\Testing\WithFaker;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
+#[Seed]
 final class BuildingCoachStatusControllerTest extends TestCase
 {
     use WithFaker,
@@ -21,7 +23,6 @@ final class BuildingCoachStatusControllerTest extends TestCase
 
     private array $formData;
     private Cooperation $cooperation;
-    public bool $seed = true;
 
     protected function setUp(): void
     {

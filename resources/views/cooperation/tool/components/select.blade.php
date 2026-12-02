@@ -1,17 +1,17 @@
-<?php
+@php
     // sort the incoming collection based on input source order
     if (is_array($userInputValues)) {
         $userInputValues = collect($userInputValues);
     }
     $userInputValues = $userInputValues->sortBy(function ($a) {
         return $a->inputSource->order;
-    });
-?>
+    })
+@endphp
 @if(is_array($inputValues) && $customInputValueColumn == false)
     @foreach($userInputValues as $userInputValue)
         @foreach($inputValues as $key => $inputValue)
             {{-- We use array get, we cant use it like $userInputValue->$userInputColumn --}}
-            <?php
+            @php
             // check if the input column has dots, ifso we need to use the array get function
             // else its a property that we can access
             if (false !== strpos($userInputColumn, '.')) {
@@ -19,7 +19,7 @@
             } else {
                 $compareValue = $userInputValue->$userInputColumn;
             }
-            ?>
+@endphp
             @if(!is_null($compareValue) && $key == $compareValue)
                 <li class="change-input-value" x-on:click="changeOption($el)"
                     data-input-value="{{ $key }}"
@@ -32,7 +32,7 @@
 @else
     @foreach($userInputValues as $userInputValue)
         @foreach($inputValues as $inputValue)
-            <?php
+            @php
             if ($userInputModel instanceof \Illuminate\Database\Eloquent\Model) {
                 if (! $userInputValue->$userInputModel instanceof \Illuminate\Database\Eloquent\Model) {
                     $value = null;
@@ -54,7 +54,7 @@
             } else {
                 $inputName = $inputValue->name;
             }
-            ?>
+@endphp
             @if(!is_null($value) && $inputValue->id == $value)
                 <li class="change-input-value" x-on:click="changeOption($el)"
                     data-input-value="{{ $inputValue->id }}"

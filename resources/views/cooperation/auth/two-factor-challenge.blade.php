@@ -5,30 +5,30 @@
         <div class="bg-white rounded-3xl p-20 text-center space-y-10">
             @include('cooperation.frontend.layouts.parts.logo')
             <h1 class="heading-1">
-                @lang('auth.login.form.header')
+                {{ __('auth.login.form.header') }}
             </h1>
-            @if(session('verified'))
+            @session('verified')
                 @component('cooperation.layouts.components.alert', ['color' => 'blue-900'])
-                    @lang('cooperation/auth/verify.success-log-in')
+                    {{ __('cooperation/auth/verify.success-log-in') }}
                 @endcomponent
-            @endif
-            @if(session('success'))
+            @endsession
+            @session('success')
                 @component('cooperation.layouts.components.alert', ['color' => 'blue-900'])
-                    {{session('success')}}
+                    {{$value}}
                 @endcomponent
-            @endif
-            @if(session('status'))
+            @endsession
+            @session('status')
                 @component('cooperation.layouts.components.alert', ['color' => 'green'])
-                    {{ session('status') }}
+                    {{ $value }}
                 @endcomponent
-            @endif
-            @if($errors->has('cooperation'))
+            @endsession
+            @error('cooperation')
                 @component('cooperation.layouts.components.alert', ['color' => 'red'])
                     @foreach($errors->get('cooperation') as $message)
                         {{ $message }}
                     @endforeach
                 @endcomponent
-            @endif
+            @enderror
 
             @php
                 $withCode = true;
@@ -54,7 +54,7 @@
                                 'id' => 'code',
                                 'label' => __('general.2fa-input')
                                ])
-                                <input class="form-input" name="code" type="text" placeholder="@lang('general.2fa-input')">
+                                <input class="form-input" name="code" type="text" placeholder="{{ __('general.2fa-input') }}">
                             @endcomponent
                         </div>
                         <div x-show="withRecoveryCode">
@@ -65,11 +65,11 @@
                                     'id' => 'recovery_code',
                                     'label' => __('auth.two-factor-challenge.recovery-code-label')
                                 ])
-                                <input class="form-input" name="recovery_code" type="text" placeholder="@lang('general.2fa-recovery-code')">
+                                <input class="form-input" name="recovery_code" type="text" placeholder="{{ __('general.2fa-recovery-code') }}">
                             @endcomponent
                         </div>
                         <button class="w-full btn btn-purple" type="submit">
-                            @lang("general.confirm")
+                            {{ __("general.confirm") }}
                         </button>
 
                         <button class="w-full btn btn-orange mt-3" type="button" x-on:click="withRecoveryCode = true; withCode = false;" x-show="withRecoveryCode == false">

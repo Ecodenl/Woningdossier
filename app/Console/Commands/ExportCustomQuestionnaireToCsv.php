@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Exports\Cooperation\CsvExport;
 use App\Models\Questionnaire;
 use App\Services\CsvService;
@@ -11,21 +13,11 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Str;
 use Maatwebsite\Excel\Facades\Excel;
 
+#[Signature('export:custom-questionnaire {questionnaireId} {anonymize}')]
+#[Description('Export a specific questionnaire to csv file.')]
 class ExportCustomQuestionnaireToCsv extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'export:custom-questionnaire {questionnaireId} {anonymize}';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Export a specific questionnaire to csv file.';
 
     /**
      * Execute the console command.

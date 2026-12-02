@@ -9,15 +9,15 @@
 
     <div class="w-full data-table">
         <h2>
-            @lang('woningdossier.cooperation.admin.cooperation.reports.index.description')
+            {{ __('woningdossier.cooperation.admin.cooperation.reports.index.description') }}
         </h2>
     </div>
     <div class="w-full data-table">
         <table id="table" class="table fancy-table">
             <thead>
                 <tr>
-                    <th>@lang('woningdossier.cooperation.admin.cooperation.reports.index.table.columns.name')</th>
-                    <th>@lang('woningdossier.cooperation.admin.cooperation.reports.index.table.columns.download')</th>
+                    <th>{{ __('woningdossier.cooperation.admin.cooperation.reports.index.table.columns.name') }}</th>
+                    <th>{{ __('woningdossier.cooperation.admin.cooperation.reports.index.table.columns.download') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -39,9 +39,9 @@
 
                             <td>
                                 @if($fileType->isBeingProcessed())
-                                    <div title="@lang('woningdossier.cooperation.admin.cooperation.reports.index.table.report-in-queue')">
+                                    <div title="{{ __('woningdossier.cooperation.admin.cooperation.reports.index.table.report-in-queue') }}">
                                         <button class="btn btn-green flex items-center" type="button" disabled>
-                                            @lang('cooperation/frontend/tool.my-plan.downloads.create-report')
+                                            {{ __('cooperation/frontend/tool.my-plan.downloads.create-report') }}
                                             <i class="icon-sm icon-ventilation-fan animate-spin-slow ml-1"></i>
                                         </button>
                                     </div>
@@ -51,7 +51,7 @@
                                         @csrf
 
                                         <button class="btn btn-green" type="submit">
-                                            @lang('cooperation/frontend/tool.my-plan.downloads.create-report')
+                                            {{ __('cooperation/frontend/tool.my-plan.downloads.create-report') }}
                                         </button>
                                     </form>
                                 @endif

@@ -2,26 +2,18 @@
 
 namespace App\Console\Commands;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Jobs\RefreshRegulationsForUserActionPlanAdvice;
 use App\Models\Notification;
 use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
 
+#[Signature('notifications:cleanup-stale-regulation-refreshes {--hours=2 : Age in hours after which a notification is considered stale}')]
+#[Description('Delete regulation refresh notifications whose job is long gone, so "my regulations" stops showing it is refreshing.')]
 class CleanupStaleRegulationRefreshNotifications extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'notifications:cleanup-stale-regulation-refreshes {--hours=2 : Age in hours after which a notification is considered stale}';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Delete regulation refresh notifications whose job is long gone, so "my regulations" stops showing it is refreshing.';
 
     /**
      * Execute the console command.

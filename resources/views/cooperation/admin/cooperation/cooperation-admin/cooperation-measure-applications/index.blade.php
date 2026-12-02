@@ -8,9 +8,9 @@
         <table id="table" class="table fancy-table">
             <thead>
                 <tr>
-                    <th>@lang('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.index.table.columns.name')</th>
-                    <th>@lang('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.index.table.columns.icon')</th>
-                    <th>@lang('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.index.table.columns.actions')</th>
+                    <th>{{ __('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.index.table.columns.name') }}</th>
+                    <th>{{ __('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.index.table.columns.icon') }}</th>
+                    <th>{{ __('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.index.table.columns.actions') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -23,7 +23,7 @@
                         <td>
                             <a class="btn btn-blue table-cell"
                                href="{{route('cooperation.admin.cooperation.cooperation-admin.cooperation-measure-applications.edit', compact('cooperationMeasureApplication'))}}">
-                                @lang('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.edit.label')
+                                {{ __('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.edit.label') }}
                             </a>
 
                             @can('delete', $cooperationMeasureApplication)
@@ -33,7 +33,7 @@
                                     @method('DELETE')
 
                                     <button class="destroy btn btn-red" type="submit">
-                                        @lang('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.destroy.label')
+                                        {{ __('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.destroy.label') }}
                                     </button>
                                 </form>
                             @endcan
@@ -63,7 +63,7 @@
         });
 
         document.on('click', '.destroy', function (event) {
-            if (! confirm('@lang('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.destroy.warning')')) {
+            if (! confirm('{{ __('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.destroy.warning') }}')) {
                 event.preventDefault();
                 return false;
             }

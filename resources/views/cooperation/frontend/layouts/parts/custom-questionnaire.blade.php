@@ -13,7 +13,7 @@
             @if(!\App\helpers\HoomdossierSession::isUserObserving() && ($showSave ?? false))
                 <button id="submit-custom-questionnaire-{{$questionnaire->id}}"
                         data-questionnaire-id="{{$questionnaire->id}}" class="float-right btn btn-purple">
-                    @lang('default.buttons.save')
+                    {{ __('default.buttons.save') }}
                 </button>
             @endif
         </div>
@@ -34,7 +34,7 @@
                     <div class="w-full">
                         <div class="my-4 px-2">
                             <button type="submit" class="float-right btn btn-purple">
-                                @lang('default.buttons.save')
+                                {{ __('default.buttons.save') }}
                             </button>
                         </div>
                     </div>

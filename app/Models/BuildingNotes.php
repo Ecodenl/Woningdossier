@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Model;
 
@@ -26,13 +27,9 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|BuildingNotes whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('coach_id', 'building_id', 'note')]
 class BuildingNotes extends Model
 {
-    protected $fillable = [
-        'coach_id',
-        'building_id',
-        'note',
-    ];
 
     public function building(): BelongsTo
     {

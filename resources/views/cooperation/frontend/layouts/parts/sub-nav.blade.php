@@ -82,7 +82,7 @@
         <div class="flex items-center justify-start">
             <i class="icon-sm {{ 'icon-house-' . $iconColor }} mr-1"></i>
             <span class="{{ 'text-' . $color }}">
-                @lang('cooperation/frontend/tool.my-plan.label')
+                {{ __('cooperation/frontend/tool.my-plan.label') }}
             </span>
         </div>
     </a>

@@ -7,12 +7,12 @@
         <table id="table" class="table fancy-table">
             <thead>
                 <tr>
-                    <th>@lang('woningdossier.cooperation.admin.cooperation.messages.index.table.columns.most-recent-message-date')</th>
-                    <th>@lang('woningdossier.cooperation.admin.cooperation.messages.index.table.columns.sender-name')</th>
-                    <th>@lang('woningdossier.cooperation.admin.cooperation.messages.index.table.columns.street-house-number')</th>
-                    <th>@lang('woningdossier.cooperation.admin.cooperation.messages.index.table.columns.zip-code')</th>
-                    <th>@lang('woningdossier.cooperation.admin.cooperation.messages.index.table.columns.city')</th>
-                    <th>@lang('woningdossier.cooperation.admin.cooperation.messages.index.table.columns.unread-messages')</th>
+                    <th>{{ __('woningdossier.cooperation.admin.cooperation.messages.index.table.columns.most-recent-message-date') }}</th>
+                    <th>{{ __('woningdossier.cooperation.admin.cooperation.messages.index.table.columns.sender-name') }}</th>
+                    <th>{{ __('woningdossier.cooperation.admin.cooperation.messages.index.table.columns.street-house-number') }}</th>
+                    <th>{{ __('woningdossier.cooperation.admin.cooperation.messages.index.table.columns.zip-code') }}</th>
+                    <th>{{ __('woningdossier.cooperation.admin.cooperation.messages.index.table.columns.city') }}</th>
+                    <th>{{ __('woningdossier.cooperation.admin.cooperation.messages.index.table.columns.unread-messages') }}</th>
                 </tr>
             </thead>
             <tbody>

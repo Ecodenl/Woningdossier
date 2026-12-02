@@ -8,8 +8,8 @@
         <table id="table" class="table fancy-table">
             <thead>
                 <tr>
-                    <th>@lang('cooperation/admin/super-admin/cooperation-presets.show.table.columns.title')</th>
-                    <th>@lang('cooperation/admin/super-admin/cooperation-presets.show.table.columns.actions')</th>
+                    <th>{{ __('cooperation/admin/super-admin/cooperation-presets.show.table.columns.title') }}</th>
+                    <th>{{ __('cooperation/admin/super-admin/cooperation-presets.show.table.columns.actions') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -32,14 +32,14 @@
                         <td>
                             <a href="{{ route('cooperation.admin.super-admin.cooperation-presets.cooperation-preset-contents.edit', compact('cooperationPreset', 'cooperationPresetContent')) }}"
                                class="btn btn-blue">
-                                @lang('cooperation/admin/super-admin/cooperation-preset-contents.edit.title')
+                                {{ __('cooperation/admin/super-admin/cooperation-preset-contents.edit.title') }}
                             </a>
                             <form action="{{ route('cooperation.admin.super-admin.cooperation-presets.cooperation-preset-contents.destroy', compact('cooperationPreset', 'cooperationPresetContent')) }}"
                                   method="POST" class="pl-2 inline">
                                 @csrf
                                 @method('DELETE')
                                 <button class="btn btn-red" type="submit">
-                                    @lang('default.buttons.destroy')
+                                    {{ __('default.buttons.destroy') }}
                                 </button>
                             </form>
                         </td>
@@ -68,7 +68,7 @@
         });
 
         document.on('click', 'button[type="submit"]', (event) => {
-            if (! confirm('@lang('cooperation/admin/super-admin/cooperation-preset-contents.destroy.confirm')')) {
+            if (! confirm('{{ __('cooperation/admin/super-admin/cooperation-preset-contents.destroy.confirm') }}')) {
                 event.preventDefault();
                 return false;
             }

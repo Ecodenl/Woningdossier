@@ -7,12 +7,12 @@
         <table id="table" class="table fancy-table">
             <thead>
                 <tr>
-                    <th>@lang('woningdossier.cooperation.admin.cooperation.coaches.index.table.columns.name')</th>
-                    <th>@lang('woningdossier.cooperation.admin.cooperation.coaches.index.table.columns.street-house-number')</th>
-                    <th>@lang('woningdossier.cooperation.admin.cooperation.coaches.index.table.columns.zip-code')</th>
-                    <th>@lang('woningdossier.cooperation.admin.cooperation.coaches.index.table.columns.city')</th>
-                    <th>@lang('woningdossier.cooperation.admin.cooperation.coaches.index.table.columns.email')</th>
-                    <th>@lang('woningdossier.cooperation.admin.cooperation.coaches.index.table.columns.roles')</th>
+                    <th>{{ __('woningdossier.cooperation.admin.cooperation.coaches.index.table.columns.name') }}</th>
+                    <th>{{ __('woningdossier.cooperation.admin.cooperation.coaches.index.table.columns.street-house-number') }}</th>
+                    <th>{{ __('woningdossier.cooperation.admin.cooperation.coaches.index.table.columns.zip-code') }}</th>
+                    <th>{{ __('woningdossier.cooperation.admin.cooperation.coaches.index.table.columns.city') }}</th>
+                    <th>{{ __('woningdossier.cooperation.admin.cooperation.coaches.index.table.columns.email') }}</th>
+                    <th>{{ __('woningdossier.cooperation.admin.cooperation.coaches.index.table.columns.roles') }}</th>
                 </tr>
             </thead>
             <tbody>

@@ -5,30 +5,30 @@
         <div class="bg-white rounded-3xl p-20 text-center space-y-10">
             @include('cooperation.frontend.layouts.parts.logo')
             <h1 class="heading-1">
-                @lang('cooperation/auth/verify.heading')
+                {{ __('cooperation/auth/verify.heading') }}
             </h1>
-            @if (session('resent'))
+            @session('resent')
                 @component('cooperation.layouts.components.alert', ['color' => 'green'])
-                    @lang('cooperation/auth/verify.resent')
+                    {{ __('cooperation/auth/verify.resent') }}
                 @endcomponent
-            @endif
-            @if(session('status'))
+            @endsession
+            @session('status')
                 @component('cooperation.layouts.components.alert', ['color' => 'green'])
-                    @lang(session('status'))
+                    {{ __($value) }}
                 @endcomponent
-            @endif
+            @endsession
             <div class="as-text">
-                @lang('cooperation/auth/verify.body')
+                {{ __('cooperation/auth/verify.body') }}
                 <form method="POST" id="resend-form" class="inline"
                       action="{{ route('cooperation.auth.verification.send') }}">
                     @csrf
                     <button class="as-link">
-                        @lang('cooperation/auth/verify.do-it')
+                        {{ __('cooperation/auth/verify.do-it') }}
                     </button>
                 </form>
             </div>
             <button class="btn btn-outline-purple" id="reload-page">
-                @lang('cooperation/auth/verify.reload-page')
+                {{ __('cooperation/auth/verify.reload-page') }}
             </button>
 
             <p>
@@ -36,12 +36,12 @@
                     @include('cooperation.layouts.parts.logout')
                 @else
                     <a href="{{ route('cooperation.auth.login') }}">
-                        @lang('auth.login.form.header')
+                        {{ __('auth.login.form.header') }}
                     </a>
                     <br><br>
-                    @lang('auth.login.no-account')
+                    {{ __('auth.login.no-account') }}
                     <a href="{{ CooperationSettingHelper::getSettingValue($cooperation, CooperationSettingHelper::SHORT_REGISTER_URL, route('cooperation.register')) }}">
-                        @lang('auth.register.form.header')
+                        {{ __('auth.register.form.header') }}
                     </a>
                 @endif
             </p>

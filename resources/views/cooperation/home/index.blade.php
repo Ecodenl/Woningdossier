@@ -4,11 +4,11 @@
     <div class="w-screen h-screen flex justify-center items-center flex-col">
         <div class="bg-white rounded-3xl w-3/4 flex flex-wrap overflow-hidden min-h-15/20 max-h-19/20">
             <div class="p-10 xl:p-20 w-1/2 flex flex-col justify-between h-full overflow-auto">
-                @if(session('verified'))
+                @session('verified')
                     @component('cooperation.layouts.components.alert', ['color' => 'blue-900'])
-                        @lang('cooperation/auth/verify.success-log-in')
+                        {{ __('cooperation/auth/verify.success-log-in') }}
                     @endcomponent
-                @endif
+                @endsession
                 {!! __('home.start.description') !!}
 
 
@@ -21,7 +21,7 @@
                         @endphp
                         <a class="btn btn-purple"
                            href="{{\App\Services\Scans\ScanFlowService::init($scan, $building, $inputSource)->resolveInitialUrl()}}">
-                            @lang($transShort, ['scan' => $scan->name])
+                            {{ __($transShort, ['scan' => $scan->name]) }}
                         </a>
                     @endforeach
                 </div>

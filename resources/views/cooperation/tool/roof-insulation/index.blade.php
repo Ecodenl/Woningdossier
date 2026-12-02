@@ -138,7 +138,7 @@
                                             ])
                                         @endslot
 
-                                        <span class="input-group-prepend">@lang('general.unit.square-meters.title')</span>
+                                        <span class="input-group-prepend">{{ __('general.unit.square-meters.title') }}</span>
                                         <input type="text" class="form-input" required="required"
                                                name="building_roof_types[{{ $roofCat }}][roof_surface]"
                                                value="{{ old('building_roof_types.' . $roofCat . '.roof_surface', Hoomdossier::getMostCredibleValueFromCollection($buildingRoofTypesOrderedOnInputSourceCredibility, 'roof_surface')) }}">
@@ -160,7 +160,7 @@
                                             ])
                                         @endslot
 
-                                        <span class="input-group-prepend">@lang('general.unit.square-meters.title')</span>
+                                        <span class="input-group-prepend">{{ __('general.unit.square-meters.title') }}</span>
                                         <input type="text" required="required" class="form-input"
                                                name="building_roof_types[{{ $roofCat }}][insulation_roof_surface]"
                                                value="{{ old('building_roof_types.' . $roofCat . '.insulation_roof_surface', Hoomdossier::getMostCredibleValueFromCollection($buildingRoofTypesOrderedOnInputSourceCredibility, 'insulation_roof_surface')) }}">
@@ -185,7 +185,7 @@
 {{--                                            ])--}}
 {{--                                        @endslot--}}
 
-{{--                                        <span class="input-group-prepend">@lang('general.unit.year.title')</span>--}}
+{{--                                        <span class="input-group-prepend">{{ __('general.unit.year.title') }}</span>--}}
 {{--                                        <input type="text" class="form-input"--}}
 {{--                                               name="building_roof_types[{{ $roofCat }}][extra][zinc_replaced_date]"--}}
 {{--                                               value="{{ old('building_roof_types.' . $roofCat . '.extra.zinc_replaced_date', Hoomdossier::getMostCredibleValueFromCollection($buildingRoofTypesOrderedOnInputSourceCredibility, 'extra.zinc_replaced_date')) }}">--}}
@@ -207,7 +207,7 @@
                                             ])
                                         @endslot
 
-                                        <span class="input-group-prepend">@lang('general.unit.year.title')</span>
+                                        <span class="input-group-prepend">{{ __('general.unit.year.title') }}</span>
                                         <input type="text" class="form-input"
                                                name="building_roof_types[{{ $roofCat }}][extra][bitumen_replaced_date]"
                                                value="{{ old('building_roof_types.' . $roofCat . '.extra.bitumen_replaced_date', Hoomdossier::getMostCredibleValueFromCollection($buildingRoofTypesOrderedOnInputSourceCredibility, 'extra.bitumen_replaced_date')) }}">
@@ -257,9 +257,9 @@
                                             'translation' => 'roof-insulation.'.$roofCat.'-roof.insulate-roof',
                                             'required' => false
                                         ])
-                                            <?php
-                                            $default = isset($currentCategorizedRoofTypes[$roofCat]['extra']['measure_application_id']) ? $currentCategorizedRoofTypes[$roofCat]['extra']['measure_application_id'] : 0;
-                                            ?>
+                                            @php
+                                            $default = isset($currentCategorizedRoofTypes[$roofCat]['extra']['measure_application_id']) ? $currentCategorizedRoofTypes[$roofCat]['extra']['measure_application_id'] : 0
+@endphp
                                             @slot('sourceSlot')
                                                 @include('cooperation.tool.components.source-list', [
                                                     'inputType' => 'select', 'inputValues' => $measureApplications[$roofCat],
@@ -273,7 +273,7 @@
                                                 <select id="{{$roofCat}}-measure" class="form-input"
                                                         name="building_roof_types[{{ $roofCat }}][extra][measure_application_id]">
                                                     <option value="0" @if($default == 0) selected @endif>
-                                                        @lang('roof-insulation.measure-application.no.title')
+                                                        {{ __('roof-insulation.measure-application.no.title') }}
                                                     </option>
                                                     @foreach($measureApplications[$roofCat] as $measureApplication)
                                                         <option @if($measureApplication->id == old("building_roof_types.{$roofCat}.extra.measure_application_id", Hoomdossier::getMostCredibleValueFromCollection($buildingRoofTypesOrderedOnInputSourceCredibility, 'extra.measure_application_id'))) selected="selected"
@@ -537,9 +537,9 @@
                             $(".pitched-roof").hide();
                         }
 
-                        @if(App::environment('local'))
+                        @env('local')
                         console.log(data);
-                        @endif
+                        @endenv
                     }
                 });
             }
@@ -563,7 +563,7 @@
         });*/
 
         $('select[name*=element_value_id]').on('change', function () {
-            @if(App::environment('local')) console.log("element_value_id change"); @endif
+            @env('local') console.log("element_value_id change"); @endenv
 
             var elementCalculateValue = $(this).find(':selected').data('calculate-value');
 

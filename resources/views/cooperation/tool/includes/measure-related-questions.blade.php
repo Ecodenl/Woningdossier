@@ -39,7 +39,7 @@
                                 @component('cooperation.frontend.layouts.components.alpine-select')
                                     <select name="{{ $short }}" class="form-input">
                                         <option value="">
-                                            @lang('default.form.dropdown.choose')
+                                            {{ __('default.form.dropdown.choose') }}
                                         </option>
                                         @foreach($toolQuestion->toolQuestionCustomValues as $toolQuestionCustomValue)
                                             <option value="{{ $toolQuestionCustomValue->short }}"

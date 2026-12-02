@@ -1,7 +1,7 @@
 <form class="w-full flex flex-wrap" action="{{route('cooperation.admin.super-admin.users.index')}}" method="GET">
     <div class="w-full">
         <h3 class="heading-3">
-            @lang('cooperation/admin/super-admin/users.index.form.user.title')
+            {{ __('cooperation/admin/super-admin/users.index.form.user.title') }}
         </h3>
     </div>
 
@@ -58,7 +58,7 @@
 
     <div class="w-full mt-5">
         <h3 class="heading-3">
-            @lang('cooperation/admin/super-admin/users.index.form.building.title')
+            {{ __('cooperation/admin/super-admin/users.index.form.building.title') }}
         </h3>
     </div>
     @component('cooperation.frontend.layouts.components.form-group', [
@@ -84,7 +84,7 @@
 
     <div class="w-full mt-5">
         <button type="submit" class="btn btn-green">
-            @lang('cooperation/admin/super-admin/users.index.form.submit')
+            {{ __('cooperation/admin/super-admin/users.index.form.submit') }}
         </button>
     </div>
 </form>

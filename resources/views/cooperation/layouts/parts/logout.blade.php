@@ -2,6 +2,6 @@
     @csrf
 
     <button class="as-link in-text">
-        @lang('auth.logout.form.header')
+        {{ __('auth.logout.form.header') }}
     </button>
 </form>

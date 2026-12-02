@@ -20,7 +20,7 @@
         @endcomponent
 
         <h2 class="heading-2 w-full mt-5 mb-2">
-            @lang('cooperation/admin/super-admin/clients/personal-access-tokens.form.permissions.header')
+            {{ __('cooperation/admin/super-admin/clients/personal-access-tokens.form.permissions.header') }}
         </h2>
         @component('cooperation.frontend.layouts.components.form-group', [
             'class' => 'w-full -mt-5 lg:w-1/2 lg:pr-3',
@@ -42,7 +42,7 @@
 
         <div class="w-full">
             <button class="btn btn-green">
-                @lang('cooperation/admin/super-admin/clients/personal-access-tokens.create.submit')
+                {{ __('cooperation/admin/super-admin/clients/personal-access-tokens.create.submit') }}
             </button>
         </div>
     </form>

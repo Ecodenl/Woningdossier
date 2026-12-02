@@ -5,30 +5,30 @@
         <div class="bg-white rounded-3xl p-20 text-center space-y-10">
             @include('cooperation.frontend.layouts.parts.logo')
             <h1 class="heading-1">
-                @lang('auth.confirm-password.title')
+                {{ __('auth.confirm-password.title') }}
             </h1>
-            @if(session('verified'))
+            @session('verified')
                 @component('cooperation.layouts.components.alert', ['color' => 'blue-900'])
-                    @lang('cooperation/auth/verify.success-log-in')
+                    {{ __('cooperation/auth/verify.success-log-in') }}
                 @endcomponent
-            @endif
-            @if(session('success'))
+            @endsession
+            @session('success')
                 @component('cooperation.layouts.components.alert', ['color' => 'blue-900'])
-                    {{session('success')}}
+                    {{$value}}
                 @endcomponent
-            @endif
-            @if(session('status'))
+            @endsession
+            @session('status')
                 @component('cooperation.layouts.components.alert', ['color' => 'green'])
-                    {{ session('status') }}
+                    {{ $value }}
                 @endcomponent
-            @endif
-            @if($errors->has('cooperation'))
+            @endsession
+            @error('cooperation')
                 @component('cooperation.layouts.components.alert', ['color' => 'red'])
                     @foreach($errors->get('cooperation') as $message)
                         {{ $message }}
                     @endforeach
                 @endcomponent
-            @endif
+            @enderror
 
 
             <div class="grid grid-flow-row auto-rows-max w-full place-items-center gap-y-4 my-2">
@@ -43,11 +43,11 @@
                                     'id' => 'password',
                                     'label' => __('auth.confirm-password.password.title')
                                 ])
-                                <input class="form-input" name="password" type="password" placeholder="@lang('auth.confirm-password.password.placeholder')">
+                                <input class="form-input" name="password" type="password" placeholder="{{ __('auth.confirm-password.password.placeholder') }}">
                             @endcomponent
                         </div>
                         <button class="w-full btn btn-purple" type="submit">
-                            @lang("general.confirm")
+                            {{ __("general.confirm") }}
                         </button>
 
                     </form>

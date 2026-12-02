@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use App\Observers\BuildingObserver;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
@@ -118,6 +119,7 @@ use Plank\Mediable\MediableInterface;
  * @method static Builder<static>|Building withoutTrashed()
  * @mixin \Eloquent
  */
+#[Fillable('municipality_id', 'street', 'number', 'extension', 'city', 'postal_code', 'bag_addressid', 'bag_woonplaats_id')]
 #[ObservedBy([BuildingObserver::class])]
 class Building extends Model implements MediableInterface
 {
@@ -125,19 +127,6 @@ class Building extends Model implements MediableInterface
         SoftDeletes,
         HasMedia;
 
-    public $fillable = [
-        'municipality_id',
-        'street',
-        'number',
-        'extension',
-        'city',
-        'postal_code',
-        //'country_code',
-        //'owner',
-        //'primary',
-        'bag_addressid',
-        'bag_woonplaats_id',
-    ];
 
     // Static methods
     public static function boot()

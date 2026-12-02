@@ -9,7 +9,7 @@
             <a id="leave-creation-tool"
                href="{{route('cooperation.admin.cooperation.questionnaires.index')}}"
                class="btn btn-yellow">
-                @lang('cooperation/admin/cooperation/cooperation-admin/questionnaires.create.leave-creation-tool')
+                {{ __('cooperation/admin/cooperation/cooperation-admin/questionnaires.create.leave-creation-tool') }}
             </a>
         </div>
 
@@ -18,10 +18,10 @@
         <div x-data="tabs()">
             <nav class="nav-tabs">
                 <a x-bind="tab" data-tab="edit-questionnaire" x-ref="main-tab">
-                    @lang('cooperation/admin/cooperation/cooperation-admin/questionnaires.edit.tabs.edit-questionnaire')
+                    {{ __('cooperation/admin/cooperation/cooperation-admin/questionnaires.edit.tabs.edit-questionnaire') }}
                 </a>
                 <a x-bind="tab" data-tab="edit-questions">
-                    @lang('cooperation/admin/cooperation/cooperation-admin/questionnaires.edit.tabs.edit-questions')
+                    {{ __('cooperation/admin/cooperation/cooperation-admin/questionnaires.edit.tabs.edit-questions') }}
                 </a>
             </nav>
 
@@ -45,7 +45,7 @@
                                     {{ $locale }}
                                 </div>
                                 <input id="{{ "name-{$locale}" }}" class="form-input" type="text" name="questionnaires[name][{{$locale}}]"
-                                       placeholder="@lang('cooperation/admin/cooperation/cooperation-admin/questionnaires.form.name.placeholder')"
+                                       placeholder="{{ __('cooperation/admin/cooperation/cooperation-admin/questionnaires.form.name.placeholder') }}"
                                        value="{{ old("questionnaires.name.{$locale}", $questionnaire->getTranslation('name', $locale)) }}">
                             @endcomponent
                         @endforeach
@@ -63,7 +63,7 @@
                             @component('cooperation.frontend.layouts.components.alpine-select', ['withSearch' => true])
                                 <select multiple id="step-select" class="form-input hidden" name="questionnaires[steps][]">
                                     <option selected disabled>
-                                        @lang('cooperation/admin/cooperation/cooperation-admin/questionnaires.form.step.placeholder')
+                                        {{ __('cooperation/admin/cooperation/cooperation-admin/questionnaires.form.step.placeholder') }}
                                     </option>
                                     @foreach($scans as $scan)
                                         <optgroup label="{{ $scan->name }}">
@@ -81,7 +81,7 @@
 
                         <div class="w-full mt-5">
                             <button class="btn btn-green flex justify-center items-center" type="submit">
-                                @lang('default.buttons.update')
+                                {{ __('default.buttons.update') }}
                             </button>
                         </div>
                     </form>
@@ -100,7 +100,7 @@
 @push('js')
     <script type="module" nonce="{{ $cspNonce }}">
         document.getElementById('leave-creation-tool').addEventListener('click', function (event) {
-            if (confirm('@lang('cooperation/admin/cooperation/cooperation-admin/questionnaires.edit.leave-warning')')) {
+            if (confirm('{{ __('cooperation/admin/cooperation/cooperation-admin/questionnaires.edit.leave-warning') }}')) {
 
             } else {
                 event.preventDefault();

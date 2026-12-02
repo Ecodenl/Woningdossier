@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use App\Observers\PrivateMessageObserver;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
@@ -50,13 +51,10 @@ use Illuminate\Support\Collection;
  * @method static Builder<static>|PrivateMessage whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('message', 'from_user_id', 'cooperation_id', 'from_cooperation_id', 'to_cooperation_id', 'building_id', 'from_user', 'is_public')]
 #[ObservedBy([PrivateMessageObserver::class])]
 class PrivateMessage extends Model
 {
-    protected $fillable = [
-        'message', 'from_user_id', 'cooperation_id', 'from_cooperation_id', 'to_cooperation_id',
-        'building_id', 'from_user', 'is_public',
-    ];
 
     /**
      * Get the attributes that should be cast.

@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands\Api\Verbeterjehuis;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Enums\MappingType;
 use App\Helpers\Wrapper;
 use App\Models\Municipality;
@@ -11,13 +13,11 @@ use Illuminate\Support\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Cache;
 
+#[Signature('api:verbeterjehuis:refresh-regulations-for-city {municipality : The municipality name or ID} {--dump : Dump the API response to console}')]
+#[Description('Refresh the VerbeterJeHuis regulations cache for a specific municipality/city.')]
 class RefreshRegulationsForCity extends Command
 {
-    protected $signature = 'api:verbeterjehuis:refresh-regulations-for-city
-                            {municipality : The municipality name or ID}
-                            {--dump : Dump the API response to console}';
 
-    protected $description = 'Refresh the VerbeterJeHuis regulations cache for a specific municipality/city.';
 
     public function handle(): int
     {

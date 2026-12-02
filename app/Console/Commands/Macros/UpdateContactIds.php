@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands\Macros;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Helpers\Arr;
 use App\Helpers\FileFormats\CsvHelper;
 use App\Models\Building;
@@ -16,21 +18,11 @@ use Illuminate\Support\Facades\Storage;
  * This command will change, since the given csvs will not and never will be anywhere near consistent.
  * DO NOT load up the contact csv file and run it blindly.
  */
+#[Signature('macros:update-contact-ids {cooperation : The cooperation slug that the change is for}')]
+#[Description('Update contact IDs in the database using file in storage')]
 class UpdateContactIds extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'macros:update-contact-ids {cooperation : The cooperation slug that the change is for}';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Update contact IDs in the database using file in storage';
 
     public function handle(): int
     {

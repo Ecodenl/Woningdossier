@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands\Monitoring;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Helpers\Queue;
 use App\Models\QueueLog;
 use App\Services\DiscordNotifier;
@@ -9,21 +11,11 @@ use Illuminate\Support\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Queue as QueueFacade;
 
+#[Signature('monitoring:monitor-queue')]
+#[Description('Creates a queue log for the size of every queue at this moment.')]
 class MonitorQueue extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'monitoring:monitor-queue';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Creates a queue log for the size of every queue at this moment.';
 
     /**
      * Execute the console command.

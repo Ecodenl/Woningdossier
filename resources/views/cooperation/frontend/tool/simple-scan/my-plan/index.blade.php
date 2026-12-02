@@ -35,7 +35,7 @@
                 @can('viewAny', [\App\Models\Media::class, $inputSource, $building])
                     <a href="{{ route('cooperation.frontend.tool.simple-scan.my-plan.media', compact('cooperation', 'scan')) }}"
                        class="btn btn-outline-green">
-                        @lang('cooperation/frontend/tool.my-plan.uploader.view')
+                        {{ __('cooperation/frontend/tool.my-plan.uploader.view') }}
                     </a>
                 @endcan
             </div>

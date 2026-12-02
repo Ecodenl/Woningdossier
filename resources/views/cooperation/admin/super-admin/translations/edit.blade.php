@@ -10,7 +10,7 @@
        'inputName' => "search",
     ])
         <input type="text" class="form-input" id="search" autocomplete="off"
-               placeholder="@lang('cooperation/admin/super-admin/translations.edit.search.placeholder')">
+               placeholder="{{ __('cooperation/admin/super-admin/translations.edit.search.placeholder') }}">
     @endcomponent
 
     <hr class="w-full mb-0">
@@ -23,7 +23,7 @@
 
         <div class="w-full mt-5">
             <button type="submit" class="btn btn-green float-right">
-                @lang('cooperation/admin/super-admin/translations.edit.save')
+                {{ __('cooperation/admin/super-admin/translations.edit.save') }}
             </button>
         </div>
 
@@ -105,7 +105,7 @@
                         @if($translation->subQuestions->isNotEmpty())
                             <div class="w-full rounded-lg border border-blue-500/50 mt-5 bg-gray/25 p-4">
                                 <h5 class="w-full heading-5">
-                                    @lang('cooperation/admin/super-admin/translations.edit.sub-questions')
+                                    {{ __('cooperation/admin/super-admin/translations.edit.sub-questions') }}
                                 </h5>
                                 @foreach($translation->subQuestions as $subQuestion)
                                     @foreach($subQuestion->text as $locale => $text)
@@ -157,7 +157,7 @@
 
         <div class="w-full mt-5">
             <button type="submit" class="btn btn-green float-right">
-                @lang('cooperation/admin/super-admin/translations.edit.save')
+                {{ __('cooperation/admin/super-admin/translations.edit.save') }}
             </button>
         </div>
     </form>

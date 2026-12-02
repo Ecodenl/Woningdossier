@@ -9,8 +9,8 @@
     'name' => $coach->getFullName(),
 ])
 
-@lang('cooperation/mail/user/notify-resident-participant-added.any-questions', [
+{{ __('cooperation/mail/user/notify-resident-participant-added.any-questions', [
     'cooperation_link' => $cooperationWebsiteHref,
-])
+]) }}
 
-@lang('cooperation/mail/user/notify-resident-participant-added.kind_regards', ['app_name' => config('app.name')])
+{{ __('cooperation/mail/user/notify-resident-participant-added.kind_regards', ['app_name' => config('app.name')]) }}

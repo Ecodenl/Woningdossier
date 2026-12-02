@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Traits\GetMyValuesTrait;
 use App\Traits\GetValueTrait;
@@ -72,28 +73,13 @@ use OwenIt\Auditing\Contracts\Auditable;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|UserEnergyHabit whereWaterComfortId($value)
  * @mixin \Eloquent
  */
+#[Fillable('user_id', 'input_source_id', 'resident_count', 'thermostat_high', 'thermostat_low', 'hours_high', 'heating_first_floor', 'heating_second_floor', 'water_comfort_id', 'amount_electricity', 'amount_gas', 'amount_water', 'renovation_plans', 'building_complaints')]
 class UserEnergyHabit extends Model implements Auditable
 {
     use GetValueTrait,
         GetMyValuesTrait,
         \App\Traits\Models\Auditable;
 
-    protected $fillable = [
-        'user_id',
-        'input_source_id',
-        'resident_count',
-        'thermostat_high',
-        'thermostat_low',
-        'hours_high',
-        'heating_first_floor',
-        'heating_second_floor',
-        'water_comfort_id',
-        'amount_electricity',
-        'amount_gas',
-        'amount_water',
-        'renovation_plans',
-        'building_complaints',
-    ];
 
     /**
      * Get the user that belongsTo this habit.

@@ -12,7 +12,7 @@
 
                 <div>
                     <div class="font-bold text-xxl text-right">{{$cooperationCount}}</div>
-                    <div>@lang('woningdossier.cooperation.admin.super-admin.index.cooperations')</div>
+                    <div>{{ __('woningdossier.cooperation.admin.super-admin.index.cooperations') }}</div>
                 </div>
             </div>
         </div>
@@ -22,7 +22,7 @@
 
                 <div>
                     <div class="font-bold text-xxl text-right">{{$userCount}}</div>
-                    <div>@lang('woningdossier.cooperation.admin.super-admin.index.users')</div>
+                    <div>{{ __('woningdossier.cooperation.admin.super-admin.index.users') }}</div>
                 </div>
             </div>
         </div>
@@ -32,7 +32,7 @@
 
                 <div>
                     <div class="font-bold text-xxl text-right">{{$buildingCount}}</div>
-                    <div>@lang('woningdossier.cooperation.admin.super-admin.index.buildings')</div>
+                    <div>{{ __('woningdossier.cooperation.admin.super-admin.index.buildings') }}</div>
                 </div>
             </div>
         </div>

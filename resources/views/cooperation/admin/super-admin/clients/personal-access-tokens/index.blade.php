@@ -5,20 +5,20 @@
 
 @section('content')
     <div class="w-full data-table">
-        @if(session()->has('token'))
-            <p>@lang('cooperation/admin/super-admin/clients/personal-access-tokens.index.token-created')</p>
+        @session('token')
+            <p>{{ __('cooperation/admin/super-admin/clients/personal-access-tokens.index.token-created') }}</p>
             @component('cooperation.layouts.components.alert', ['color' => 'green', 'dismissible' => false])
-                {{session('token')->plainTextToken}}
+                {{$value->plainTextToken}}
             @endcomponent
-        @endif
+        @endsession
         <table id="table" class="table fancy-table">
 
 
             <thead>
                 <tr>
-                    <th>@lang('cooperation/admin/super-admin/clients/personal-access-tokens.index.table.name')</th>
-                    <th>@lang('cooperation/admin/super-admin/clients/personal-access-tokens.index.table.last-used')</th>
-                    <th>@lang('cooperation/admin/super-admin/clients/personal-access-tokens.index.table.actions')</th>
+                    <th>{{ __('cooperation/admin/super-admin/clients/personal-access-tokens.index.table.name') }}</th>
+                    <th>{{ __('cooperation/admin/super-admin/clients/personal-access-tokens.index.table.last-used') }}</th>
+                    <th>{{ __('cooperation/admin/super-admin/clients/personal-access-tokens.index.table.actions') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -34,13 +34,13 @@
                                 @method('DELETE')
 
                                 <button type="submit" class="btn btn-red destroy">
-                                    @lang('cooperation/admin/super-admin/clients/personal-access-tokens.index.table.delete')
+                                    {{ __('cooperation/admin/super-admin/clients/personal-access-tokens.index.table.delete') }}
                                 </button>
                             </form>
 
                             <a class="btn btn-blue"
                                href="{{route('cooperation.admin.super-admin.clients.personal-access-tokens.edit', compact('client', 'personalAccessToken'))}}">
-                                @lang('cooperation/admin/super-admin/clients/personal-access-tokens.index.table.edit')
+                                {{ __('cooperation/admin/super-admin/clients/personal-access-tokens.index.table.edit') }}
                             </a>
                         </td>
                     </tr>
@@ -72,7 +72,7 @@
         });
 
         document.on('click', '.destroy', function (event) {
-            if (! confirm('@lang('cooperation/admin/super-admin/clients/personal-access-tokens.destroy.confirm')')) {
+            if (! confirm('{{ __('cooperation/admin/super-admin/clients/personal-access-tokens.destroy.confirm') }}')) {
                 event.preventDefault();
                 return false;
             }

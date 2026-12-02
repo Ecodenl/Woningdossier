@@ -2,26 +2,18 @@
 
 namespace App\Console\Commands\AVG;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Services\DiscordNotifier;
 use Illuminate\Support\Carbon;
 use Illuminate\Console\Command;
 use OwenIt\Auditing\Models\Audit;
 
+#[Signature('avg:cleanup-audits')]
+#[Description('Cleanup the old audits')]
 class CleanupAudits extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'avg:cleanup-audits';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Cleanup the old audits';
 
     /**
      * Execute the console command.

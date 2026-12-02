@@ -2,26 +2,18 @@
 
 namespace App\Console\Commands\Fixes;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Helpers\Sanitizers\HtmlSanitizer;
 use App\Helpers\Sanitizers\Sanitizer;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
+#[Signature('fixes:make-comments-wysiwyg-proof')]
+#[Description('Converts old non-wysiwyg comments into wysiwyg format')]
 class MakeCommentsWysiwygProof extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'fixes:make-comments-wysiwyg-proof';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Converts old non-wysiwyg comments into wysiwyg format';
 
     protected Sanitizer $sanitizer;
 

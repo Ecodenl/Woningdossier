@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -24,11 +25,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|CooperationPresetContent whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('cooperation_preset_id', 'content')]
 class CooperationPresetContent extends Model
 {
-    protected $fillable = [
-        'cooperation_preset_id', 'content',
-    ];
 
     protected function casts(): array
     {

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Traits\GetMyValuesTrait;
 use App\Traits\GetValueTrait;
@@ -38,15 +39,13 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|QuestionsAnswer whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('question_id', 'building_id', 'input_source_id', 'answer')]
 class QuestionsAnswer extends Model
 {
     use GetValueTrait,
         GetMyValuesTrait;
     
 
-    protected $fillable = [
-        'question_id', 'building_id', 'input_source_id', 'answer',
-    ];
 
     public function question(): BelongsTo
     {

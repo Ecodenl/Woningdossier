@@ -24,7 +24,7 @@
             'inputName' => 'residentCommentText'
         ])
             @slot('header')
-                @lang('cooperation/frontend/tool.my-plan.comments.resident')
+                {{ __('cooperation/frontend/tool.my-plan.comments.resident') }}
             @endslot
 
             @include("cooperation.tool-question-type-templates.wysiwyg-textarea-popup.show", [
@@ -40,7 +40,7 @@
             'inputName' => 'coachCommentText'
         ])
             @slot('header')
-                @lang('cooperation/frontend/tool.my-plan.comments.coach')
+                {{ __('cooperation/frontend/tool.my-plan.comments.coach') }}
             @endslot
 
             @include("cooperation.tool-question-type-templates.wysiwyg-textarea-popup.show", [

@@ -12,8 +12,8 @@
 @section('content')
     @if(! $user->allowedAccess())
         <div class="w-full">
-            <p class="font-bold">@lang('cooperation/admin/buildings.show.user-disallowed-access'):</p>
-            <p class="text-red">(@lang('my-account.access.index.form.allow_access', ['cooperation' => \App\Helpers\HoomdossierSession::getCooperation(true)->name]))</p>
+            <p class="font-bold">{{ __('cooperation/admin/buildings.show.user-disallowed-access') }}:</p>
+            <p class="text-red">({{ __('my-account.access.index.form.allow_access', ['cooperation' => \App\Helpers\HoomdossierSession::getCooperation(true)->name]) }})</p>
         </div>
     @endif
     <div class="flex flex-wrap w-full justify-between">
@@ -21,7 +21,7 @@
             @can('delete-user', $user)
                 <button type="button" id="delete-user" class="btn btn-red">
                     <span class="flex items-center">
-                        @lang('cooperation/admin/buildings.show.delete-account.label')
+                        {{ __('cooperation/admin/buildings.show.delete-account.label') }}
                         <i class="icon-sm icon-trash-can ml-1"></i>
                     </span>
                 </button>
@@ -40,7 +40,7 @@
                             @endphp
                             <li>
                                 <a class="in-text" href="{{route('cooperation.admin.tool.observe-tool-for-user', compact('building', 'scan'))}}">
-                                    @lang($transShort, ['scan' => $scan->name])
+                                    {{ __($transShort, ['scan' => $scan->name]) }}
                                 </a>
                             </li>
                         @endforeach
@@ -49,7 +49,7 @@
                     @foreach($availableScans as $scan)
                         <a class="btn btn-green" href="{{route('cooperation.admin.tool.observe-tool-for-user', compact('building', 'scan'))}}">
                             <span class="flex items-center">
-                                @lang('cooperation/admin/buildings.show.observe-building.label')
+                                {{ __('cooperation/admin/buildings.show.observe-building.label') }}
                                 <i class="icon-sm icon-show ml-1"></i>
                             </span>
                         </a>
@@ -70,7 +70,7 @@
                                 @endphp
                                 <li>
                                     <a class="in-text" href="{{route('cooperation.admin.tool.fill-for-user', compact('building', 'scan'))}}">
-                                        @lang($transShort, ['scan' => $scan->name])
+                                        {{ __($transShort, ['scan' => $scan->name]) }}
                                     </a>
                                 </li>
                             @endforeach
@@ -84,7 +84,7 @@
                                         ? 'home.start.buttons.continue' : 'home.start.buttons.start';
                                 @endphp
                                 <span class="flex items-center">
-                                    @lang($transShort, ['scan' => $scan->name])
+                                    {{ __($transShort, ['scan' => $scan->name]) }}
                                     <i class="icon-sm icon-tools ml-1"></i>
                                 </span>
                             </a>
@@ -95,7 +95,7 @@
             @can('edit', $building)
                 <a href="{{route('cooperation.admin.buildings.edit', compact('building'))}}" id="edit-building" class="btn btn-blue">
                     <span class="flex items-center">
-                        @lang('cooperation/admin/buildings.show.edit.label')
+                        {{ __('cooperation/admin/buildings.show.edit.label') }}
                         <i class="icon-sm icon-pencil ml-1"></i>
                     </span>
                 </a>
@@ -207,7 +207,7 @@
     <div x-data="tabs()" class="mt-12">
         <nav class="nav-tabs">
             <a x-bind="tab" data-tab="messages-intern">
-                @lang('cooperation/admin/buildings.show.tabs.messages-intern.title')
+                {{ __('cooperation/admin/buildings.show.tabs.messages-intern.title') }}
 
                 {{-- 0 because these are the private messages --}}
                 @if(($messageCountSplit[0] ?? 0) > 0)
@@ -234,12 +234,12 @@
 
                         @slot('body')
                             <p>
-                                @lang('cooperation/admin/buildings.show.tabs.messages-public.user-notification.' . ($retrievesNotifications ? 'yes' : 'no'))
+                                {{ __('cooperation/admin/buildings.show.tabs.messages-public.user-notification.' . ($retrievesNotifications ? 'yes' : 'no')) }}
                             </p>
                         @endslot
                     @endcomponent
 
-                    @lang('cooperation/admin/buildings.show.tabs.messages-public.title')
+                    {{ __('cooperation/admin/buildings.show.tabs.messages-public.title') }}
 
                     {{-- 1 because these are the public messages --}}
                     @if(($messageCountSplit[1] ?? 0) > 0)
@@ -253,22 +253,22 @@
             @endcan
 
             <a x-bind="tab" data-tab="building-notes">
-                @lang('cooperation/admin/buildings.show.tabs.comments-on-building.title')
+                {{ __('cooperation/admin/buildings.show.tabs.comments-on-building.title') }}
             </a>
 
             @if(Hoomdossier::user()->hasRoleAndIsCurrentRole(['cooperation-admin']))
                 <a x-bind="tab"  data-tab="fill-in-history">
-                    @lang('cooperation/admin/buildings.show.tabs.fill-in-history.title')
+                    {{ __('cooperation/admin/buildings.show.tabs.fill-in-history.title') }}
                 </a>
             @endif
 
             <a x-bind="tab" data-tab="2fa">
-                @lang('cooperation/admin/buildings.show.tabs.2fa.title')
+                {{ __('cooperation/admin/buildings.show.tabs.2fa.title') }}
             </a>
 
             @can('viewAny', [\App\Models\Media::class, HoomdossierSession::getInputSource(true), $building])
                 <a x-bind="tab" data-tab="view-files" class="flex items-center">
-                    @lang('cooperation/admin/buildings.show.view-files')
+                    {{ __('cooperation/admin/buildings.show.view-files') }}
                     <i class="icon-sm icon-document-white ml-1"></i>
                 </a>
             @endcan
@@ -322,7 +322,7 @@
                         >{{old('building.note')}}</textarea>
                     @endcomponent
                     <button type="submit" class="btn btn-outline-green">
-                        @lang('cooperation/admin/buildings.show.tabs.comments-on-building.save')
+                        {{ __('cooperation/admin/buildings.show.tabs.comments-on-building.save') }}
                     </button>
                 </form>
             </div>
@@ -334,8 +334,8 @@
                            class="table fancy-table">
                         <thead>
                             <tr>
-                                <th>@lang('cooperation/admin/buildings.show.tabs.fill-in-history.table.columns.happened-on')</th>
-                                <th>@lang('cooperation/admin/buildings.show.tabs.fill-in-history.table.columns.message')</th>
+                                <th>{{ __('cooperation/admin/buildings.show.tabs.fill-in-history.table.columns.happened-on') }}</th>
+                                <th>{{ __('cooperation/admin/buildings.show.tabs.fill-in-history.table.columns.message') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -358,7 +358,7 @@
             <div id="2fa" x-bind="container" data-tab="2fa" class="p-4">
                 @if($user->account->hasEnabledTwoFactorAuthentication())
                     @component('cooperation.layouts.components.alert', ['color' => 'green', 'dismissible' => false])
-                        @lang('cooperation/admin/buildings.show.tabs.2fa.status.active.title')
+                        {{ __('cooperation/admin/buildings.show.tabs.2fa.status.active.title') }}
                     @endcomponent
 
                     @can('disableTwoFactor', $user->account)
@@ -366,13 +366,13 @@
                             @csrf
                             <input type="hidden" name="accounts[id]" value="{{$user->account_id}}">
                             <button type="submit" class="btn btn-red">
-                                @lang('cooperation/admin/buildings.show.tabs.2fa.status.active.button')
+                                {{ __('cooperation/admin/buildings.show.tabs.2fa.status.active.button') }}
                             </button>
                         </form>
                     @endcan
                 @else
                     @component('cooperation.layouts.components.alert', ['color' => 'blue-900', 'dismissible' => false])
-                        @lang('cooperation/admin/buildings.show.tabs.2fa.status.inactive.title')
+                        {{ __('cooperation/admin/buildings.show.tabs.2fa.status.inactive.title') }}
                     @endcomponent
                 @endif
             </div>
@@ -401,7 +401,7 @@
         document.addEventListener('DOMContentLoaded', () => {
             // delete the current user
             document.getElementById('delete-user')?.addEventListener('click', function () {
-                if (confirm('@lang('cooperation/admin/buildings.show.delete-user')')) {
+                if (confirm('{{ __('cooperation/admin/buildings.show.delete-user') }}')) {
                     performFetch('{{route('cooperation.admin.users.destroy')}}', {
                         user_id: userId,
                         _method: 'DELETE'
@@ -417,7 +417,7 @@
 
             // Change building status
             document.getElementById('building-status').addEventListener('change', function () {
-                if (confirm('@lang('cooperation/admin/buildings.show.set-status')')) {
+                if (confirm('{{ __('cooperation/admin/buildings.show.set-status') }}')) {
                     performFetch('{{ route('cooperation.admin.building-status.set-status') }}', {
                         building_id: buildingOwnerId,
                         status_id: this.value,
@@ -434,10 +434,10 @@
                 const date = this.querySelector('.datepicker-value').value;
 
                 if (date !== originalAppointmentDate) {
-                    let confirmMessage = "@lang('cooperation/admin/buildings.show.set-empty-appointment-date')";
+                    let confirmMessage = "{{ __('cooperation/admin/buildings.show.set-empty-appointment-date') }}";
 
                     if (date.length > 0) {
-                        confirmMessage = "@lang('cooperation/admin/buildings.show.set-appointment-date')"
+                        confirmMessage = "{{ __('cooperation/admin/buildings.show.set-appointment-date') }}"
                     }
 
                     if (confirm(confirmMessage)) {
@@ -462,7 +462,7 @@
                     const currentOptions = Array.from(this.selectedOptions).map((option) => option.value);
                     associatedCoaches.forEach((value) => removedOption = ! removedOption && ! currentOptions.includes(value) ? value : removedOption);
 
-                    if (confirm('@lang('cooperation/admin/buildings.show.revoke-access')')) {
+                    if (confirm('{{ __('cooperation/admin/buildings.show.revoke-access') }}')) {
                         performFetch('{{ route('cooperation.messages.participants.revoke-access') }}', {
                             building_owner_id: buildingOwnerId,
                             user_id: removedOption,
@@ -474,7 +474,7 @@
                     let newOption = null;
                     Array.from(this.selectedOptions).forEach((option) => newOption = ! newOption && ! associatedCoaches.includes(option.value) ? option.value : newOption);
 
-                    if (confirm('@lang('cooperation/admin/buildings.show.add-with-building-access')')) {
+                    if (confirm('{{ __('cooperation/admin/buildings.show.add-with-building-access') }}')) {
                         performFetch('{{ route('cooperation.messages.participants.add-with-building-access') }}', {
                             building_id: buildingOwnerId,
                             user_id: newOption,
@@ -495,7 +495,7 @@
                     const currentOptions = Array.from(this.selectedOptions).map((option) => option.value);
                     currentRoles.forEach((value) => removedOption = ! removedOption && ! currentOptions.includes(value) ? value : removedOption);
 
-                    if (confirm('@lang('cooperation/admin/buildings.show.remove-role')')) {
+                    if (confirm('{{ __('cooperation/admin/buildings.show.remove-role') }}')) {
                         performFetch('{{ route('cooperation.admin.roles.remove-role') }}', {
                             role_id: removedOption,
                             user_id: userId,
@@ -507,7 +507,7 @@
                     let newOption = null;
                     Array.from(this.selectedOptions).forEach((option) => newOption = ! newOption && ! currentRoles.includes(option.value) ? option.value : newOption);
 
-                    if (confirm('@lang('cooperation/admin/buildings.show.give-role')')) {
+                    if (confirm('{{ __('cooperation/admin/buildings.show.give-role') }}')) {
                         performFetch('{{ route('cooperation.admin.roles.assign-role') }}', {
                             role_id: newOption,
                             user_id: userId,

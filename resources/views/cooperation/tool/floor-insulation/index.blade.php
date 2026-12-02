@@ -82,7 +82,7 @@
                                     'color' => 'yellow', 'dismissible' => false
                                 ])
                                     <p class="text-yellow">
-                                        @lang('floor-insulation.crawlspace.unknown-error.title')
+                                        {{ __('floor-insulation.crawlspace.unknown-error.title') }}
                                     </p>
                                 @endcomponent
                             </div>
@@ -124,7 +124,7 @@
                                         'color' => 'yellow', 'dismissible' => false
                                     ])
                                         <p class="text-yellow">
-                                            @lang('floor-insulation.crawlspace-access.no-access.title')
+                                            {{ __('floor-insulation.crawlspace-access.no-access.title') }}
                                         </p>
                                     @endcomponent
                                 </div>
@@ -172,7 +172,7 @@
                                     ])
                                 @endslot
 
-                                <span class="input-group-prepend">@lang('general.unit.square-meters.title')</span>
+                                <span class="input-group-prepend">{{ __('general.unit.square-meters.title') }}</span>
                                 <input id="floor_surface" type="text" name="building_features[floor_surface]" required="required"
                                        value="{{ \App\Helpers\NumberFormatter::format(old('building_features.floor_surface', Hoomdossier::getMostCredibleValueFromCollection($buildingFeaturesOrderedOnInputSourceCredibility, 'floor_surface')),1) }}"
                                        class="form-input">
@@ -190,7 +190,7 @@
                                         'userInputColumn' => 'insulation_surface', 'needsFormat' => true
                                     ])
                                 @endslot
-                                <span class="input-group-prepend">@lang('general.unit.square-meters.title')</span>
+                                <span class="input-group-prepend">{{ __('general.unit.square-meters.title') }}</span>
                                 <input id="insulation_floor_surface" type="text" required="required"
                                        name="building_features[insulation_surface]"
                                        value="{{ \App\Helpers\NumberFormatter::format(old('building_features.insulation_surface', Hoomdossier::getMostCredibleValueFromCollection($buildingFeaturesOrderedOnInputSourceCredibility, 'insulation_surface')),1) }}"
@@ -206,7 +206,7 @@
                             'color' => 'blue-900', 'dismissible' => false,
                         ])
                             <p class="text-blue-800">
-                                @lang('floor-insulation.insulation-advice.text.title')
+                                {{ __('floor-insulation.insulation-advice.text.title') }}
                             </p>
                             <p class="text-blue-800" id="insulation-advice"></p>
                         @endcomponent
@@ -262,7 +262,7 @@
                         'color' => 'red', 'dismissible' => false,
                     ])
                         <p class="text-red">
-                            @lang('floor-insulation.has-crawlspace.no-crawlspace.title')
+                            {{ __('floor-insulation.has-crawlspace.no-crawlspace.title') }}
                         </p>
                     @endcomponent
                 </div>
@@ -347,9 +347,9 @@
                             $("#crawlspace-unknown-error").hide();
                         }
 
-                        @if(App::environment('local'))
+                        @env('local')
                         console.log(data);
-                        @endif
+                        @endenv
 
                         if ($("#floor-insulation-options select option:selected").data('calculate-value') === 6) {
                             $("input#savings_gas").val(Math.round(0));

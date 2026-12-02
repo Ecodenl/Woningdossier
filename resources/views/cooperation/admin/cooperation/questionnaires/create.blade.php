@@ -9,7 +9,7 @@
             <a id="leave-creation-tool"
                href="{{route('cooperation.admin.cooperation.questionnaires.index')}}"
                class="btn btn-yellow">
-                @lang('cooperation/admin/cooperation/cooperation-admin/questionnaires.create.leave-creation-tool')
+                {{ __('cooperation/admin/cooperation/cooperation-admin/questionnaires.create.leave-creation-tool') }}
             </a>
         </div>
 
@@ -31,7 +31,7 @@
                         {{ $locale }}
                     </div>
                     <input id="{{ "name-{$locale}" }}" class="form-input" type="text" name="questionnaires[name][{{$locale}}]"
-                           placeholder="@lang('cooperation/admin/cooperation/cooperation-admin/questionnaires.form.name.placeholder')"
+                           placeholder="{{ __('cooperation/admin/cooperation/cooperation-admin/questionnaires.form.name.placeholder') }}"
                            value="{{ old("questionnaires.name.{$locale}") }}">
                 @endcomponent
             @endforeach
@@ -48,7 +48,7 @@
                 @component('cooperation.frontend.layouts.components.alpine-select', ['withSearch' => true])
                     <select multiple id="step-select" class="form-input hidden" name="questionnaires[steps][]">
                         <option selected disabled>
-                            @lang('cooperation/admin/cooperation/cooperation-admin/questionnaires.form.step.placeholder')
+                            {{ __('cooperation/admin/cooperation/cooperation-admin/questionnaires.form.step.placeholder') }}
                         </option>
                         @foreach($scans as $scan)
                             <optgroup label="{{ $scan->name }}">
@@ -66,7 +66,7 @@
 
             <div class="w-full mt-5">
                 <button class="btn btn-green flex justify-center items-center" type="submit">
-                    @lang('default.buttons.store')
+                    {{ __('default.buttons.store') }}
                     <i class="w-3 h-3 icon-plus-purple ml-1"></i>
                 </button>
             </div>

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Traits\HasShortTrait;
 use Illuminate\Database\Eloquent\Model;
@@ -32,6 +33,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Client whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('name', 'short')]
 class Client extends Authenticatable
 {
     use HasFactory;
@@ -39,7 +41,6 @@ class Client extends Authenticatable
     use HasApiTokens,
         HasShortTrait;
 
-    protected $fillable = ['name', 'short'];
 
     # Model methods
     public function tokenCannot(string $ability): bool

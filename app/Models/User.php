@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use App\Observers\UserObserver;
@@ -99,6 +100,7 @@ use Spatie\Permission\Traits\HasRoles;
  * @method static Builder<static>|User withoutRole($roles, $guard = null)
  * @mixin \Eloquent
  */
+#[Fillable('tool_last_changed_at', 'extra', 'first_name', 'last_name', 'phone_number', 'account_id', 'allow_access', 'regulations_refreshed_at', 'last_visited_url', 'cooperation_id')]
 #[ObservedBy([UserObserver::class])]
 class User extends Model implements AuthorizableContract
 {
@@ -109,11 +111,6 @@ class User extends Model implements AuthorizableContract
 
     protected $guard_name = 'web';
 
-    protected $fillable = [
-        'tool_last_changed_at', 'extra', 'first_name', 'last_name', 'phone_number',
-        'account_id', 'allow_access', 'regulations_refreshed_at',
-        'last_visited_url', 'cooperation_id',
-    ];
 
     protected function casts(): array
     {

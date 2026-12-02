@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\app\Services;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
 use App\Enums\MappingType;
 use App\Models\Building;
 use App\Models\CustomMeasureApplication;
@@ -14,12 +15,12 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
+#[Seeder(DatabaseSeeder::class)]
 final class MappingServiceTest extends TestCase
 {
     use RefreshDatabase;
 
     public $seed = false;
-    public $seeder = DatabaseSeeder::class;
 
     public function test_sync_maps_correct_from_value_to_targetless(): void
     {

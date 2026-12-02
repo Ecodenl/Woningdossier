@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -53,6 +54,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Question withoutTrashed()
  * @mixin \Eloquent
  */
+#[Fillable('name', 'type', 'order', 'required', 'questionnaire_id', 'validation')]
 class Question extends Model
 {
     use HasFactory,
@@ -63,9 +65,6 @@ class Question extends Model
         'name',
     ];
 
-    protected $fillable = [
-        'name', 'type', 'order', 'required', 'questionnaire_id', 'validation',
-    ];
 
     protected function casts(): array
     {

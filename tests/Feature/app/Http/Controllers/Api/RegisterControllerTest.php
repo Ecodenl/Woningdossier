@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Http\Controllers\Api;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\Country;
 use App\Helpers\Arr;
 use App\Models\Client;
@@ -16,14 +18,14 @@ use Laravel\Sanctum\Sanctum;
 use Tests\MocksLvbag;
 use Tests\TestCase;
 
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class RegisterControllerTest extends TestCase
 {
     use WithFaker,
         RefreshDatabase,
         MocksLvbag;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private array $formData;
 
@@ -128,7 +130,7 @@ final class RegisterControllerTest extends TestCase
 
         $client = Client::factory()->create();
         // now create a token for the client with a cooperation that exists, but the client has no access to
-        $client->createToken($client->name.'-token', ['access:groen-is-gras']);
+        $client->createToken($client->name . '-token', ['access:groen-is-gras']);
 
         /** @var Client $client */
         Sanctum::actingAs($client);
@@ -166,15 +168,19 @@ final class RegisterControllerTest extends TestCase
 
             // first create the initial account and user on the first cooperation.
             $cooperation = Cooperation::factory()->create(['country' => $country, 'slug' => "groen-is-gras-{$country}"]);
-            $response = $this->post(route('api.v1.cooperation.register.store', compact('cooperation')),
-                $formData);
+            $response = $this->post(
+                route('api.v1.cooperation.register.store', compact('cooperation')),
+                $formData
+            );
 
             $response->assertStatus(201);
 
             // now we do it again, this time it should create another user for the existing account. But for another cooperation.
             $cooperation = Cooperation::factory()->create(['country' => $country, 'slug' => "meteropnull-{$country}"]);
-            $response = $this->post(route('api.v1.cooperation.register.store', compact('cooperation')),
-                $formData);
+            $response = $this->post(
+                route('api.v1.cooperation.register.store', compact('cooperation')),
+                $formData
+            );
 
             $response->assertStatus(201);
 
@@ -200,8 +206,10 @@ final class RegisterControllerTest extends TestCase
             $client = Client::factory()->create();
             Sanctum::actingAs($client, ['*']);
 
-            $response = $this->post(route('api.v1.cooperation.register.store', compact('cooperation')),
-                Arr::except($formData, ['first_name']));
+            $response = $this->post(
+                route('api.v1.cooperation.register.store', compact('cooperation')),
+                Arr::except($formData, ['first_name'])
+            );
 
             $response->assertStatus(422);
 

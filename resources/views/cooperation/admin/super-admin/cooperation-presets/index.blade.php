@@ -7,8 +7,8 @@
         <table id="table" class="table fancy-table">
             <thead>
                 <tr>
-                    <th>@lang('cooperation/admin/super-admin/cooperation-presets.index.table.columns.title')</th>
-                    <th>@lang('cooperation/admin/super-admin/cooperation-presets.index.table.columns.actions')</th>
+                    <th>{{ __('cooperation/admin/super-admin/cooperation-presets.index.table.columns.title') }}</th>
+                    <th>{{ __('cooperation/admin/super-admin/cooperation-presets.index.table.columns.actions') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -18,7 +18,7 @@
                         <td>
                             <a href="{{ route('cooperation.admin.super-admin.cooperation-presets.show', compact('cooperationPreset')) }}"
                                class="btn btn-blue">
-                                @lang('cooperation/admin/super-admin/cooperation-presets.show.title')
+                                {{ __('cooperation/admin/super-admin/cooperation-presets.show.title') }}
                             </a>
                         </td>
                     </tr>

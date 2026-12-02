@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use App\Traits\Models\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
 
@@ -29,15 +30,12 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|QuestionOption whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('question_id', 'name')]
 class QuestionOption extends Model
 {
     use HasTranslations;
 
     protected $translatable = [
         'name',
-    ];
-
-    protected $fillable = [
-        'question_id', 'name',
     ];
 }

@@ -14,13 +14,13 @@
         <table id="table" class="table fancy-table">
             <thead>
                 <tr>
-                    <th>@lang('woningdossier.cooperation.admin.cooperation.coaches.show.table.columns.date')</th>
-                    <th>@lang('woningdossier.cooperation.admin.cooperation.coaches.show.table.columns.name')</th>
-                    <th>@lang('woningdossier.cooperation.admin.cooperation.coaches.show.table.columns.street-house-number')</th>
-                    <th>@lang('woningdossier.cooperation.admin.cooperation.coaches.show.table.columns.zip-code')</th>
-                    <th>@lang('woningdossier.cooperation.admin.cooperation.coaches.show.table.columns.city')</th>
-                    <th>@lang('woningdossier.cooperation.admin.cooperation.coaches.show.table.columns.status')</th>
-                    <th>@lang('woningdossier.cooperation.admin.cooperation.coaches.show.table.columns.appointment-date')</th>
+                    <th>{{ __('woningdossier.cooperation.admin.cooperation.coaches.show.table.columns.date') }}</th>
+                    <th>{{ __('woningdossier.cooperation.admin.cooperation.coaches.show.table.columns.name') }}</th>
+                    <th>{{ __('woningdossier.cooperation.admin.cooperation.coaches.show.table.columns.street-house-number') }}</th>
+                    <th>{{ __('woningdossier.cooperation.admin.cooperation.coaches.show.table.columns.zip-code') }}</th>
+                    <th>{{ __('woningdossier.cooperation.admin.cooperation.coaches.show.table.columns.city') }}</th>
+                    <th>{{ __('woningdossier.cooperation.admin.cooperation.coaches.show.table.columns.status') }}</th>
+                    <th>{{ __('woningdossier.cooperation.admin.cooperation.coaches.show.table.columns.appointment-date') }}</th>
                 </tr>
             </thead>
             <tbody>

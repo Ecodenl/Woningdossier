@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Jobs;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Helpers\Cooperation\Tool\HeatPumpHelper;
 use App\Helpers\RoleHelper;
 use App\Jobs\MapQuickScanSituationToExpert;
@@ -20,13 +22,13 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
 
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class MapQuickScanSituationToExpertTest extends TestCase
 {
     use WithFaker,
         RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     protected Building $building;
     protected InputSource $inputSource;

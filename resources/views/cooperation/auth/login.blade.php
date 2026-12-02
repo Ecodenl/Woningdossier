@@ -5,30 +5,30 @@
         <div class="bg-white rounded-3xl p-20 text-center space-y-10">
             @include('cooperation.frontend.layouts.parts.logo')
             <h1 class="heading-1">
-                @lang('auth.login.form.header')
+                {{ __('auth.login.form.header') }}
             </h1>
-            @if(session('verified'))
+            @session('verified')
                 @component('cooperation.layouts.components.alert', ['color' => 'blue-900'])
-                    @lang('cooperation/auth/verify.success-log-in')
+                    {{ __('cooperation/auth/verify.success-log-in') }}
                 @endcomponent
-            @endif
-            @if(session('success'))
+            @endsession
+            @session('success')
                 @component('cooperation.layouts.components.alert', ['color' => 'blue-900'])
-                    {{session('success')}}
+                    {{$value}}
                 @endcomponent
-            @endif
-            @if(session('status'))
+            @endsession
+            @session('status')
                 @component('cooperation.layouts.components.alert', ['color' => 'green'])
-                    {{ session('status') }}
+                    {{ $value }}
                 @endcomponent
-            @endif
-            @if($errors->has('cooperation'))
+            @endsession
+            @error('cooperation')
                 @component('cooperation.layouts.components.alert', ['color' => 'red'])
                     @foreach($errors->get('cooperation') as $message)
                         {{ $message }}
                     @endforeach
                 @endcomponent
-            @endif
+            @enderror
             <form class="w-full flex flex-wrap justify-center" method="POST"
                   action="{{ route('cooperation.auth.login') }}">
                 @csrf
@@ -47,7 +47,7 @@
                 ])
                     <input class="form-input" type="text" name="email" id="email"
                            value="{{ old('email', $email) }}"
-                           placeholder="@lang('auth.login.form.email')">
+                           placeholder="{{ __('auth.login.form.email') }}">
                     <i class="icon-sm icon-mail-green absolute right-6 top-5/20"></i>
                 @endcomponent
                 @component('cooperation.frontend.layouts.components.form-group', [
@@ -58,7 +58,7 @@
                 ])
                     <div class="flex w-full" x-data="{showPass: false}">
                         <input class="form-input" type="password" name="password" id="password"
-                               placeholder="@lang('auth.login.form.enter-password')" x-ref="password-input">
+                               placeholder="{{ __('auth.login.form.enter-password') }}" x-ref="password-input">
                         <i class="icon-sm icon-show absolute right-6 top-5/20 cursor-pointer" x-show="showPass === false"
                            x-on:click="showPass = true; $refs['password-input'].type = 'text'"></i>
                         <i class="icon-sm icon-hide absolute right-6 top-5/20 cursor-pointer" x-show="showPass === true"
@@ -66,17 +66,17 @@
                     </div>
                 @endcomponent
                 <button class="btn btn-purple w-full mt-6">
-                    @lang('auth.login.form.submit')
+                    {{ __('auth.login.form.submit') }}
                 </button>
             </form>
             <p>
                 <a href="{{ route('cooperation.auth.password.request.index') }}">
-                    @lang('auth.login.form.forgot-password')
+                    {{ __('auth.login.form.forgot-password') }}
                 </a>
                 <br><br>
-                @lang('auth.login.no-account')
+                {{ __('auth.login.no-account') }}
                 <a href="{{ CooperationSettingHelper::getSettingValue($cooperation, CooperationSettingHelper::SHORT_REGISTER_URL, route('cooperation.register')) }}">
-                    @lang('auth.register.form.header')
+                    {{ __('auth.register.form.header') }}
                 </a>
             </p>
         </div>

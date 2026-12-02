@@ -36,11 +36,11 @@
         <div class="flex justify-end space-x-2 mt-5">
             <button class="btn btn-orange" wire:click="resetToOriginalAnswer('{{$toolQuestion->short}}')"
                     x-on:click="close()">
-                @lang('default.buttons.cancel')
+                {{ __('default.buttons.cancel') }}
             </button>
             <button class="btn btn-purple" wire:click="saveSpecificToolQuestion('{{$toolQuestion->short}}')"
                     x-on:click="close()">
-                @lang('default.buttons.save')
+                {{ __('default.buttons.save') }}
             </button>
         </div>
     @endcomponent

@@ -5,14 +5,14 @@
 @section('content')
     <div class="w-full data-table">
         <h2 class="heading-2 w-full mt-5 mb-2">
-            @lang('woningdossier.cooperation.admin.super-admin.key-figures.index.sections.general')
+            {{ __('woningdossier.cooperation.admin.super-admin.key-figures.index.sections.general') }}
         </h2>
         <table class="table fancy-table table-auto table-divided">
             <thead>
                 <tr>
-                    <th>@lang('woningdossier.cooperation.admin.super-admin.key-figures.index.table.title')</th>
-                    <th>@lang('woningdossier.cooperation.admin.super-admin.key-figures.index.table.key-figure')</th>
-                    <th>@lang('woningdossier.cooperation.admin.super-admin.key-figures.index.table.key-figure-unit')</th>
+                    <th>{{ __('woningdossier.cooperation.admin.super-admin.key-figures.index.table.title') }}</th>
+                    <th>{{ __('woningdossier.cooperation.admin.super-admin.key-figures.index.table.key-figure') }}</th>
+                    <th>{{ __('woningdossier.cooperation.admin.super-admin.key-figures.index.table.key-figure-unit') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -44,17 +44,17 @@
             </tbody>
         </table>
         <h2 class="heading-2 w-full mt-5 mb-2">
-            @lang('woningdossier.cooperation.admin.super-admin.key-figures.index.sections.measure_applications')
+            {{ __('woningdossier.cooperation.admin.super-admin.key-figures.index.sections.measure_applications') }}
         </h2>
         <table class="table fancy-table table-auto table-divided">
             <thead>
                 <tr>
-                    <th>@lang('woningdossier.cooperation.admin.super-admin.key-figures.index.table.measure_applications.measure-name')</th>
-                    <th>@lang('woningdossier.cooperation.admin.super-admin.key-figures.index.table.measure_applications.costs')</th>
-                    <th>@lang('woningdossier.cooperation.admin.super-admin.key-figures.index.table.measure_applications.cost-unit')</th>
-                    <th>@lang('woningdossier.cooperation.admin.super-admin.key-figures.index.table.measure_applications.minimal-costs')</th>
-                    <th>@lang('woningdossier.cooperation.admin.super-admin.key-figures.index.table.measure_applications.maintenance-interval')</th>
-                    <th>@lang('woningdossier.cooperation.admin.super-admin.key-figures.index.table.measure_applications.maintenance-unit')</th>
+                    <th>{{ __('woningdossier.cooperation.admin.super-admin.key-figures.index.table.measure_applications.measure-name') }}</th>
+                    <th>{{ __('woningdossier.cooperation.admin.super-admin.key-figures.index.table.measure_applications.costs') }}</th>
+                    <th>{{ __('woningdossier.cooperation.admin.super-admin.key-figures.index.table.measure_applications.cost-unit') }}</th>
+                    <th>{{ __('woningdossier.cooperation.admin.super-admin.key-figures.index.table.measure_applications.minimal-costs') }}</th>
+                    <th>{{ __('woningdossier.cooperation.admin.super-admin.key-figures.index.table.measure_applications.maintenance-interval') }}</th>
+                    <th>{{ __('woningdossier.cooperation.admin.super-admin.key-figures.index.table.measure_applications.maintenance-unit') }}</th>
                 </tr>
             </thead>
             <tbody>

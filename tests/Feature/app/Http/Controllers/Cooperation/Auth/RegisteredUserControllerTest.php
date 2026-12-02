@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Http\Controllers\Cooperation\Auth;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Helpers\Arr;
 use App\Helpers\ToolQuestionHelper;
 use App\Models\Client;
@@ -19,14 +21,14 @@ use OwenIt\Auditing\Drivers\Database;
 use Tests\MocksLvbag;
 use Tests\TestCase;
 
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class RegisteredUserControllerTest extends TestCase
 {
     use WithFaker,
         RefreshDatabase,
         MocksLvbag;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
     private array $formData;
 
     protected function setUp(): void

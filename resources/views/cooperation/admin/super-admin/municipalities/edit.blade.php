@@ -17,12 +17,12 @@
             <input id="name" name="municipalities[name]"
                    class="form-input"
                    value="{{ old("municipalities.name", $municipality->name) }}"
-                   placeholder="@lang('cooperation/admin/super-admin/municipalities.form.name.placeholder')">
+                   placeholder="{{ __('cooperation/admin/super-admin/municipalities.form.name.placeholder') }}">
         @endcomponent
 
         <div class="w-full mt-5">
             <button class="btn btn-green">
-                @lang('default.buttons.save')
+                {{ __('default.buttons.save') }}
             </button>
         </div>
     </form>

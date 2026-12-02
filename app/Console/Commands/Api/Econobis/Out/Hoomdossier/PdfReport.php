@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands\Api\Econobis\Out\Hoomdossier;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Helpers\Queue;
 use App\Jobs\Econobis\Out\SendPdfReportToEconobis;
 use App\Models\FileStorage;
@@ -13,22 +15,11 @@ use Illuminate\Console\Command;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\Log;
 
+#[Signature('api:econobis:out:hoomdossier:pdf-report {--interval= : A custom interval, in minutes}')]
+#[Description('Send the PDF to Econobis for all buildings that either haven\'t send it yet, or have changed.')]
 class PdfReport extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'api:econobis:out:hoomdossier:pdf-report
-    {--interval= : A custom interval, in minutes}';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Send the PDF to Econobis for all buildings that either haven\'t send it yet, or have changed.';
 
     /**
      * Execute the console command.

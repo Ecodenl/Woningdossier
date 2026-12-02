@@ -2,24 +2,16 @@
 
 namespace App\Console\Commands;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Models\Building;
 use Illuminate\Console\Command;
 
+#[Signature('legacy:private-message-cleanup-deleted-buildings')]
+#[Description('Remove private messages for buildings that have already been deleted')]
 class LegacyPrivateMessageCleanup extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'legacy:private-message-cleanup-deleted-buildings';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Remove private messages for buildings that have already been deleted';
 
     /**
      * Execute the console command.

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use App\Traits\GetMyValuesTrait;
 use App\Traits\GetValueTrait;
 use Illuminate\Database\Eloquent\Model;
@@ -33,10 +34,9 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|UserActionPlanAdviceComments whereUserId($value)
  * @mixin \Eloquent
  */
+#[Fillable('user_id', 'input_source_id', 'comment')]
 class UserActionPlanAdviceComments extends Model
 {
     use GetValueTrait;
     use GetMyValuesTrait;
-
-    protected $fillable = ['user_id', 'input_source_id', 'comment'];
 }

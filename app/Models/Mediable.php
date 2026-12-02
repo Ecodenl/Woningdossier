@@ -28,8 +28,6 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  */
 class Mediable extends MorphPivot
 {
-    protected $table = 'mediables';
-
     // Relations
     public function media(): BelongsTo
     {

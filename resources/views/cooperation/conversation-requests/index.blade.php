@@ -24,7 +24,7 @@
                             'inputName' => 'message',
                         ])
                             <textarea name="message" class="form-input"
-                                      placeholder="@lang('conversation-requests.index.form.message')"
+                                      placeholder="{{ __('conversation-requests.index.form.message') }}"
                             >{{old('message')}}</textarea>
                         @endcomponent
 
@@ -32,10 +32,10 @@
                             <div class="w-full flex flex-wrap">
                                 <a href="{{ route('cooperation.frontend.tool.simple-scan.my-plan.index', compact('scan')) }}"
                                    class="btn btn-outline-orange flex items-center justify-center mr-2">
-                                    @lang('default.buttons.cancel')
+                                    {{ __('default.buttons.cancel') }}
                                 </a>
                                 <button type="submit" class="btn btn-green flex items-center justify-center">
-                                    @lang('conversation-requests.index.form.submit')
+                                    {{ __('conversation-requests.index.form.submit') }}
                                 </button>
                             </div>
                         </div>

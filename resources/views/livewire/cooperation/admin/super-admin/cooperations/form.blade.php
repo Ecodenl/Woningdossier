@@ -14,7 +14,7 @@
     ])
         <input id="name" x-on:blur="$wire.slugify()" wire:model.blur="cooperationToEditFormData.name" required
                type="text" class="form-input" name="name"
-               placeholder="@lang('cooperation/admin/super-admin/cooperations.form.name.placeholder')">
+               placeholder="{{ __('cooperation/admin/super-admin/cooperations.form.name.placeholder') }}">
     @endcomponent
 
     @component('cooperation.frontend.layouts.components.form-group', [
@@ -27,7 +27,7 @@
     ])
         <input id="slug" x-model="slugged" wire:model.blur="cooperationToEditFormData.slug" required
                type="text" class="form-input"
-               placeholder="@lang('cooperation/admin/super-admin/cooperations.form.slug.placeholder')">
+               placeholder="{{ __('cooperation/admin/super-admin/cooperations.form.slug.placeholder') }}">
     @endcomponent
 
     @component('cooperation.frontend.layouts.components.form-group', [
@@ -59,7 +59,7 @@
         'inputGroupClass' => 'lg:w-1/2'
     ])
         <input id="email" wire:model="cooperationToEditFormData.cooperation_email" type="text" class="form-input"
-               placeholder="@lang('cooperation/admin/super-admin/cooperations.form.cooperation-email.placeholder')">
+               placeholder="{{ __('cooperation/admin/super-admin/cooperations.form.cooperation-email.placeholder') }}">
     @endcomponent
 
     @component('cooperation.frontend.layouts.components.form-group', [
@@ -72,7 +72,7 @@
     ])
         <input id="website" wire:model="cooperationToEditFormData.website_url"
                type="text" class="form-input" name="website_url"
-               placeholder="@lang('cooperation/admin/super-admin/cooperations.form.website-url.placeholder')">
+               placeholder="{{ __('cooperation/admin/super-admin/cooperations.form.website-url.placeholder') }}">
     @endcomponent
 
     @component('cooperation.frontend.layouts.components.form-group', [
@@ -85,7 +85,7 @@
     ])
         <input id="econobis-wildcard" wire:model="cooperationToEditFormData.econobis_wildcard"
                type="text" class="form-input"
-               placeholder="@lang('cooperation/admin/super-admin/cooperations.form.econobis-wildcard.placeholder')">
+               placeholder="{{ __('cooperation/admin/super-admin/cooperations.form.econobis-wildcard.placeholder') }}">
     @endcomponent
 
     @component('cooperation.frontend.layouts.components.form-group', [
@@ -119,7 +119,7 @@
                 <input type="checkbox" id="clear-econobis-api-key" value="1" wire:model.live="clearApiKey">
                 <label for="clear-econobis-api-key">
                     <span class="checkmark"></span>
-                    <span>@lang('cooperation/admin/super-admin/cooperations.form.econobis-api-key.clear')</span>
+                    <span>{{ __('cooperation/admin/super-admin/cooperations.form.econobis-api-key.clear') }}</span>
                 </label>
             </div>
         @endcomponent
@@ -128,9 +128,9 @@
     <div class="w-full mt-5">
         <button wire:click="save" class="btn btn-green" type="submit">
             @if($cooperationToEdit->exists)
-                @lang('default.buttons.update')
+                {{ __('default.buttons.update') }}
             @else
-                @lang('default.buttons.store')
+                {{ __('default.buttons.store') }}
             @endif
         </button>
     </div>

@@ -2,25 +2,17 @@
 
 namespace App\Console\Commands\Fixes;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\DB;
 
+#[Signature('fixes:correct-has-solar-panels-tool-question-answer')]
+#[Description('If someone has a positive count on the solar-panel-count tool question, we will set the has-solar-panels question to yes')]
 class CorrectHasSolarPanelsToolQuestionAnswer extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'fixes:correct-has-solar-panels-tool-question-answer';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'If someone has a positive count on the solar-panel-count tool question, we will set the has-solar-panels question to yes';
 
     /**
      * Execute the console command.

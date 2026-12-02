@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands\Api\Verbeterjehuis\Mappings;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Helpers\Arr;
 use App\Enums\MappingType;
 use App\Helpers\Wrapper;
@@ -9,21 +11,11 @@ use App\Models\Mapping;
 use App\Services\Verbeterjehuis\RegulationService;
 use Illuminate\Console\Command;
 
+#[Signature('api:verbeterjehuis:mapping:resync-municipality')]
+#[Description('Walk through all mappings to update the ID based on name')]
 class ResyncMunicipalityMappings extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'api:verbeterjehuis:mapping:resync-municipality';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Walk through all mappings to update the ID based on name';
 
     /**
      * Execute the console command.

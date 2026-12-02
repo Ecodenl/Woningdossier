@@ -9,6 +9,25 @@ class GebruikPayload extends EconobisPayload
 {
     use MasterInputSource;
 
+    /**
+     * Where SmartTwin's calculation of the dwelling goes, next to `current` and `new`. Econobis may
+     * still want another name for it; changing it here is the whole change (decision
+     * 2026-11-10-smarttwin-huidige-toestand-indeling, H12).
+     */
+    public const SMART_TWIN_KEY = 'smarttwin';
+
+    /**
+     * Key under SMART_TWIN_KEY => the field of SmartTwin's calculation of the dwelling as it is. Gas
+     * in m³, electricity and its production in kWh, warmth (a heat network) in GJ, all per year. Sent
+     * next to amount-gas and amount-electricity, what was actually used, not instead (H10).
+     */
+    public const SMART_TWIN_USAGE = [
+        'gas'                    => 'energyConsumptionGas',
+        'electricity'            => 'energyConsumptionElectricity',
+        'electricity-production' => 'totalElectricityProduction',
+        'warmth'                 => 'energyConsumptionWarmth',
+    ];
+
     public function buildPayload(): array
     {
 
@@ -167,6 +186,24 @@ class GebruikPayload extends EconobisPayload
             }
         }
 
+        $applicableToolQuestions[self::SMART_TWIN_KEY] = $this->smartTwinUsage();
+
         return $applicableToolQuestions;
+    }
+
+    /**
+     * SmartTwin's calculation of the dwelling as it is, as SmartTwin gives it. Every key is there,
+     * null before SmartTwin's first advice, when there is no package yet.
+     *
+     * @return array<string, null|int|float>
+     */
+    private function smartTwinUsage(): array
+    {
+        $result = $this->building->smartTwinPackage->current_result ?? [];
+
+        return array_map(
+            fn (string $field) => is_numeric($result[$field] ?? null) ? $result[$field] + 0 : null,
+            self::SMART_TWIN_USAGE,
+        );
     }
 }

@@ -285,6 +285,7 @@ return [
             'summaries' => [
                 'pv' => '{1} :count paneel, :power Wp|[0,*] :count panelen, :power Wp',
                 'no-pv' => 'Geen zonnepanelen',
+                'doors' => '{1} :count deur|[2,*] :count deuren',
             ],
             // SmartTwin's codes for what the dossier has no question for (SmartTwinLabels).
             'codes' => [

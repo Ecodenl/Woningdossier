@@ -19,6 +19,7 @@ use App\Services\SmartTwin\Mapping\Elements\RoofShape;
 use App\Services\SmartTwin\Mapping\FilledQuestions;
 use App\Services\SmartTwin\Mapping\Mappers\FacadeParts;
 use App\Services\SmartTwin\Mapping\Mappers\FloorParts;
+use App\Services\SmartTwin\Mapping\Mappers\GlazingMapper;
 use App\Services\SmartTwin\Mapping\Mappers\RoofParts;
 use Closure;
 use Illuminate\Support\Carbon;
@@ -246,28 +247,35 @@ final class HouseData
                 'area'      => null,
                 'lines'     => [],
             ],
+            // What the dossier holds goes first. Imports before 7 November 2026 did not fill the windows,
+            // doors and panels in, so what is empty comes from SmartTwin's parts, the way the import
+            // sums them up (GlazingMapper).
             'windows' => [
-                'execution' => $readable('frame-type'),
-                'quality'   => $readable('current-living-rooms-windows'),
-                'area'      => self::area($number('total-window-surface')),
+                'execution' => $readable('frame-type') ?? SmartTwinLabels::frameType(GlazingMapper::dominantFrameType($windows)),
+                'quality'   => $readable('current-living-rooms-windows') ?? SmartTwinLabels::glassType(GlazingMapper::dominantGlassType($windows)),
+                'area'      => self::area($number('total-window-surface') ?? $windows->sum('area')),
                 'lines'     => array_map(
                     fn (array $line) => self::line(self::side($line['side']), SmartTwinLabels::frameType($line['frame']), SmartTwinLabels::glassType($line['glass']), $line['area']),
                     $windows->lines(['side' => 'orientation', 'glass' => 'glassType', 'frame' => 'frameType']),
                 ),
             ],
             'doors' => [
-                'execution' => null,
-                'quality'   => $readable('door-quality'),
-                'area'      => self::area($number('total-door-surface')),
+                // Nothing says what a door is made of, so how many there are takes its place.
+                'execution' => 0 === $doors->count() ? null : trans_choice(self::LANG . '.summaries.doors', $doors->count()),
+                'quality'   => $readable('door-quality')
+                    ?? SmartTwinLabels::doorQuality(GlazingMapper::dominantOption($doors, 'insulationInConstruction', GlazingMapper::DOOR_QUALITY)),
+                'area'      => self::area($number('total-door-surface') ?? $doors->sum('area')),
                 'lines'     => array_map(
                     fn (array $door) => self::line(self::side($door['orientation']), null, SmartTwinLabels::doorQuality($door['insulated']), $door['area']),
                     $doors->each(['orientation' => 'orientation', 'insulated' => 'insulationInConstruction', 'area' => 'area']),
                 ),
             ],
             'panels' => [
-                'execution' => $readable('panel-frame-type'),
-                'quality'   => $readable('panel-quality'),
-                'area'      => self::area($number('total-panel-surface')),
+                'execution' => $readable('panel-frame-type')
+                    ?? SmartTwinLabels::panelFrameType(GlazingMapper::dominantOption($panels, 'frameType', GlazingMapper::PANEL_FRAME_TYPES)),
+                'quality'   => $readable('panel-quality')
+                    ?? SmartTwinLabels::panelQuality(GlazingMapper::dominantOption($panels, 'insulationPresent', GlazingMapper::PANEL_QUALITY)),
+                'area'      => self::area($number('total-panel-surface') ?? $panels->sum('area')),
                 'lines'     => array_map(
                     fn (array $line) => self::line(null, SmartTwinLabels::panelFrameType($line['frame']), SmartTwinLabels::panelQuality($line['quality']), $line['area']),
                     $panels->lines(['quality' => 'insulationPresent', 'frame' => 'frameType']),

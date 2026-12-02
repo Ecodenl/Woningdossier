@@ -399,6 +399,39 @@ final class HouseDataPageTest extends TestCase
         );
     }
 
+    /** As in a dossier imported before 7 November 2026, when the import did not fill these yet. */
+    public function test_what_the_dossier_does_not_hold_of_the_openings_comes_from_smart_twins_parts(): void
+    {
+        $door = fn (bool $insulated, float $area) => ['insulationInConstruction' => $insulated, 'area' => $area];
+        $window = fn (int $glassType, int $frameType, float $area) => ['glassType' => $glassType, 'frameType' => $frameType, 'area' => $area];
+        $row = fn (string $part) => array_values(array_intersect_key(
+            HouseData::for($this->building)->building[$part],
+            array_flip(['execution', 'quality', 'area']),
+        ));
+        $facade = fn (array $parts) => ['facadeAssemblies' => [array_merge(['orientation' => 1, 'inclination' => 90], $parts)]];
+
+        $this->switchToSmartTwin(currentProperties: $facade([
+            'doors'   => [$door(false, 2.3), $door(true, 2.3), $door(false, 3.16), $door(false, 3.16)],
+            'windows' => [$window(4, 1, 10), $window(5, 0, 4)],
+            'panels'  => [['insulationPresent' => 0, 'frameType' => 0, 'area' => 2.2]],
+        ]));
+
+        $this->assertSame(['4 deuren', 'Ongeïsoleerd', '10,9 m²'], $row('doors'));
+        $this->assertSame([SmartTwinLabels::frameType(1), 'Dubbelglas', '14,0 m²'], $row('windows'));
+        $this->assertSame([SmartTwinLabels::panelFrameType(0), 'Geïsoleerd', '2,2 m²'], $row('panels'));
+
+        // On a tie the worst, as the import has it. And one door is one door.
+        $this->describe($facade(['doors' => [$door(true, 2), $door(false, 2)]]));
+        $this->assertSame(['2 deuren', 'Ongeïsoleerd', '4,0 m²'], $row('doors'));
+        $this->describe($facade(['doors' => [$door(true, 2)]]));
+        $this->assertSame(['1 deur', 'Geïsoleerd', '2,0 m²'], $row('doors'));
+
+        // What the dossier does hold stays as it is.
+        $this->answer('door-quality', 'not-insulated');
+        $this->answer('total-door-surface', 7.5);
+        $this->assertSame(['1 deur', 'Ongeïsoleerd', '7,5 m²'], $row('doors'));
+    }
+
     public function test_hot_water_shows_what_smart_twin_says_of_the_device(): void
     {
         $device = ['generatorType' => 9, 'cwClass' => 4, 'isCombiDevice' => false, 'storageVesselPresent' => true, 'showerHeatRecoveryPresent' => true];

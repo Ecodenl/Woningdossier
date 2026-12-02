@@ -181,7 +181,7 @@ class GlazingMapper implements FieldMapper
             return array_map(fn (string $target) => MappingResult::cleared($target, 'geen ramen in de response'), array_keys($targets));
         }
 
-        $code = $windows->dominant('glassType', 'area', fn (mixed $code) => (self::GLASS_TYPES[$code] ?? null)?->rank() ?? -1);
+        $code = self::dominantGlassType($windows);
 
         if (is_null($code)) {
             return array_map(fn (string $target) => MappingResult::cleared($target, 'glassType ontbreekt bij alle ramen'), array_keys($targets));
@@ -212,7 +212,7 @@ class GlazingMapper implements FieldMapper
             return MappingResult::cleared('frame-type', 'geen ramen in de response');
         }
 
-        $code = $windows->dominant('frameType', 'area', fn (mixed $code) => -(int) $code);
+        $code = self::dominantFrameType($windows);
 
         if (is_null($code)) {
             return MappingResult::cleared('frame-type', 'frameType ontbreekt bij alle ramen');
@@ -244,14 +244,13 @@ class GlazingMapper implements FieldMapper
             return MappingResult::cleared($target, "geen {$what} in de response");
         }
 
-        $ranks = array_flip(array_keys($answers));
-        $value = $parts->dominant($field, 'area', fn (mixed $value) => $ranks[$this->key($value)] ?? -1);
+        $value = self::dominantOption($parts, $field, $answers);
 
         if (is_null($value)) {
             return MappingResult::cleared($target, "{$field} ontbreekt bij alle {$what}");
         }
 
-        $answer = $answers[$this->key($value)] ?? null;
+        $answer = $answers[self::key($value)] ?? null;
 
         if (is_null($answer)) {
             return MappingResult::specViolation("{$field} {$this->describe($value)} staat niet in de spec");
@@ -260,8 +259,35 @@ class GlazingMapper implements FieldMapper
         return MappingResult::mapped($target, $answer, "{$field} {$this->describe($value)} over het grootste oppervlak van {$parts->count()} {$what}");
     }
 
+    /**
+     * The glassType covering the most area, the worst on a tie. Public, with the two below, for
+     * "Gegevens woning bekijken" (HouseData), which fills in what the dossier does not hold.
+     */
+    public static function dominantGlassType(PartList $windows): mixed
+    {
+        return $windows->dominant('glassType', 'area', fn (mixed $code) => (self::GLASS_TYPES[$code] ?? null)?->rank() ?? -1);
+    }
+
+    /** The window frameType covering the most area, the worst on a tie. */
+    public static function dominantFrameType(PartList $windows): mixed
+    {
+        return $windows->dominant('frameType', 'area', fn (mixed $code) => -(int) $code);
+    }
+
+    /**
+     * The value covering the most area, the worst on a tie.
+     *
+     * @param  array<int|string, string>  $answers  SmartTwin's value => our answer, worst first.
+     */
+    public static function dominantOption(PartList $parts, string $field, array $answers): mixed
+    {
+        $ranks = array_flip(array_keys($answers));
+
+        return $parts->dominant($field, 'area', fn (mixed $value) => $ranks[self::key($value)] ?? -1);
+    }
+
     /** A value as an array key: true and false become 1 and 0, as PHP does with them. */
-    private function key(mixed $value): int|string
+    private static function key(mixed $value): int|string
     {
         return is_bool($value) ? (int) $value : $value;
     }

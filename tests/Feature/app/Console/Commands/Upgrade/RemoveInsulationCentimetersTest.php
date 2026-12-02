@@ -12,7 +12,7 @@ use Tests\TestCase;
 
 /**
  * The seeder already has the new names, so these tests put the old ones back first, as on a
- * database deployed before them, and let the command and deploy:run take them out again.
+ * database deployed before them, and let the command and a deploy take them out again.
  */
 final class RemoveInsulationCentimetersTest extends TestCase
 {
@@ -116,6 +116,7 @@ final class RemoveInsulationCentimetersTest extends TestCase
     {
         $this->putOldNamesBack();
 
+        $this->artisan('deploy:upgrade')->assertSuccessful();
         $this->artisan('deploy:run')->assertSuccessful();
 
         foreach (['current-wall-insulation', 'current-floor-insulation', 'current-roof-insulation'] as $short) {

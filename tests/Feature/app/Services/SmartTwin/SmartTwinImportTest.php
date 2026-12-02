@@ -26,7 +26,6 @@ use App\Models\UserActionPlanAdvice;
 use App\Services\ExecutedAdviceService;
 use App\Services\MappingService;
 use App\Services\SmartTwin\DwellingRows;
-use App\Services\SmartTwin\AdviceResultStorage;
 use App\Services\SmartTwin\HouseData;
 use App\Services\SmartTwin\Mapping\FilledQuestions;
 use App\Services\SmartTwin\Mapping\Mappers\ElementValues;
@@ -42,7 +41,6 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Mockery\MockInterface;
 use Tests\TestCase;
 
@@ -149,12 +147,8 @@ final class SmartTwinImportTest extends TestCase
         ];
     }
 
-    /** As GetAdviceResults does: the response is stored first, then mapped. */
     private function import(array $response): MappingReport
     {
-        Storage::fake(AdviceResultStorage::DISK);
-        app(AdviceResultStorage::class)->storeRaw($this->building, EventType::COACH_SCAN_FINISHED, $response);
-
         return app(SmartTwinService::class)->processResults($this->building, $response, EventType::COACH_SCAN_FINISHED);
     }
 
@@ -477,6 +471,9 @@ final class SmartTwinImportTest extends TestCase
         $this->assertSame('6853.75', $package->fresh()->total_subsidy);
         $this->assertSame([['name' => 'ISDE', 'amount' => 6853.75]], $package->fresh()->subsidies);
         $this->assertTrue($package->isIntactFor($package->measure_application_ids));
+        // With SmartTwin's description of the dwelling as it is, for "Gegevens woning bekijken".
+        // Equal, not same: MySQL orders the keys of a JSON column itself.
+        $this->assertEquals($this->response()['current']['properties'], $package->fresh()->current_properties);
     }
 
     /**

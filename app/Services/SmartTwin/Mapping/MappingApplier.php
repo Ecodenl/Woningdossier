@@ -55,7 +55,9 @@ class MappingApplier
     /**
      * Records the package this import put in the action plan, with what SmartTwin calculated for it:
      * the gas use and energy label before and after, the total cost, the monthly saving and the
-     * subsidy. Those are only meaningful for the package as a whole; see SmartTwinPackage.
+     * subsidy. Those are only meaningful for the package as a whole; see SmartTwinPackage. With it
+     * SmartTwin's description of the dwelling as it is (`current.properties`), which "Gegevens
+     * woning bekijken" shows the detail of each part from (HouseData).
      *
      * Called once the solutions are written, so the package is the measures that actually reached
      * the plan — a solution without a coupled measure is not part of it.
@@ -70,6 +72,7 @@ class MappingApplier
                 'input_source_id'               => $inputSource->id,
                 'measure_application_ids'       => array_keys($this->pricedThisRun),
                 'current_result'                => $results['current']['calculationResult'] ?? null,
+                'current_properties'            => $results['current']['properties'] ?? null,
                 'scenario_result'               => $results['scenario']['calculationResult'] ?? null,
                 'total_cost_with_tax'           => $results['scenario']['totalCostWithTax'] ?? null,
                 'energy_cost_savings_per_month' => $results['scenario']['energyCostSavingsPerMonth'] ?? null,

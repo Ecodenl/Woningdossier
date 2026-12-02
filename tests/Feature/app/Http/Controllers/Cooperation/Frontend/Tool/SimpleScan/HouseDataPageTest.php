@@ -3,7 +3,6 @@
 namespace Tests\Feature\app\Http\Controllers\Cooperation\Frontend\Tool\SimpleScan;
 
 use App\Enums\AdviceSource;
-use App\Enums\SmartTwin\EventType;
 use App\Helpers\HoomdossierSession;
 use App\Helpers\RoleHelper;
 use App\Livewire\Cooperation\Frontend\Tool\SimpleScan\MyPlan\CalculationsTable;
@@ -19,7 +18,6 @@ use App\Models\ToolQuestion;
 use App\Models\User;
 use App\Models\UserActionPlanAdvice;
 use App\Services\ExecutedAdviceService;
-use App\Services\SmartTwin\AdviceResultStorage;
 use App\Services\SmartTwin\HouseData;
 use App\Services\SmartTwin\SmartTwinLabels;
 use App\Services\SmartTwin\WoonplanLock;
@@ -27,7 +25,6 @@ use App\Services\ToolQuestionService;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Testing\TestResponse;
@@ -118,17 +115,23 @@ final class HouseDataPageTest extends TestCase
             'input_source_id'         => InputSource::coach()->id,
             'measure_application_ids' => [$measure->id],
             'current_result'          => $currentResult,
+            'current_properties'      => $currentProperties,
             'scenario_result'         => ['energyLabel' => 'A+++'],
             'imported_at'             => Carbon::parse('2026-10-14 10:00'),
         ]);
 
-        // The response the import stored, which the lines are read from.
-        Storage::fake(AdviceResultStorage::DISK);
-        if (! is_null($currentProperties)) {
-            app(AdviceResultStorage::class)->storeRaw($this->building, EventType::COACH_SCAN_FINISHED, ['current' => ['properties' => $currentProperties]]);
-        }
-
         return $rows[InputSource::MASTER_SHORT];
+    }
+
+    /**
+     * SmartTwin describes the dwelling differently from now on.
+     *
+     * @param  array<string, mixed>  $currentProperties
+     */
+    private function describe(array $currentProperties): void
+    {
+        SmartTwinPackage::where('building_id', $this->building->id)->first()->update(['current_properties' => $currentProperties]);
+        $this->building->unsetRelation('smartTwinPackage');
     }
 
     private function page(): TestResponse
@@ -408,9 +411,7 @@ final class HouseDataPageTest extends TestCase
         ], HouseData::for($this->building)->installations['hot-water']['properties']);
 
         // A second device, of which SmartTwin does not know the class: numbered, and no class.
-        app(AdviceResultStorage::class)->storeRaw($this->building, EventType::COACH_SCAN_FINISHED, [
-            'current' => ['properties' => ['hotWaterSystems' => [$device, array_merge($device, ['cwClass' => 7])]]],
-        ]);
+        $this->describe(['hotWaterSystems' => [$device, array_merge($device, ['cwClass' => 7])]]);
 
         $this->assertSame(
             ['CW-klasse (1)', 'Combitoestel (1)', 'Voorraadvat (1)', 'Combitoestel (2)', 'Voorraadvat (2)'],
@@ -427,27 +428,11 @@ final class HouseDataPageTest extends TestCase
         $this->assertSame(['Geen koeling', [], []], [$cooling['summary'], $cooling['properties'], $cooling['lines']]);
 
         $this->answer('cooling-type', ['compression']);
-        app(AdviceResultStorage::class)->storeRaw($this->building, EventType::COACH_SCAN_FINISHED, [
-            'current' => ['properties' => ['coolingSystems' => [['generatorType' => 1, 'energyCarrier' => 0, 'heatPumpSource' => 4]]]],
-        ]);
+        $this->describe(['coolingSystems' => [['generatorType' => 1, 'energyCarrier' => 0, 'heatPumpSource' => 4]]]);
 
         $cooling = HouseData::for($this->building)->installations['cooling'];
         $this->assertSame('Compressiekoelmachine', $cooling['summary']);
         $this->assertSame(['Compressiekoelmachine', 'Elektriciteit', 'Buitenlucht'], array_column($cooling['properties'], 'answer'));
-    }
-
-    public function test_the_lines_are_of_the_flow_the_package_came_from(): void
-    {
-        $properties = fn (int $facadeType) => ['current' => ['properties' => ['facadeAssemblies' => [[
-            'facades' => [['facadeType' => $facadeType, 'rcValue' => 0.35, 'area' => 20, 'id' => 'f']],
-        ]]]]];
-
-        // The package is the coach's; the resident's own response is an older one.
-        $this->switchToSmartTwin();
-        app(AdviceResultStorage::class)->storeRaw($this->building, EventType::COACH_SCAN_FINISHED, $properties(1));
-        app(AdviceResultStorage::class)->storeRaw($this->building, EventType::RESIDENT_SCAN_FINISHED, $properties(0));
-
-        $this->assertSame('Spouwmuur', HouseData::for($this->building)->building['facade']['execution']);
     }
 
     public function test_one_solar_panel_is_not_plural(): void
@@ -474,7 +459,7 @@ final class HouseDataPageTest extends TestCase
 
     public function test_without_smart_twins_description_the_rows_stand_without_lines(): void
     {
-        // No stored response: a database without the files that go with it.
+        // A package from before the column, of which the stored response is gone.
         $this->switchToSmartTwin();
         $this->answer('wall-surface', 80);
 

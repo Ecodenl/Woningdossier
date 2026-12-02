@@ -2,7 +2,6 @@
 
 namespace App\Services\SmartTwin;
 
-use App\Enums\SmartTwin\EventType;
 use App\Helpers\NumberFormatter;
 use App\Helpers\ToolQuestionHelper;
 use App\Models\Building;
@@ -127,7 +126,10 @@ final class HouseData
             ->with(['buildingType', 'buildingTypeCategory', 'energyLabel'])
             ->first();
 
-        $response = self::lastResponse($building, $package);
+        // SmartTwin's last description of the dwelling, in the shape the readers take. Empty for a
+        // package upgrade:fill-smart-twin-current-properties found no file for: the rows stand,
+        // without lines, until the next import with advice.
+        $response = ['current' => ['properties' => $package->current_properties ?? []]];
         $executed = self::executedByPart($building, $master);
 
         return new self(
@@ -141,23 +143,6 @@ final class HouseData
             self::buildingParts($building, $master, $response, $executed),
             self::installations($building, $master, $response, $executed),
         );
-    }
-
-    /**
-     * SmartTwin's last response, as stored by the import (AdviceResultStorage), of the flow the
-     * package came from: the same one the energy figures are of. Empty when there is no file, as
-     * on a copy of the database without its storage: the rows stand, without lines.
-     *
-     * @return array<string, mixed>
-     */
-    private static function lastResponse(Building $building, ?SmartTwinPackage $package): array
-    {
-        $inputSource = $package instanceof SmartTwinPackage ? InputSource::find($package->input_source_id) : null;
-        $eventType = $inputSource instanceof InputSource ? EventType::tryFromInputSource($inputSource) : null;
-
-        return $eventType instanceof EventType
-            ? app(AdviceResultStorage::class)->readRaw($building, $eventType) ?? []
-            : [];
     }
 
     /**

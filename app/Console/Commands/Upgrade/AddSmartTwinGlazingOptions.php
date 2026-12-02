@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\DB;
  * upgrade:extend-insulation-scales has not run it inserts duplicates. This only adds what is
  * missing, matched on element and order, and leaves every existing row alone.
  *
- * deploy:run calls it before ToolQuestionsTableSeeder, which links the new options to the glass and
+ * deploy:upgrade calls it, before deploy:run's ToolQuestionsTableSeeder, which links the new options to the glass and
  * frame questions, hidden from the scans. Safe to leave in place: once the options exist it does
  * nothing.
  */

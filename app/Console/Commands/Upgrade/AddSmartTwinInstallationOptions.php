@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\DB;
  * orientation again. This only adds what is missing: a heat pump type by its order, an orientation
  * by its short.
  *
- * deploy:run calls it before ToolQuestionsTableSeeder, which links the new options to their
+ * deploy:upgrade calls it, before deploy:run's ToolQuestionsTableSeeder, which links the new options to their
  * questions, hidden from the scans. Safe to leave in place: once they exist it does nothing.
  */
 class AddSmartTwinInstallationOptions extends Command

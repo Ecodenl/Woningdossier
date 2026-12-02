@@ -10,6 +10,16 @@
         /** @var \App\Services\SmartTwin\HouseData $houseData */
         $features = $houseData->features;
         $lang = 'cooperation/frontend/tool.my-plan.house-data';
+        $energyIcons = [
+            'costs'            => 'icon-euro',
+            'gas'              => 'icon-gas',
+            'electricity'      => 'icon-electric',
+            'production'       => 'icon-solar-panels',
+            'warmth'           => 'icon-radiator',
+            'co2'              => 'icon-co2',
+            'heat-demand'      => 'icon-temperature',
+            'heating-standard' => 'icon-wall-insulation-good',
+        ];
         $date = fn (\Illuminate\Support\Carbon $date) => $date->translatedFormat('j F Y');
     @endphp
 
@@ -47,45 +57,51 @@
                         'value' => $features?->build_year,
                     ])
                     @include('cooperation.frontend.dashboard.parts.fact', [
-                        'icon' => 'icon-other',
+                        'icon' => 'icon-surface-m2',
                         'label' => __('home.dashboard.building.surface'),
                         'value' => $features?->surface
                             ? \App\Helpers\NumberFormatter::format($features->surface, 0) . ' m²'
                             : null,
                     ])
+                    @include('cooperation.frontend.dashboard.parts.fact', [
+                        'icon' => 'icon-energy-label',
+                        'label' => __('home.dashboard.building.energy-label.official'),
+                        'energyLabel' => $features?->energyLabel,
+                    ])
+                    {{-- Rented or owned, and monument: asked by the dossier itself, only where answered (P5). --}}
+                    @foreach($houseData->general as $row)
+                        @include('cooperation.frontend.dashboard.parts.fact', [
+                            'icon' => 'icon-document',
+                            'label' => $row['label'],
+                            'value' => $row['answer'],
+                        ])
+                    @endforeach
+                    @if(! is_null($houseData->residents))
+                        @include('cooperation.frontend.dashboard.parts.fact', [
+                            'icon' => 'icon-person',
+                            'label' => __("{$lang}.residents"),
+                            'value' => $houseData->residents,
+                        ])
+                    @endif
                 </dl>
-                {{-- Rented or owned, and monument: asked by the dossier itself, only where answered (P5). --}}
-                @if(! empty($houseData->general))
-                    <div class="mt-2">
-                        @include('cooperation.frontend.tool.simple-scan.my-plan.parts.house-data-rows', ['rows' => $houseData->general])
-                    </div>
-                @endif
             </div>
 
             <div class="w-full md:w-1/2 px-3" id="house-data-energy">
                 <h5 class="heading-5 mb-2">@lang("{$lang}.energy")</h5>
                 <dl class="building-facts">
                     @include('cooperation.frontend.dashboard.parts.fact', [
-                        'icon' => 'icon-sustainability',
-                        'label' => __('home.dashboard.building.energy-label.official'),
-                        'energyLabel' => $features?->energyLabel,
-                    ])
-                    @include('cooperation.frontend.dashboard.parts.fact', [
-                        'icon' => 'icon-sustainability',
+                        'icon' => 'icon-energy-label',
                         'label' => __('home.dashboard.building.energy-label.estimated'),
                         'energyLabel' => $houseData->estimatedEnergyLabel,
                     ])
-                </dl>
-                @if(! empty($houseData->energy))
-                    <div class="mt-2">
-                        @include('cooperation.frontend.tool.simple-scan.my-plan.parts.house-data-rows', [
-                            'rows' => collect($houseData->energy)
-                                ->map(fn (string $value, string $key) => ['label' => __("{$lang}.energy-labels.{$key}"), 'answer' => e($value)])
-                                ->values()
-                                ->all(),
+                    @foreach($houseData->energy as $key => $value)
+                        @include('cooperation.frontend.dashboard.parts.fact', [
+                            'icon' => $energyIcons[$key],
+                            'label' => __("{$lang}.energy-labels.{$key}"),
+                            'value' => $value,
                         ])
-                    </div>
-                @endif
+                    @endforeach
+                </dl>
             </div>
         </div>
 
@@ -104,7 +120,7 @@
                                 </tr>
                             </thead>
                             @foreach($houseData->building as $part => $row)
-                                <tbody x-data="{ open: false }" id="house-data-{{ $part }}">
+                                <tbody class="border-t border-blue-500/50" x-data="{ open: false }" id="house-data-{{ $part }}">
                                     <tr>
                                         <td class="font-bold">
                                             @include('cooperation.frontend.tool.simple-scan.my-plan.parts.house-data-part', [
@@ -118,8 +134,8 @@
                                         <td>{{ $row['area'] ?? '–' }}</td>
                                     </tr>
                                     @foreach($row['lines'] as $line)
-                                        <tr x-show="open" style="display: none;">
-                                            <td></td>
+                                        <tr class="bg-gray bg-opacity-50" x-show="open" style="display: none;">
+                                            <td class="italic">{{ $line['name'] ?? '' }}</td>
                                             <td class="italic">{{ $line['execution'] ?? '' }}</td>
                                             <td class="italic">{{ $line['quality'] ?? '' }}</td>
                                             <td class="italic">{{ $line['area'] ?? '' }}</td>
@@ -145,7 +161,7 @@
                                 </tr>
                             </thead>
                             @foreach($houseData->installations as $part => $row)
-                                <tbody x-data="{ open: false }" id="house-data-{{ $part }}">
+                                <tbody class="border-t border-blue-500/50" x-data="{ open: false }" id="house-data-{{ $part }}">
                                     <tr>
                                         <td class="font-bold">
                                             @include('cooperation.frontend.tool.simple-scan.my-plan.parts.house-data-part', [
@@ -158,13 +174,13 @@
                                         <td>{!! $row['summary'] ?? '–' !!}</td>
                                     </tr>
                                     @foreach($row['properties'] as $property)
-                                        <tr x-show="open" style="display: none;">
+                                        <tr class="bg-gray bg-opacity-50" x-show="open" style="display: none;">
                                             <td class="italic">{{ $property['label'] }}</td>
                                             <td class="italic">{!! $property['answer'] !!}</td>
                                         </tr>
                                     @endforeach
                                     @foreach($row['lines'] as $line)
-                                        <tr x-show="open" style="display: none;">
+                                        <tr class="bg-gray bg-opacity-50" x-show="open" style="display: none;">
                                             <td></td>
                                             <td class="italic">{{ $line }}</td>
                                         </tr>

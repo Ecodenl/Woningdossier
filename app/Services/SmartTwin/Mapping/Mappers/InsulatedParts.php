@@ -36,7 +36,8 @@ abstract class InsulatedParts
     }
 
     /**
-     * Every part of one kind, out of the assemblies that hold them.
+     * Every part of one kind, out of the assemblies that hold them. The side a part faces sits on
+     * the assembly, so it is copied onto the part.
      *
      * @param  array<string, mixed>  $response
      * @param  string                $section     `current` or `scenario`.
@@ -50,7 +51,7 @@ abstract class InsulatedParts
 
         foreach ($response[$section]['properties'][$assemblies] ?? [] as $assembly) {
             foreach ($assembly[$key] ?? [] as $part) {
-                $parts[] = $part;
+                $parts[] = $part + ['orientation' => $assembly['orientation'] ?? null];
             }
         }
 
@@ -201,7 +202,7 @@ abstract class InsulatedParts
     }
 
     /**
-     * lines() for more than one field: the roof by its shape and its construction. Each line holds
+     * lines() for more than one field: the facade by the side it faces and its construction. Each line holds
      * the given fields under their own names, with the Rc value and the surface.
      *
      * @param  array<int, string>  $fields

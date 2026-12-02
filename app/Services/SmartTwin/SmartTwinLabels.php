@@ -8,6 +8,7 @@ use App\Models\ElementValue;
 use App\Models\PvPanelOrientation;
 use App\Models\ToolQuestion;
 use App\Models\ToolQuestionCustomValue;
+use App\Services\SmartTwin\Mapping\Mappers\CoolingMapper;
 use App\Services\SmartTwin\Mapping\Mappers\GlazingMapper;
 use Illuminate\Support\Facades\Lang;
 
@@ -85,6 +86,29 @@ final class SmartTwinLabels
         $orientation = is_null($short) ? null : PvPanelOrientation::where('short', $short)->first();
 
         return $orientation instanceof PvPanelOrientation ? $orientation->getTranslation('name', app()->getLocale()) : null;
+    }
+
+    /** A cooling system's generatorType, as cooling-type names it. */
+    public static function coolingType(mixed $code): ?string
+    {
+        return is_numeric($code) ? self::customValue('cooling-type', CoolingMapper::TYPES[(int) $code] ?? null) : null;
+    }
+
+    public static function coolingCarrier(mixed $code): ?string
+    {
+        return self::translated('cooling-carriers', $code);
+    }
+
+    /** A heatPumpSource; null when SmartTwin does not know it. */
+    public static function heatPumpSource(mixed $code): ?string
+    {
+        return self::translated('heat-pump-sources', $code);
+    }
+
+    /** A hot water device's cwClass; null when SmartTwin does not know it. */
+    public static function cwClass(mixed $code): ?string
+    {
+        return self::translated('cw-classes', $code);
     }
 
     private static function translated(string $group, mixed $code): ?string

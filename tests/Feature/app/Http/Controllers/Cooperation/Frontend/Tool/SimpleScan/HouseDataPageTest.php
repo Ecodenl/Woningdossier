@@ -3,6 +3,7 @@
 namespace Tests\Feature\app\Http\Controllers\Cooperation\Frontend\Tool\SimpleScan;
 
 use App\Enums\AdviceSource;
+use App\Enums\SmartTwin\EventType;
 use App\Helpers\HoomdossierSession;
 use App\Helpers\RoleHelper;
 use App\Livewire\Cooperation\Frontend\Tool\SimpleScan\MyPlan\CalculationsTable;
@@ -18,6 +19,7 @@ use App\Models\ToolQuestion;
 use App\Models\User;
 use App\Models\UserActionPlanAdvice;
 use App\Services\ExecutedAdviceService;
+use App\Services\SmartTwin\AdviceResultStorage;
 use App\Services\SmartTwin\HouseData;
 use App\Services\SmartTwin\SmartTwinLabels;
 use App\Services\SmartTwin\WoonplanLock;
@@ -25,6 +27,7 @@ use App\Services\ToolQuestionService;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Testing\TestResponse;
@@ -115,10 +118,15 @@ final class HouseDataPageTest extends TestCase
             'input_source_id'         => InputSource::coach()->id,
             'measure_application_ids' => [$measure->id],
             'current_result'          => $currentResult,
-            'current_properties'      => $currentProperties,
             'scenario_result'         => ['energyLabel' => 'A+++'],
             'imported_at'             => Carbon::parse('2026-10-14 10:00'),
         ]);
+
+        // The response the import stored, which the lines are read from.
+        Storage::fake(AdviceResultStorage::DISK);
+        if (! is_null($currentProperties)) {
+            app(AdviceResultStorage::class)->storeRaw($this->building, EventType::COACH_SCAN_FINISHED, ['current' => ['properties' => $currentProperties]]);
+        }
 
         return $rows[InputSource::MASTER_SHORT];
     }
@@ -207,15 +215,21 @@ final class HouseDataPageTest extends TestCase
         $this->assertSame(['warmth' => '22 GJ per jaar'], HouseData::for($this->building)->energy);
     }
 
-    public function test_the_number_of_residents_shows_under_energy_where_given(): void
+    public function test_the_number_of_residents_shows_under_the_characteristics_where_given(): void
     {
         $this->switchToSmartTwin();
-        $this->assertArrayNotHasKey('residents', HouseData::for($this->building)->energy);
+        $this->assertNull(HouseData::for($this->building)->residents);
 
         $this->answer('resident-count', 3, InputSource::resident());
 
         // As the question offers it, like the dossier's summaries show it.
-        $this->assertSame('Drie', HouseData::for($this->building)->energy['residents']);
+        $this->assertSame('Drie', HouseData::for($this->building)->residents);
+        $this->page()->assertSeeInOrder([
+            __('home.dashboard.building.energy-label.official'),
+            __('cooperation/frontend/tool.my-plan.house-data.residents'),
+            'id="house-data-energy"',
+            __('home.dashboard.building.energy-label.estimated'),
+        ], false);
     }
 
     public function test_the_rest_of_usage_is_not_shown(): void
@@ -302,13 +316,13 @@ final class HouseDataPageTest extends TestCase
         $this->assertSame('Spouwmuur', $data->building['facade']['execution']);
         $this->assertSame('45,8 m²', $data->building['facade']['area']);
         $this->assertSame([
-            ['execution' => 'Spouwmuur', 'quality' => 'Rc 0,35 m²K/W', 'area' => '25,8 m²'],
-            ['execution' => 'Steensmuur', 'quality' => 'Rc 0,35 m²K/W', 'area' => '20,0 m²'],
+            ['name' => ucfirst($south), 'execution' => 'Spouwmuur', 'quality' => 'Rc 0,35 m²K/W', 'area' => '25,8 m²'],
+            ['name' => ucfirst($south), 'execution' => 'Steensmuur', 'quality' => 'Rc 0,35 m²K/W', 'area' => '20,0 m²'],
         ], $data->building['facade']['lines']);
         // The windows per glass type and frame, as the dossier's options name them.
         $this->assertSame([
-            ['execution' => SmartTwinLabels::frameType(0), 'quality' => SmartTwinLabels::glassType(1), 'area' => '12,6 m²'],
-            ['execution' => SmartTwinLabels::frameType(1), 'quality' => SmartTwinLabels::glassType(4), 'area' => '4,8 m²'],
+            ['name' => ucfirst($south), 'execution' => SmartTwinLabels::frameType(0), 'quality' => SmartTwinLabels::glassType(1), 'area' => '12,6 m²'],
+            ['name' => ucfirst($south), 'execution' => SmartTwinLabels::frameType(1), 'quality' => SmartTwinLabels::glassType(4), 'area' => '4,8 m²'],
         ], $data->building['windows']['lines']);
         // A line per solar panel system.
         $this->assertSame([
@@ -324,9 +338,143 @@ final class HouseDataPageTest extends TestCase
             ->assertSee(__('cooperation/frontend/tool.my-plan.house-data.toggle'));
     }
 
+    /**
+     * As in dossier 100211 and 100271: alike parts on other sides stay apart, the parts per room of
+     * one side come together, and every door and floor is a line of its own.
+     */
+    public function test_the_parts_show_per_side_and_the_doors_and_floors_one_by_one(): void
+    {
+        $facade = fn (float $area, string $id) => ['facadeType' => 0, 'rcValue' => 0.69, 'area' => $area, 'id' => $id];
+        $door = fn (float $area, string $id) => ['insulationInConstruction' => false, 'uValue' => 3.4, 'area' => $area, 'id' => $id];
+        $roof = fn (float $area, string $id) => ['roofType' => 0, 'rcValue' => 0.72, 'area' => $area, 'id' => $id];
+        $floor = fn (float $area, string $id) => ['floorType' => 1, 'rcValue' => 0.65, 'area' => $area, 'id' => $id];
+
+        $this->switchToSmartTwin(currentProperties: [
+            'facadeAssemblies' => [
+                ['orientation' => 1, 'facades' => [$facade(10, 'a'), $facade(9, 'b')], 'doors' => [$door(2.3, 'd1')]],
+                ['orientation' => 5, 'facades' => [$facade(25, 'c')], 'doors' => [$door(2.3, 'd2'), $door(3.2, 'd3')]],
+            ],
+            'roofAssemblies' => [
+                ['orientation' => 1, 'inclination' => 25, 'roofs' => [$roof(26.6, 'r1')]],
+                ['orientation' => 5, 'inclination' => 25, 'roofs' => [$roof(10.4, 'r2')]],
+                ['orientation' => 4, 'inclination' => 8, 'roofs' => [$roof(18.7, 'r3')]],
+            ],
+            'floorAssemblies' => [['floors' => [$floor(30, 'f1'), $floor(20, 'f2')]]],
+        ]);
+
+        $building = HouseData::for($this->building)->building;
+        $north = ucfirst(SmartTwinLabels::orientation(1));
+        $south = ucfirst(SmartTwinLabels::orientation(5));
+        $lines = fn (string $part) => array_map(fn (array $line) => [$line['name'], $line['area']], $building[$part]['lines']);
+
+        $this->assertSame([[$south, '25,0 m²'], [$north, '19,0 m²']], $lines('facade'));
+        $this->assertSame([[$north, '2,3 m²'], [$south, '2,3 m²'], [$south, '3,2 m²']], $lines('doors'));
+        $this->assertSame([[$north, '26,6 m²'], [null, '18,7 m²'], [$south, '10,4 m²']], $lines('roof'));
+        $this->assertSame([[null, '30,0 m²'], [null, '20,0 m²']], $lines('floor'));
+    }
+
+    public function test_the_windows_show_per_side_and_not_for_a_flat_roof(): void
+    {
+        $window = fn (int $glassType, float $area, string $id) => ['glassType' => $glassType, 'frameType' => 0, 'area' => $area, 'id' => $id];
+
+        $this->switchToSmartTwin(currentProperties: [
+            'facadeAssemblies' => [
+                ['orientation' => 1, 'inclination' => 90, 'windows' => [$window(5, 2, 'a'), $window(5, 4, 'b')]],
+                ['orientation' => 5, 'inclination' => 90, 'windows' => [$window(5, 5, 'c'), $window(4, 3, 'd')]],
+            ],
+            'roofAssemblies' => [
+                ['orientation' => 4, 'inclination' => 5, 'windows' => [$window(4, 1, 'e')]],
+            ],
+        ]);
+
+        $north = ucfirst(SmartTwinLabels::orientation(1));
+        $south = ucfirst(SmartTwinLabels::orientation(5));
+
+        $this->assertSame(
+            [[$north, 'Enkelglas', '6,0 m²'], [$south, 'Enkelglas', '5,0 m²'], [$south, 'Dubbelglas', '3,0 m²'], [null, 'Dubbelglas', '1,0 m²']],
+            array_map(fn (array $line) => [$line['name'], $line['quality'], $line['area']], HouseData::for($this->building)->building['windows']['lines']),
+        );
+    }
+
+    public function test_hot_water_shows_what_smart_twin_says_of_the_device(): void
+    {
+        $device = ['generatorType' => 9, 'cwClass' => 4, 'isCombiDevice' => false, 'storageVesselPresent' => true, 'showerHeatRecoveryPresent' => true];
+        $this->switchToSmartTwin(currentProperties: ['hotWaterSystems' => [$device]]);
+
+        $this->assertSame([
+            ['label' => 'CW-klasse', 'answer' => 'CW4'],
+            ['label' => 'Combitoestel', 'answer' => 'Nee'],
+            ['label' => 'Voorraadvat', 'answer' => 'Ja'],
+        ], HouseData::for($this->building)->installations['hot-water']['properties']);
+
+        // A second device, of which SmartTwin does not know the class: numbered, and no class.
+        app(AdviceResultStorage::class)->storeRaw($this->building, EventType::COACH_SCAN_FINISHED, [
+            'current' => ['properties' => ['hotWaterSystems' => [$device, array_merge($device, ['cwClass' => 7])]]],
+        ]);
+
+        $this->assertSame(
+            ['CW-klasse (1)', 'Combitoestel (1)', 'Voorraadvat (1)', 'Combitoestel (2)', 'Voorraadvat (2)'],
+            array_column(HouseData::for($this->building)->installations['hot-water']['properties'], 'label'),
+        );
+    }
+
+    public function test_cooling_shows_each_system_and_nothing_to_open_without_one(): void
+    {
+        $this->switchToSmartTwin();
+        $this->answer('cooling-type', ['none']);
+
+        $cooling = HouseData::for($this->building)->installations['cooling'];
+        $this->assertSame(['Geen koeling', [], []], [$cooling['summary'], $cooling['properties'], $cooling['lines']]);
+
+        $this->answer('cooling-type', ['compression']);
+        app(AdviceResultStorage::class)->storeRaw($this->building, EventType::COACH_SCAN_FINISHED, [
+            'current' => ['properties' => ['coolingSystems' => [['generatorType' => 1, 'energyCarrier' => 0, 'heatPumpSource' => 4]]]],
+        ]);
+
+        $cooling = HouseData::for($this->building)->installations['cooling'];
+        $this->assertSame('Compressiekoelmachine', $cooling['summary']);
+        $this->assertSame(['Compressiekoelmachine', 'Elektriciteit', 'Buitenlucht'], array_column($cooling['properties'], 'answer'));
+    }
+
+    public function test_the_lines_are_of_the_flow_the_package_came_from(): void
+    {
+        $properties = fn (int $facadeType) => ['current' => ['properties' => ['facadeAssemblies' => [[
+            'facades' => [['facadeType' => $facadeType, 'rcValue' => 0.35, 'area' => 20, 'id' => 'f']],
+        ]]]]];
+
+        // The package is the coach's; the resident's own response is an older one.
+        $this->switchToSmartTwin();
+        app(AdviceResultStorage::class)->storeRaw($this->building, EventType::COACH_SCAN_FINISHED, $properties(1));
+        app(AdviceResultStorage::class)->storeRaw($this->building, EventType::RESIDENT_SCAN_FINISHED, $properties(0));
+
+        $this->assertSame('Spouwmuur', HouseData::for($this->building)->building['facade']['execution']);
+    }
+
+    public function test_one_solar_panel_is_not_plural(): void
+    {
+        $this->switchToSmartTwin();
+        $this->answer('has-solar-panels', 'yes');
+        $this->answer('solar-panel-count', 1);
+        $this->answer('total-installed-power', 270);
+
+        $this->assertSame('1 paneel, 270 Wp', HouseData::for($this->building)->installations['pv']['summary']);
+    }
+
+    public function test_every_energy_figure_has_an_icon(): void
+    {
+        $this->switchToSmartTwin(array_fill_keys([
+            'energyCostPerMonth', 'energyConsumptionGas', 'energyConsumptionElectricity', 'totalElectricityProduction',
+            'energyConsumptionWarmth', 'totalCo2Emission', 'heatDemand', 'heatingStandard',
+        ], 10));
+        $this->answer('resident-count', 3, InputSource::resident());
+
+        $this->assertCount(8, HouseData::for($this->building)->energy);
+        $this->page()->assertOk()->assertSee('icon-radiator', false)->assertSee('icon-person', false);
+    }
+
     public function test_without_smart_twins_description_the_rows_stand_without_lines(): void
     {
-        // A package recorded before SmartTwin's description was kept.
+        // No stored response: a database without the files that go with it.
         $this->switchToSmartTwin();
         $this->answer('wall-surface', 80);
 

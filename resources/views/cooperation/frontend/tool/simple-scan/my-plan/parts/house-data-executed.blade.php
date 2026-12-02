@@ -3,7 +3,7 @@
     opens (S6d). Inside a tbody with x-data "open".
 --}}
 @foreach($executed as $measure)
-    <tr x-show="open" style="display: none;">
+    <tr class="bg-gray bg-opacity-50" x-show="open" style="display: none;">
         <td></td>
         <td colspan="{{ $colspan }}" class="text-green">
             <span class="flex items-center">

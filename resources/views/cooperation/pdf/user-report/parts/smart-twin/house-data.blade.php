@@ -10,7 +10,6 @@
     $features = $houseData->features;
     $lang = 'cooperation/frontend/tool.my-plan.house-data';
     $unknown = __('home.dashboard.building.unknown');
-    $orDash = fn (?string $value) => e($value ?? '–');
 @endphp
 
 <h2>@lang('pdf/user-report.pages.simple-scan-answers.current-state')</h2>
@@ -36,15 +35,21 @@
         'label' => __('home.dashboard.building.surface'),
         'answer' => $features?->surface ? \App\Helpers\NumberFormatter::format($features->surface, 0) . ' m²' : e($unknown),
     ])
-    @include('cooperation.pdf.user-report.parts.smart-twin.house-data-rows', ['rows' => $houseData->general])
-</div>
-
-<div class="group">
-    <h3>@lang("{$lang}.energy")</h3>
     @include('cooperation.pdf.user-report.parts.answer', [
         'label' => __('home.dashboard.building.energy-label.official'),
         'answer' => e($features?->energyLabel?->name ?? $unknown),
     ])
+    @include('cooperation.pdf.user-report.parts.smart-twin.house-data-rows', ['rows' => $houseData->general])
+    @if(! is_null($houseData->residents))
+        @include('cooperation.pdf.user-report.parts.answer', [
+            'label' => __("{$lang}.residents"),
+            'answer' => e($houseData->residents),
+        ])
+    @endif
+</div>
+
+<div class="group">
+    <h3>@lang("{$lang}.energy")</h3>
     @include('cooperation.pdf.user-report.parts.answer', [
         'label' => __('home.dashboard.building.energy-label.estimated'),
         'answer' => e($houseData->estimatedEnergyLabel ?? $unknown),
@@ -71,7 +76,7 @@
             @endforeach
             @foreach($row['lines'] as $line)
                 @include('cooperation.pdf.user-report.parts.answer', [
-                    'label' => $line['execution'] ?? '–',
+                    'label' => collect([$line['name'], $line['execution']])->filter()->implode(', ') ?: '–',
                     'answer' => collect([$line['quality'], $line['area']])->filter()->map(fn (string $value) => e($value))->implode(', '),
                     'class' => 'pl-2',
                 ])

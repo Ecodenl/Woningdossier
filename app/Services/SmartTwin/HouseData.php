@@ -2,6 +2,7 @@
 
 namespace App\Services\SmartTwin;
 
+use App\Enums\SmartTwin\EventType;
 use App\Helpers\NumberFormatter;
 use App\Helpers\ToolQuestionHelper;
 use App\Models\Building;
@@ -15,10 +16,12 @@ use App\Services\SmartTwin\Mapping\Elements\Element;
 use App\Services\SmartTwin\Mapping\Elements\ElementReader;
 use App\Services\SmartTwin\Mapping\Elements\ElementScope;
 use App\Services\SmartTwin\Mapping\Elements\PartList;
+use App\Services\SmartTwin\Mapping\Elements\RoofShape;
 use App\Services\SmartTwin\Mapping\FilledQuestions;
 use App\Services\SmartTwin\Mapping\Mappers\FacadeParts;
 use App\Services\SmartTwin\Mapping\Mappers\FloorParts;
 use App\Services\SmartTwin\Mapping\Mappers\RoofParts;
+use Closure;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
@@ -26,10 +29,11 @@ use Illuminate\Support\Str;
  * What "Gegevens woning bekijken" shows: the dwelling as it is now, after SmartTwin's last import,
  * laid out as the stuurgroep designed it (decision 2026-11-10-smarttwin-huidige-toestand-indeling).
  *
- * - Woningkenmerken: the address, building type, build year and surface, and whether the dwelling
- *   is rented or owned and a monument where the dossier holds those (P5).
- * - Energie: both energy labels, SmartTwin's calculation of the dwelling as it is, with the warmth
- *   only where there is any (H11), and the number of residents where given (H3).
+ * - Woningkenmerken: the address, building type, build year, surface and official energy label, and
+ *   where the dossier holds them whether the dwelling is rented or owned and a monument (P5), and
+ *   the number of residents (H3).
+ * - Energie: the label SmartTwin estimates and its calculation of the dwelling as it is, with the
+ *   warmth only where there is any (H11).
  * - Bouwkundig: one row per part with the same columns (H4). The row is the dossier, the source the
  *   report and Econobis get; the lines under it are SmartTwin's last description of the dwelling
  *   (H1). The construction of a facade or floor has no question in the dossier and comes from that
@@ -95,13 +99,14 @@ final class HouseData
     /**
      * @param  array<int, array{label: string, answer: string}>  $general
      * @param  array<string, string>  $energy  Key => the value with its unit, in the order shown.
-     * @param  array<string, array{execution: ?string, quality: ?string, area: ?string, lines: array<int, array{execution: ?string, quality: ?string, area: ?string}>, executed: array<int, array{measure: string, date: Carbon, description: ?string}>}>  $building
+     * @param  array<string, array{execution: ?string, quality: ?string, area: ?string, lines: array<int, array{name: ?string, execution: ?string, quality: ?string, area: ?string}>, executed: array<int, array{measure: string, date: Carbon, description: ?string}>}>  $building
      * @param  array<string, array{summary: ?string, properties: array<int, array{label: string, answer: string}>, lines: array<int, string>, executed: array<int, array{measure: string, date: Carbon, description: ?string}>}>  $installations
      */
     public function __construct(
         public readonly ?BuildingFeature $features,
         public readonly ?string $address,
         public readonly array $general,
+        public readonly ?string $residents,
         public readonly ?string $estimatedEnergyLabel,
         public readonly array $energy,
         public readonly ?Carbon $calculatedAt,
@@ -122,17 +127,16 @@ final class HouseData
             ->with(['buildingType', 'buildingTypeCategory', 'energyLabel'])
             ->first();
 
-        // SmartTwin's last description of the dwelling, in the shape the readers take. Empty for a
-        // package recorded before the description was kept: the rows stand, without lines.
-        $response = ['current' => ['properties' => $package->current_properties ?? []]];
+        $response = self::lastResponse($building, $package);
         $executed = self::executedByPart($building, $master);
 
         return new self(
             $features instanceof BuildingFeature ? $features : null,
             empty($building->street) ? null : $building->getAddress(),
             self::rows($building, $master, self::GENERAL_QUESTIONS),
+            self::readable($building, $master, 'resident-count'),
             $package?->current_result['energyLabel'] ?? null,
-            self::energy($building, $master, $package),
+            self::energy($package),
             $package?->imported_at,
             self::buildingParts($building, $master, $response, $executed),
             self::installations($building, $master, $response, $executed),
@@ -140,12 +144,29 @@ final class HouseData
     }
 
     /**
-     * SmartTwin's calculation of the dwelling as it is, and the residents where the dossier knows
-     * them. Only what is there: a package without a calculation shows none of it.
+     * SmartTwin's last response, as stored by the import (AdviceResultStorage), of the flow the
+     * package came from: the same one the energy figures are of. Empty when there is no file, as
+     * on a copy of the database without its storage: the rows stand, without lines.
+     *
+     * @return array<string, mixed>
+     */
+    private static function lastResponse(Building $building, ?SmartTwinPackage $package): array
+    {
+        $inputSource = $package instanceof SmartTwinPackage ? InputSource::find($package->input_source_id) : null;
+        $eventType = $inputSource instanceof InputSource ? EventType::tryFromInputSource($inputSource) : null;
+
+        return $eventType instanceof EventType
+            ? app(AdviceResultStorage::class)->readRaw($building, $eventType) ?? []
+            : [];
+    }
+
+    /**
+     * SmartTwin's calculation of the dwelling as it is. Only what is there: a package without a
+     * calculation shows none of it.
      *
      * @return array<string, string>
      */
-    private static function energy(Building $building, InputSource $master, ?SmartTwinPackage $package): array
+    private static function energy(?SmartTwinPackage $package): array
     {
         $result = $package->current_result ?? [];
         $energy = [];
@@ -172,11 +193,6 @@ final class HouseData
             $energy[$key] = __(self::LANG . ".energy-values.{$key}", ['value' => NumberFormatter::format($value)]);
         }
 
-        $residents = self::readable($building, $master, 'resident-count');
-        if (! is_null($residents)) {
-            $energy['residents'] = $residents;
-        }
-
         return $energy;
     }
 
@@ -194,10 +210,17 @@ final class HouseData
         $floors = FloorParts::fromResponse($response, 'current');
         $roofs = RoofParts::fromResponse($response, 'current');
         $windows = PartList::inAssemblies($response, 'current', ['facadeAssemblies' => 'windows', 'roofAssemblies' => 'windows']);
+        // A window in a flat roof faces no side, whatever orientation SmartTwin gives with it.
+        $windows = new PartList(array_map(
+            fn (array $window) => is_numeric($window['inclination'] ?? null) && RoofShape::FLAT === RoofShape::forInclination((int) $window['inclination'])
+                ? array_merge($window, ['orientation' => null])
+                : $window,
+            $windows->parts,
+        ));
         $doors = PartList::inAssemblies($response, 'current', ['facadeAssemblies' => 'doors']);
         $panels = PartList::inAssemblies($response, 'current', ['facadeAssemblies' => 'panels']);
 
-        $insulatedLine = fn (?string $execution, array $line) => self::line($execution, self::rcValue($line['rc_value'] ?? null), $line['area'] ?? null);
+        $insulatedLine = fn (?string $name, ?string $execution, array $line) => self::line($name, $execution, self::rcValue($line['rc_value'] ?? null), $line['area'] ?? null);
 
         $parts = [
             'facade' => [
@@ -206,22 +229,31 @@ final class HouseData
                     ?? (1 === (int) $number('has-cavity-wall') ? SmartTwinLabels::facadeType(1) : null),
                 'quality'   => $readable('current-wall-insulation'),
                 'area'      => self::area($number('wall-surface')),
-                'lines'     => array_map(fn (array $line) => $insulatedLine(SmartTwinLabels::facadeType($line['type']), $line), $facades->lines('facadeType')),
+                // Per side rather than per part: SmartTwin can split a side into a part per room.
+                'lines'     => array_map(
+                    fn (array $line) => $insulatedLine(self::side($line['orientation']), SmartTwinLabels::facadeType($line['facadeType']), $line),
+                    $facades->linesBy(['orientation', 'facadeType']),
+                ),
             ],
             'roof' => [
                 'execution' => $readable('current-roof-types'),
                 'quality'   => $readable('current-roof-insulation'),
                 'area'      => self::area(self::sum([$number('pitched-roof-surface'), $number('flat-roof-surface')])),
+                // A flat roof faces no side, whatever orientation SmartTwin gives with it.
                 'lines'     => array_map(fn (array $line) => $insulatedLine(
+                    RoofShape::PITCHED->value === $line['shape'] ? self::side($line['orientation']) : null,
                     self::join([SmartTwinLabels::roofShape($line['shape']), Str::lower((string) SmartTwinLabels::roofType($line['roofType']))]),
                     $line,
-                ), $roofs->linesBy(['shape', 'roofType'])),
+                ), $roofs->linesBy(['shape', 'roofType', 'orientation'])),
             ],
             'floor' => [
                 'execution' => SmartTwinLabels::floorType($floors->dominantType('floorType')),
                 'quality'   => $readable('current-floor-insulation'),
                 'area'      => self::area($number('floor-surface')),
-                'lines'     => array_map(fn (array $line) => $insulatedLine(SmartTwinLabels::floorType($line['type']), $line), $floors->lines('floorType')),
+                'lines'     => array_map(
+                    fn (array $line) => $insulatedLine(null, SmartTwinLabels::floorType($line['floorType']), $line),
+                    $floors->linesBy(['id', 'floorType']),
+                ),
             ],
             'crawlspace' => [
                 'execution' => self::crawlspace($building, $master),
@@ -234,8 +266,8 @@ final class HouseData
                 'quality'   => $readable('current-living-rooms-windows'),
                 'area'      => self::area($number('total-window-surface')),
                 'lines'     => array_map(
-                    fn (array $line) => self::line(SmartTwinLabels::frameType($line['frame']), SmartTwinLabels::glassType($line['glass']), $line['area']),
-                    $windows->lines(['glass' => 'glassType', 'frame' => 'frameType']),
+                    fn (array $line) => self::line(self::side($line['side']), SmartTwinLabels::frameType($line['frame']), SmartTwinLabels::glassType($line['glass']), $line['area']),
+                    $windows->lines(['side' => 'orientation', 'glass' => 'glassType', 'frame' => 'frameType']),
                 ),
             ],
             'doors' => [
@@ -243,8 +275,8 @@ final class HouseData
                 'quality'   => $readable('door-quality'),
                 'area'      => self::area($number('total-door-surface')),
                 'lines'     => array_map(
-                    fn (array $line) => self::line(null, SmartTwinLabels::doorQuality($line['insulated']), $line['area']),
-                    $doors->lines(['insulated' => 'insulationInConstruction']),
+                    fn (array $door) => self::line(self::side($door['orientation']), null, SmartTwinLabels::doorQuality($door['insulated']), $door['area']),
+                    $doors->each(['orientation' => 'orientation', 'insulated' => 'insulationInConstruction', 'area' => 'area']),
                 ),
             ],
             'panels' => [
@@ -252,7 +284,7 @@ final class HouseData
                 'quality'   => $readable('panel-quality'),
                 'area'      => self::area($number('total-panel-surface')),
                 'lines'     => array_map(
-                    fn (array $line) => self::line(SmartTwinLabels::panelFrameType($line['frame']), SmartTwinLabels::panelQuality($line['quality']), $line['area']),
+                    fn (array $line) => self::line(null, SmartTwinLabels::panelFrameType($line['frame']), SmartTwinLabels::panelQuality($line['quality']), $line['area']),
                     $panels->lines(['quality' => 'insulationPresent', 'frame' => 'frameType']),
                 ),
             ],
@@ -296,8 +328,10 @@ final class HouseData
             $row = match ($part) {
                 'pv'            => self::pv($building, $master, $response),
                 'solar-thermal' => self::solarThermal($response),
+                'hot-water'     => self::hotWater($building, $master, $response),
+                'cooling'       => self::cooling($building, $master, $response),
                 default         => [
-                    'summary'    => self::join(array_map(fn (string $short) => self::readableOrOther($building, $master, $short), self::SUMMARY[$part])),
+                    'summary'    => self::summary($building, $master, $part),
                     'properties' => self::properties($building, $master, FilledQuestions::BY_PART[$part]),
                     'lines'      => [],
                 ],
@@ -313,6 +347,85 @@ final class HouseData
         return $installations;
     }
 
+    private static function summary(Building $building, InputSource $master, string $part): ?string
+    {
+        return self::join(array_map(fn (string $short) => self::readableOrOther($building, $master, $short), self::SUMMARY[$part]));
+    }
+
+    /**
+     * Hot water: the device as the dossier has it, and what SmartTwin says of each device. Not whether
+     * there is shower heat recovery: every response so far says yes, so that first has to be asked of
+     * SmartTwin. Nor the length of the pipes, which tells a resident little (H15).
+     *
+     * @param  array<string, mixed>  $response
+     * @return array{summary: ?string, properties: array<int, array{label: string, answer: string}>, lines: array<int, string>}
+     */
+    private static function hotWater(Building $building, InputSource $master, array $response): array
+    {
+        $systems = app(ElementReader::class)->read(Element::HOT_WATER, $response, 'current')->lines;
+
+        return [
+            'summary'    => self::summary($building, $master, 'hot-water'),
+            'properties' => array_merge(
+                self::properties($building, $master, FilledQuestions::BY_PART['hot-water']),
+                self::systemProperties('hot-water', $systems, fn (array $system) => [
+                    'cw-class'       => SmartTwinLabels::cwClass($system['cw_class'] ?? null),
+                    'combi'          => self::yesOrNo($system['combi'] ?? null),
+                    'storage-vessel' => self::yesOrNo($system['storage_vessel'] ?? null),
+                ]),
+            ),
+            'lines'      => [],
+        ];
+    }
+
+    /**
+     * Cooling: the kind, carrier and source of each system. Without any there is nothing to open:
+     * the row already says "Geen koeling" (H15).
+     *
+     * @param  array<string, mixed>  $response
+     * @return array{summary: ?string, properties: array<int, array{label: string, answer: string}>, lines: array<int, string>}
+     */
+    private static function cooling(Building $building, InputSource $master, array $response): array
+    {
+        $systems = app(ElementReader::class)->read(Element::COOLING, $response, 'current')->lines;
+
+        return [
+            'summary'    => self::summary($building, $master, 'cooling'),
+            'properties' => self::systemProperties('cooling', $systems, fn (array $system) => [
+                'type'    => SmartTwinLabels::coolingType($system['generator_type'] ?? null),
+                'carrier' => SmartTwinLabels::coolingCarrier($system['energy_carrier'] ?? null),
+                'source'  => SmartTwinLabels::heatPumpSource($system['heat_pump_source'] ?? null),
+            ]),
+            'lines'      => [],
+        ];
+    }
+
+    /**
+     * What SmartTwin says of each system as name and value, numbered when there is more than one.
+     *
+     * @param  array<int, array<string, mixed>>  $systems
+     * @param  Closure(array<string, mixed>): array<string, ?string>  $answers
+     * @return array<int, array{label: string, answer: string}>
+     */
+    private static function systemProperties(string $part, array $systems, Closure $answers): array
+    {
+        $properties = [];
+
+        foreach ($systems as $index => $system) {
+            foreach (array_filter($answers($system), fn (?string $answer) => ! is_null($answer)) as $key => $answer) {
+                $label = __(self::LANG . ".properties.{$part}.{$key}");
+                $properties[] = ['label' => count($systems) > 1 ? $label . ' (' . ($index + 1) . ')' : $label, 'answer' => $answer];
+            }
+        }
+
+        return $properties;
+    }
+
+    private static function yesOrNo(mixed $value): ?string
+    {
+        return is_bool($value) ? __(self::LANG . ($value ? '.yes' : '.no')) : null;
+    }
+
     /**
      * The solar panels: how many and how much power in the row, the answers under it, and a line
      * per system SmartTwin describes.
@@ -323,20 +436,17 @@ final class HouseData
     private static function pv(Building $building, InputSource $master, array $response): array
     {
         $summary = match (self::answer($building, $master, 'has-solar-panels')) {
-            'yes'   => __(self::LANG . '.summaries.pv', [
-                'count' => NumberFormatter::format(self::number($building, $master, 'solar-panel-count')),
-                'power' => NumberFormatter::format(self::number($building, $master, 'total-installed-power')),
-            ]),
+            'yes'   => self::panels(
+                self::number($building, $master, 'solar-panel-count'),
+                self::number($building, $master, 'total-installed-power'),
+            ),
             'no'    => __(self::LANG . '.summaries.no-pv'),
             default => null,
         };
 
         $systems = app(ElementReader::class)->read(Element::PV, $response, 'current');
         $lines = array_map(fn (array $system) => self::join([
-            __(self::LANG . '.summaries.pv', [
-                'count' => NumberFormatter::format($system['panel_count'] ?? 0),
-                'power' => NumberFormatter::format($system['watt_peak'] ?? 0),
-            ]),
+            self::panels($system['panel_count'] ?? 0, $system['watt_peak'] ?? 0),
             SmartTwinLabels::orientation($system['orientation'] ?? null),
             is_numeric($system['inclination'] ?? null) ? NumberFormatter::format($system['inclination']) . '°' : null,
         ]), $systems->lines);
@@ -346,6 +456,14 @@ final class HouseData
             'properties' => self::properties($building, $master, array_diff(FilledQuestions::BY_PART['pv'], ['has-solar-panels'])),
             'lines'      => $lines,
         ];
+    }
+
+    private static function panels(null|int|float $count, null|int|float $power): string
+    {
+        return trans_choice(self::LANG . '.summaries.pv', (int) $count, [
+            'count' => NumberFormatter::format($count),
+            'power' => NumberFormatter::format($power),
+        ]);
     }
 
     /**
@@ -536,11 +654,19 @@ final class HouseData
     }
 
     /**
-     * @return array{execution: ?string, quality: ?string, area: ?string}
+     * @return array{name: ?string, execution: ?string, quality: ?string, area: ?string}
      */
-    private static function line(?string $execution, ?string $quality, mixed $area): array
+    private static function line(?string $name, ?string $execution, ?string $quality, mixed $area): array
     {
-        return ['execution' => $execution, 'quality' => $quality, 'area' => self::area($area)];
+        return ['name' => $name, 'execution' => $execution, 'quality' => $quality, 'area' => self::area($area)];
+    }
+
+    /** The side of the dwelling a part faces, to name it by. */
+    private static function side(mixed $orientation): ?string
+    {
+        $side = SmartTwinLabels::orientation($orientation);
+
+        return is_null($side) ? null : Str::ucfirst($side);
     }
 
     private static function area(mixed $area): ?string

@@ -2,35 +2,42 @@
 
 namespace App\Rules;
 
-use Illuminate\Contracts\Validation\Rule;
 use Illuminate\Contracts\Validation\ValidationRule;
 
+/**
+ * Lenient phone number validation.
+ *
+ * Residents type phone numbers in many notations (brackets, dots, slashes, dashes, international prefixes, ...),
+ * so we strip all formatting and only check that what remains looks like a phone number: an optional "+" or "00"
+ * followed by 8 to 15 digits (the maximum length of E.164). The same rule applies to every country; the country
+ * passed to the constructor no longer influences the format.
+ */
 class PhoneNumber extends LocaleBasedRule implements ValidationRule
 {
-    protected $countryRegexes = [
-        'nl' => '/(^\+[0-9]{2}|^\+[0-9]{2}\(0\)|^\(\+[0-9]{2}\)\(0\)|^00[0-9]{2}|^0)([0-9]{9}$|[0]{1}[0-9\-\s]{9}$)|^\(0[1-9]{2}\)\s?[0-9]{7}|^\(0[1-9]{3}\)\s?[0-9]{6}|(\+31[0]?[1-9]{1}[0-9\s\-]{9})/',
-        'be' => '/^((00|\+)32|0)(45[56]|46[05-8]|47\d|48\d|49\d)(\d{6})$/',
-    ];
+    /**
+     * Whitespace (including non-breaking spaces), dashes (including en/em dashes), dots, slashes and brackets.
+     */
+    public const string FORMATTING_REGEX = '/[\s\p{Z}\-\x{2010}-\x{2015}.\/()]+/u';
+
+    public const string NUMBER_REGEX = '/^(\+|00)?\d{8,15}$/';
 
     /**
      * Determine if the validation rule passes.
-     *
-     * @param mixed  $value
      */
-    public function passes($attribute, $value): bool
+    public function passes(string $attribute, mixed $value): bool
     {
-        if (empty($this->country)) {
-            return false;
-        }
-        if (! isset($this->countryRegexes[$this->country])) {
+        if (! is_string($value) && ! is_int($value)) {
             return false;
         }
 
-        // Move out the dashes. This is actually valid but can cause strange effects
-        $value = str_replace('-', '', $value);
-        $value = str_replace(' ', '', $value);
+        $digits = preg_replace(self::FORMATTING_REGEX, '', (string) $value);
 
-        return false != preg_match($this->countryRegexes[$this->country], $value);
+        // preg_replace returns null on invalid UTF-8.
+        if (! is_string($digits)) {
+            return false;
+        }
+
+        return (bool) preg_match(self::NUMBER_REGEX, $digits);
     }
 
     /**

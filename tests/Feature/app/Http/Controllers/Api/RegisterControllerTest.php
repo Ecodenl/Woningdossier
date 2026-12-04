@@ -211,5 +211,49 @@ final class RegisterControllerTest extends TestCase
         }
     }
 
+    public function test_phone_number_in_other_notation_is_accepted(): void
+    {
+        foreach ($this->formData as $country => $formData) {
+            /** @var Cooperation $cooperation */
+            $cooperation = Cooperation::factory()->create(compact('country'));
+            /** @var Client $client */
+            $client = Client::factory()->create();
+            Sanctum::actingAs($client, ['*']);
+
+            $formData['phone_number'] = '(010) 123.45.67';
+
+            $response = $this->post(route('api.v1.cooperation.register.store', compact('cooperation')), $formData);
+
+            $response->assertStatus(201);
+            $this->assertDatabaseHas('users', [
+                'id' => $response->json('user_id'),
+                'phone_number' => '(010) 123.45.67',
+            ]);
+        }
+    }
+
+    public function test_invalid_phone_number_does_not_block_registration(): void
+    {
+        foreach ($this->formData as $country => $formData) {
+            /** @var Cooperation $cooperation */
+            $cooperation = Cooperation::factory()->create(compact('country'));
+            /** @var Client $client */
+            $client = Client::factory()->create();
+            Sanctum::actingAs($client, ['*']);
+
+            $formData['phone_number'] = 'tel: 0612345678';
+
+            $response = $this->post(route('api.v1.cooperation.register.store', compact('cooperation')), $formData);
+
+            $response->assertStatus(201);
+            $this->assertDatabaseHas('accounts', ['email' => $formData['email']]);
+            $this->assertCount(1, $cooperation->users);
+            $this->assertDatabaseHas('users', [
+                'id' => $response->json('user_id'),
+                'phone_number' => '',
+            ]);
+        }
+    }
+
     // TODO: Create test for duplicate contact ID in the same cooperation
 }

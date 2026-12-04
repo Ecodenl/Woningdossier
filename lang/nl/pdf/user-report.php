@@ -63,6 +63,7 @@ return [
         'simple-scan-answers' => [
             'title' => 'Samenvatting woongegevens',
             'text' => 'De volgende gegevens heb je ingevuld in het Hoomdossier:',
+            'current-state' => 'Huidige toestand van je woning',
         ],
         'expert-scan-answers' => [
             'title' => 'Jouw uitgebreide Woonplan',

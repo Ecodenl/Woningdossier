@@ -12,7 +12,7 @@ use Tests\TestCase;
 
 /**
  * The seeder already produces the end state, so these tests take the new options out first, as on a
- * database deployed before them, and let the command and deploy:run put them back.
+ * database deployed before them, and let the command and a deploy put them back.
  */
 final class AddSmartTwinGlazingOptionsTest extends TestCase
 {
@@ -83,6 +83,7 @@ final class AddSmartTwinGlazingOptionsTest extends TestCase
     {
         $this->takeOut();
 
+        $this->artisan('deploy:upgrade')->assertSuccessful();
         $this->artisan('deploy:run')->assertSuccessful();
 
         $glass = ToolQuestion::findByShort('current-living-rooms-windows');

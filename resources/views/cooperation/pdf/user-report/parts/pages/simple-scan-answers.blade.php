@@ -2,15 +2,17 @@
     <h1 class="my-2">
         {{ strip_tags(__('pdf/user-report.pages.simple-scan-answers.title')) }}
     </h1>
-    <p>
-        @lang('pdf/user-report.pages.simple-scan-answers.text')
-    </p>
-
     {{-- Once the woonplan is SmartTwin's, the steps SmartTwin takes over read as "Gegevens woning
-         bekijken" does; the rest as before (decision 2026-10-15-smarttwin-rapport-na-omslagpunt, P5). --}}
+         bekijken" does; the rest as before (decision 2026-10-15-smarttwin-rapport-na-omslagpunt, P5).
+         The resident did not fill that part in, so "you filled in" goes below it, above the steps
+         that are still theirs (decision 2026-11-10-smarttwin-huidige-toestand-indeling, H6). --}}
     @if($smartTwin)
         @include('cooperation.pdf.user-report.parts.smart-twin.house-data')
     @endif
+
+    <p>
+        @lang('pdf/user-report.pages.simple-scan-answers.text')
+    </p>
 
     @foreach($simpleDump as $stepShort => $results)
         @php $summarizedStep = \App\Models\Step::findByShort($stepShort); @endphp

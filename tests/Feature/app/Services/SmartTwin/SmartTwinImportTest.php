@@ -30,6 +30,7 @@ use App\Services\SmartTwin\HouseData;
 use App\Services\SmartTwin\Mapping\FilledQuestions;
 use App\Services\SmartTwin\Mapping\Mappers\ElementValues;
 use App\Services\SmartTwin\Mapping\MappingReport;
+use App\Services\SmartTwin\SmartTwinLabels;
 use App\Services\SmartTwin\SmartTwinService;
 use App\Services\ToolQuestionService;
 use App\Services\UserActionPlanAdviceService;
@@ -201,12 +202,18 @@ final class SmartTwinImportTest extends TestCase
         $this->assertEquals(10.92, $this->answer('total-door-surface'));
         $this->assertSame('not-insulated', $this->answer('door-quality'));
 
-        $parts = HouseData::for($this->building->fresh())->parts;
-        $this->assertSame(
-            ['Dubbelglas', 'Hout', '27,6'],
-            array_column($parts['windows']['rows'], 'answer'),
-        );
-        $this->assertSame(['Ongeïsoleerd', '10,9'], array_column($parts['doors']['rows'], 'answer'));
+        // The row is the dossier; the lines under it SmartTwin's windows per side, glass type and frame.
+        $side = ucfirst(SmartTwinLabels::orientation($response['current']['properties']['facadeAssemblies'][0]['orientation']));
+        $parts = HouseData::for($this->building->fresh())->building;
+        $this->assertSame(['Hout', 'Dubbelglas', '27,6 m²'], [$parts['windows']['execution'], $parts['windows']['quality'], $parts['windows']['area']]);
+        $this->assertSame([
+            ['name' => $side, 'execution' => 'Hout', 'quality' => 'Dubbelglas', 'area' => '15,5 m²'],
+            ['name' => $side, 'execution' => 'Hout', 'quality' => 'Enkelglas', 'area' => '12,1 m²'],
+        ], $parts['windows']['lines']);
+        $this->assertSame(['Ongeïsoleerd', '10,9 m²'], [$parts['doors']['quality'], $parts['doors']['area']]);
+        $this->assertCount(1, $parts['doors']['lines']);
+        $this->assertNotNull($parts['doors']['lines'][0]['name']);
+        $this->assertSame('10,9 m²', $parts['doors']['lines'][0]['area']);
         $this->assertArrayNotHasKey('panels', $parts);
     }
 
@@ -244,14 +251,19 @@ final class SmartTwinImportTest extends TestCase
         $this->assertSame(2426, (int) $this->answer('total-installed-power'));
         $this->assertEquals(['none'], $this->answer('cooling-type'));
 
-        $parts = HouseData::for($this->building->fresh())->parts;
-        $answers = fn (string $part) => array_column($parts[$part]['rows'], 'answer');
+        $installations = HouseData::for($this->building->fresh())->installations;
+        $answers = fn (string $part) => array_column($installations[$part]['properties'], 'answer');
 
-        $this->assertSame(['Lokale verwarming'], $answers('heating'));
-        $this->assertSame(['Gasketel'], $answers('hot-water'));
+        $this->assertSame('Lokale verwarming', $installations['heating']['summary']);
+        $this->assertSame('Gasketel', $installations['hot-water']['summary']);
+        $this->assertSame('Natuurlijke ventilatie', $installations['ventilation']['summary']);
         $this->assertSame(['Natuurlijke ventilatie', 'Nee'], $answers('ventilation'));
+        $this->assertSame('9 panelen, 2.426 Wp', $installations['pv']['summary']);
         $this->assertContains('horizontaal', $answers('pv'));
-        $this->assertSame(['Geen koeling'], $answers('cooling'));
+        // A line per system, from SmartTwin's description of the dwelling.
+        $this->assertSame(['9 panelen, 2.426 Wp, horizontaal, 0°'], $installations['pv']['lines']);
+        $this->assertSame('Geen koeling', $installations['cooling']['summary']);
+        $this->assertArrayNotHasKey('solar-thermal', $installations);
     }
 
     public function test_the_roof_lands_per_shape_with_its_decimals(): void
@@ -459,6 +471,34 @@ final class SmartTwinImportTest extends TestCase
         $this->assertSame('6853.75', $package->fresh()->total_subsidy);
         $this->assertSame([['name' => 'ISDE', 'amount' => 6853.75]], $package->fresh()->subsidies);
         $this->assertTrue($package->isIntactFor($package->measure_application_ids));
+        // With SmartTwin's description of the dwelling as it is, for "Gegevens woning bekijken".
+        // Equal, not same: MySQL orders the keys of a JSON column itself.
+        $this->assertEquals($this->response()['current']['properties'], $package->fresh()->current_properties);
+    }
+
+    /**
+     * The facade, roof and floor rows of "Gegevens woning bekijken" are the dossier; the lines under
+     * them SmartTwin's parts, with their construction, Rc value and surface (H1, H2).
+     */
+    public function test_the_house_data_page_shows_smarttwins_parts_under_each_row(): void
+    {
+        $this->import($this->response());
+
+        $parts = HouseData::for($this->building->fresh())->building;
+
+        foreach (['facade', 'roof', 'floor'] as $part) {
+            $this->assertNotEmpty($parts[$part]['lines'], $part);
+            foreach ($parts[$part]['lines'] as $line) {
+                $this->assertNotNull($line['execution'], $part);
+                $this->assertMatchesRegularExpression('/^Rc \d+,\d{2} m²K\/W$/', $line['quality'], $part);
+                $this->assertMatchesRegularExpression('/ m²$/', $line['area'], $part);
+            }
+        }
+
+        // The roof by shape and construction; its row adds the shapes up.
+        $this->assertSame('Hellend dak, Plat dak', $parts['roof']['execution']);
+        $this->assertSame('70,5 m²', $parts['roof']['area']);
+        $this->assertStringStartsWith('Hellend dak, ', $parts['roof']['lines'][0]['execution']);
     }
 
     public function test_a_second_scan_replaces_the_package(): void

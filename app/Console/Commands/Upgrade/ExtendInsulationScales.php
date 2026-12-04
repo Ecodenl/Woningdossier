@@ -28,7 +28,7 @@ use Illuminate\Support\Facades\DB;
  * In a deploy script:
  *
  *     php artisan migrate
- *     php artisan upgrade:extend-insulation-scales
+ *     php artisan deploy:upgrade # calls this first
  *     php artisan db:seed        # if the deploy seeds at all
  *
  * Safe to leave in place once it has run: it recognises its own end state and does nothing but

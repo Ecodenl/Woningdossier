@@ -23,6 +23,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int|null $input_source_id
  * @property array<array-key, mixed> $measure_application_ids
  * @property array<array-key, mixed>|null $current_result
+ * @property array<array-key, mixed>|null $current_properties
  * @property array<array-key, mixed>|null $scenario_result
  * @property numeric|null $total_cost_with_tax
  * @property numeric|null $energy_cost_savings_per_month
@@ -37,6 +38,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|SmartTwinPackage query()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|SmartTwinPackage whereBuildingId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|SmartTwinPackage whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|SmartTwinPackage whereCurrentProperties($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|SmartTwinPackage whereCurrentResult($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|SmartTwinPackage whereEnergyCostSavingsPerMonth($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|SmartTwinPackage whereId($value)
@@ -59,6 +61,7 @@ class SmartTwinPackage extends Model
         'input_source_id',
         'measure_application_ids',
         'current_result',
+        'current_properties',
         'scenario_result',
         'total_cost_with_tax',
         'energy_cost_savings_per_month',
@@ -72,6 +75,7 @@ class SmartTwinPackage extends Model
         return [
             'measure_application_ids'       => 'array',
             'current_result'                => 'array',
+            'current_properties'            => 'array',
             'scenario_result'               => 'array',
             'total_cost_with_tax'           => 'decimal:2',
             'energy_cost_savings_per_month' => 'decimal:2',

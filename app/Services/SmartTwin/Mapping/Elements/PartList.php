@@ -23,6 +23,7 @@ final class PartList
 
     /**
      * Parts held by assemblies: `properties.<assemblies>.*.<key>.*`, for each of the given branches.
+     * The side a part faces and its slope sit on the assembly, so they are copied onto the part.
      *
      * @param  array<string, mixed>        $response
      * @param  array<string, string>       $branches  Assemblies key => parts key, e.g. `facadeAssemblies` => `windows`.
@@ -34,7 +35,7 @@ final class PartList
         foreach ($branches as $assemblies => $key) {
             foreach ($response[$section]['properties'][$assemblies] ?? [] as $assembly) {
                 foreach ($assembly[$key] ?? [] as $part) {
-                    $parts[] = $part;
+                    $parts[] = $part + ['orientation' => $assembly['orientation'] ?? null, 'inclination' => $assembly['inclination'] ?? null];
                 }
             }
         }

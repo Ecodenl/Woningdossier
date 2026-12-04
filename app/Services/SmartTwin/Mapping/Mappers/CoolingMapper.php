@@ -12,7 +12,7 @@ use App\Services\SmartTwin\Mapping\MappingResult;
 class CoolingMapper extends InstallationMapper
 {
     /** SmartTwin's generatorType => cooling-type. */
-    private const TYPES = [
+    public const TYPES = [
         0 => 'unknown',
         1 => 'compression',
         2 => 'absorption',

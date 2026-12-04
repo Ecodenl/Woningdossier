@@ -2,9 +2,6 @@
 
 namespace App\Console\Commands;
 
-use App\Console\Commands\Upgrade\AddSmartTwinGlazingOptions;
-use App\Console\Commands\Upgrade\AddSmartTwinInstallationOptions;
-use App\Console\Commands\Upgrade\RemoveInsulationCentimeters;
 use Illuminate\Console\Command;
 use Illuminate\Database\Console\Seeds\SeedCommand;
 
@@ -37,12 +34,6 @@ class RunDeploy extends Command
             [SeedCommand::class, ['--class' => 'ToolLabelsTableSeeder', '--force' => true]],
             // The energy-label question takes its options from this table.
             [SeedCommand::class, ['--class' => 'EnergyLabelsTableSeeder', '--force' => true]],
-            // The glass and frame questions link the options this adds.
-            [AddSmartTwinGlazingOptions::class, []],
-            // The heat pump and panel orientation questions link the options this adds.
-            [AddSmartTwinInstallationOptions::class, []],
-            // Renames options of wall, floor and roof insulation the seeders do not touch.
-            [RemoveInsulationCentimeters::class, []],
             [SeedCommand::class, ['--class' => 'ToolQuestionsTableSeeder', '--force' => true]],
             [SeedCommand::class, ['--class' => 'SubSteppablesTableSeeder', '--force' => true]],
             [SeedCommand::class, ['--class' => 'MeasureApplicationsTableSeeder', '--force' => true]],

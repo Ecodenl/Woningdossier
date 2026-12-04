@@ -25,9 +25,10 @@ class UniqueAccountEmail implements ValidationRule
             return;
         }
 
-        $fail($account->isAssociatedWith($this->cooperation)
+        $message = $account->isAssociatedWith($this->cooperation)
             ? 'validation.custom-rules.account-email.own-cooperation'
-            : 'validation.custom-rules.account-email.other-cooperation'
-        )->translate();
+            : 'validation.custom-rules.account-email.other-cooperation';
+
+        $fail($message)->translate();
     }
 }

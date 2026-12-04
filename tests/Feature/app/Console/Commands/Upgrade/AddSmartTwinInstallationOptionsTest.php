@@ -81,6 +81,7 @@ final class AddSmartTwinInstallationOptionsTest extends TestCase
     {
         $this->takeOut();
 
+        $this->artisan('deploy:upgrade')->assertSuccessful();
         $this->artisan('deploy:run')->assertSuccessful();
 
         $this->assertSame(self::ADDED_HEAT_PUMPS, array_slice($this->names('heat-pump-type', true), 6));

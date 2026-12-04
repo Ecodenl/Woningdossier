@@ -24,6 +24,7 @@ final class RoofParts extends InsulatedParts
         foreach ($response[$section]['properties']['roofAssemblies'] ?? [] as $assembly) {
             foreach ($assembly['roofs'] ?? [] as $roof) {
                 $roof['inclination'] = $assembly['inclination'] ?? null;
+                $roof['orientation'] = $assembly['orientation'] ?? null;
                 $roof['shape'] = RoofShape::forInclination(isset($roof['inclination']) ? (int) $roof['inclination'] : null)->value;
                 $parts[] = $roof;
             }

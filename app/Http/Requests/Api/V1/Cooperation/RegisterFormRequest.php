@@ -13,6 +13,7 @@ use App\Rules\HouseNumberExtension;
 use App\Rules\PhoneNumber;
 use App\Rules\PostalCode;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
@@ -39,6 +40,21 @@ class RegisterFormRequest extends ApiRequest
         $this->merge([
             'house_number_extension' => strtolower(preg_replace("/[\s-]+/", '', $this->get('house_number_extension', ''))),
         ]);
+
+        // The phone number is optional. An invalid phone number must never prevent a resident from getting an
+        // account, so we drop it instead of failing the whole registration.
+        $phoneNumber = $this->input('phone_number');
+        $isValid = (new PhoneNumber())->passes('phone_number', $phoneNumber)
+            // The users.phone_number column is a varchar(255); formatting characters do not count towards the digits.
+            && mb_strlen((string) $phoneNumber) <= 255;
+        if (! blank($phoneNumber) && ! $isValid) {
+            Log::channel('api')->warning('Invalid phone number dropped from registration', [
+                'cooperation' => $this->route('cooperation')?->slug,
+                'contact_id' => $this->input('extra.contact_id'),
+            ]);
+
+            $this->merge(['phone_number' => null]);
+        }
     }
 
     /**

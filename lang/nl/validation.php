@@ -205,6 +205,12 @@ return [
         'max-filename-length' => 'De bestandsnaam van :attribute mag niet langer zijn dan :length karakters.',
         'rule-unique' => ':Attribute bestaat al.',
 
+        // Adding a user: an existing account is never linked to another cooperation (UniqueAccountEmail).
+        'account-email' => [
+            'own-cooperation' => 'Er is al een account met dit e-mailadres in jouw omgeving geregistreerd. Gebruik een ander e-mailadres.',
+            'other-cooperation' => 'Er is al een account met dit e-mailadres in een andere Hoomdossier omgeving geregistreerd. Gebruik een ander e-mailadres.',
+        ],
+
         'municipalities' => [
             'already-coupled' => ':Attribute is al gekoppeld aan een gemeente!',
         ],
@@ -216,6 +222,7 @@ return [
         'api' => [
             'incorrect-vbjehuis-value' => ':Attribute is geen geldige VerbeterJeHuis waarde!',
             'contact-id-unique' => 'De :attribute is al geregistreerd. Zoek in het Hoomdossier dit contact op en vul in in Econobis het Hoomaccount ID in. Vul eventueel het Econobis contact ID (wat in de URL staat) in het Hoomdossier in.',
+            'small-measures-requires-quick-scan' => ':Attribute kan alleen worden ingesteld als de quick-scan beschikbaar is voor de woning.',
         ],
     ],
 
@@ -379,6 +386,8 @@ return [
         // API
         'building_coach_statuses.coach_contact_id' => 'coach contact ID',
         'building_coach_statuses.resident_contact_id' => 'bewoner contact ID',
+        'scans.type' => 'scantype',
+        'scans.small_measures_enabled' => 'kleine maatregelen',
 
         // Questionnaires
         'questionnaires.steps' => 'na stap',
@@ -443,6 +452,8 @@ return [
 
         // Tool questions
         'tool_questions.name' => 'naam van vraag',
+        'tool_questions.building-contract-type' => 'huurwoning of koopwoning',
+        'tool_questions.monument' => 'monument',
         'tool_questions.help_text' => 'help text van vraag',
 
         // Tool calculation results

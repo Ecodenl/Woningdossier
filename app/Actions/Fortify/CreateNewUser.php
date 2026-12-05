@@ -7,11 +7,13 @@ use App\Models\User;
 use App\Helpers\RoleHelper;
 use App\Http\Requests\AddressFormRequest;
 use App\Models\Account;
+use App\Models\InputSource;
 use App\Rules\PhoneNumber;
+use App\Rules\UniqueAccountEmail;
+use App\Services\SmartTwin\RegistrationQuestions;
 use App\Services\UserService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
 use Laravel\Fortify\Contracts\CreatesNewUsers;
 
 class CreateNewUser implements CreatesNewUsers
@@ -41,6 +43,12 @@ class CreateNewUser implements CreatesNewUsers
         $cooperation = $this->request->route('cooperation');
 
         $user = UserService::register($cooperation, [RoleHelper::ROLE_RESIDENT], $input);
+
+        // The resident answers these about their own dwelling.
+        if (RegistrationQuestions::askedFor($cooperation)) {
+            RegistrationQuestions::save($user->building, [InputSource::resident()], $input['tool_questions'] ?? []);
+        }
+
         return $user->account;
     }
 
@@ -55,7 +63,7 @@ class CreateNewUser implements CreatesNewUsers
                 'string',
                 'email',
                 'max:255',
-                Rule::unique(Account::class),
+                new UniqueAccountEmail($cooperation),
             ],
             'password' => $this->passwordRules(),
             'first_name' => 'required|string|max:255',
@@ -64,16 +72,15 @@ class CreateNewUser implements CreatesNewUsers
             'allow_access' => 'required|accepted',
         ], (new AddressFormRequest())->setCountry($cooperation->country)->rules());
 
-        // Try to get the account from the given email.
-        $account = Account::where('email', $this->get('email'))->first();
-        // If the account exists but the user is not associated with the current cooperation,
-        // then we unset the email and password rule because we don't need to validate them, we
-        // handle them in the controller.
-        if ($account instanceof Account && ! $account->isAssociatedWith($cooperation)) {
-            unset($rules['email'], $rules['password']);
+        // Asked with the address, so also when only a building is added below.
+        if (RegistrationQuestions::askedFor($cooperation)) {
+            $rules = array_merge($rules, RegistrationQuestions::rules(true));
         }
+
+        // An account of another cooperation is refused by UniqueAccountEmail: it is not linked to this one.
         // If the account has a user for the current cooperation, but no building, we only want to
         // validate the address rules.
+        $account = Account::where('email', $this->get('email'))->first();
         if ($account instanceof Account
             && ($user = $account->users()->forMyCooperation($cooperation->id)->first()) instanceof User
             && ! $user->building instanceof Building

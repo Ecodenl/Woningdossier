@@ -50,7 +50,7 @@ trait CreatesUsers
 
         foreach ($roleIds as $roleId) {
             $role = \App\Models\Role::findOrFail($roleId);
-            Gate::authorize('view', [$role, Hoomdossier::user(), \App\Helpers\HoomdossierSession::getRole(true)]);
+            Gate::authorize('assign', [$role, Hoomdossier::user(), \App\Helpers\HoomdossierSession::getRole(true)]);
             $roles[] = $role->name;
         }
 

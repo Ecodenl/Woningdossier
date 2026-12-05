@@ -32,8 +32,7 @@ class RoleController extends Controller
             $user = User::find($userId);
         }
 
-        Gate::authorize('view', [$role, Hoomdossier::user(), \App\Helpers\HoomdossierSession::getRole(true)]);
-
+        Gate::authorize('assign', [$role, Hoomdossier::user(), \App\Helpers\HoomdossierSession::getRole(true)]);
 
         $user->assignRole($role);
 

@@ -9,6 +9,7 @@ use App\Models\Building;
 use App\Models\Cooperation;
 use App\Models\InputSource;
 use App\Models\Role;
+use App\Models\Scan;
 use App\Models\ToolQuestion;
 use App\Models\User;
 use App\Services\CooperationScanService;
@@ -16,12 +17,14 @@ use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\Mail;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\MocksLvbag;
 use Tests\TestCase;
 
 /**
  * "Gebruiker toevoegen" asks contract type and monument as the registration page does, in a
  * cooperation with SmartTwin. Decision 2026-10-16-smarttwin-registratie-huur-koop-monument (G4b).
+ * Also covers which roles the current role may assign.
  */
 final class UserControllerTest extends TestCase
 {
@@ -31,6 +34,14 @@ final class UserControllerTest extends TestCase
 
     public $seed = true;
     public $seeder = DatabaseSeeder::class;
+
+    private array $address = [
+        'postal_code' => '3255MC',
+        'number' => '13',
+        'extension' => '',
+        'street' => 'Boezemweg',
+        'city' => 'Oudetonge',
+    ];
 
     private array $formData;
 
@@ -44,17 +55,11 @@ final class UserControllerTest extends TestCase
         $this->formData = [
             'accounts' => ['email' => $this->faker->email()],
             'users' => ['first_name' => 'Demo', 'last_name' => 'Example', 'phone_number' => null],
-            'address' => [
-                'postal_code' => '3255MC',
-                'number' => '13',
-                'extension' => '',
-                'street' => 'Boezemweg',
-                'city' => 'Oudetonge',
-            ],
+            'address' => $this->address,
             'roles' => [Role::findByName(RoleHelper::ROLE_RESIDENT)->id],
             'scans' => ['type' => array_key_first(CooperationScanService::translationMap())],
         ];
-        $this->mockLvbagClientAdresUitgebreid($this->formData['address'])->createLvbagMock();
+        $this->mockLvbagClientAdresUitgebreid($this->address)->createLvbagMock();
     }
 
     public function test_create_page_asks_contract_type_and_monument_with_smart_twin(): void
@@ -207,6 +212,141 @@ final class UserControllerTest extends TestCase
             ->assertDontSee('alert alert-info', false);
     }
 
+    public static function manageableByCoordinatorProvider(): array
+    {
+        return [
+            [RoleHelper::ROLE_RESIDENT],
+            [RoleHelper::ROLE_COACH],
+            [RoleHelper::ROLE_COORDINATOR],
+        ];
+    }
+
+    public function test_create_form_does_not_offer_cooperation_admin_role_to_coordinator(): void
+    {
+        $cooperation = Cooperation::factory()->create();
+        $this->actingAsRole(RoleHelper::ROLE_COORDINATOR, $cooperation);
+
+        $cooperationAdminRole = Role::findByName(RoleHelper::ROLE_COOPERATION_ADMIN);
+        $coachRole = Role::findByName(RoleHelper::ROLE_COACH);
+
+        $this->get(route('cooperation.admin.users.create', compact('cooperation')))
+            ->assertOk()
+            ->assertSee('<option value="' . $coachRole->id . '"', false)
+            ->assertDontSee('<option value="' . $cooperationAdminRole->id . '"', false);
+    }
+
+    public function test_create_form_offers_cooperation_admin_role_to_cooperation_admin(): void
+    {
+        $cooperation = Cooperation::factory()->create();
+        $this->actingAsRole(RoleHelper::ROLE_COOPERATION_ADMIN, $cooperation);
+
+        $cooperationAdminRole = Role::findByName(RoleHelper::ROLE_COOPERATION_ADMIN);
+
+        $this->get(route('cooperation.admin.users.create', compact('cooperation')))
+            ->assertOk()
+            ->assertSee('<option value="' . $cooperationAdminRole->id . '"', false);
+    }
+
+    public function test_coordinator_cannot_create_cooperation_admin(): void
+    {
+        $cooperation = Cooperation::factory()->create();
+        $this->actingAsRole(RoleHelper::ROLE_COORDINATOR, $cooperation);
+
+        $email = $this->faker->unique()->safeEmail();
+
+        $this->post(
+            route('cooperation.admin.users.store', compact('cooperation')),
+            $this->roleFormData($email, [RoleHelper::ROLE_COOPERATION_ADMIN])
+        )->assertSessionHasErrors('roles.0');
+
+        $this->assertDatabaseMissing('accounts', ['email' => $email]);
+    }
+
+    public function test_coordinator_cannot_sneak_cooperation_admin_in_between_allowed_roles(): void
+    {
+        $cooperation = Cooperation::factory()->create();
+        $this->actingAsRole(RoleHelper::ROLE_COORDINATOR, $cooperation);
+
+        $email = $this->faker->unique()->safeEmail();
+
+        $this->post(
+            route('cooperation.admin.users.store', compact('cooperation')),
+            $this->roleFormData($email, [RoleHelper::ROLE_RESIDENT, RoleHelper::ROLE_COOPERATION_ADMIN])
+        )->assertSessionHasErrors('roles.1');
+
+        $this->assertDatabaseMissing('accounts', ['email' => $email]);
+    }
+
+    #[DataProvider('manageableByCoordinatorProvider')]
+    public function test_coordinator_can_create_user_with_manageable_role(string $roleName): void
+    {
+        $cooperation = Cooperation::factory()->create();
+        $this->actingAsRole(RoleHelper::ROLE_COORDINATOR, $cooperation);
+
+        $email = $this->faker->unique()->safeEmail();
+
+        $this->post(
+            route('cooperation.admin.users.store', compact('cooperation')),
+            $this->roleFormData($email, [$roleName])
+        )->assertSessionHasNoErrors()
+            ->assertRedirectToRoute('cooperation.admin.users.index', compact('cooperation'));
+
+        $this->assertUserHasRole($email, $cooperation, $roleName);
+    }
+
+    public function test_coach_cannot_create_cooperation_admin(): void
+    {
+        // A coach is not allowed on the user create routes at all; the current-role middleware sends them back.
+        $cooperation = Cooperation::factory()->create();
+        $this->actingAsRole(RoleHelper::ROLE_COACH, $cooperation);
+
+        $email = $this->faker->unique()->safeEmail();
+
+        $this->post(
+            route('cooperation.admin.users.store', compact('cooperation')),
+            $this->roleFormData($email, [RoleHelper::ROLE_COOPERATION_ADMIN])
+        )->assertRedirect(url(RoleHelper::getUrlByRoleName(RoleHelper::ROLE_COACH)))
+            ->assertSessionHas('warning');
+
+        $this->assertDatabaseMissing('accounts', ['email' => $email]);
+    }
+
+    public function test_cooperation_admin_can_create_cooperation_admin(): void
+    {
+        $cooperation = Cooperation::factory()->create();
+        $this->actingAsRole(RoleHelper::ROLE_COOPERATION_ADMIN, $cooperation);
+
+        $email = $this->faker->unique()->safeEmail();
+
+        $this->post(
+            route('cooperation.admin.users.store', compact('cooperation')),
+            $this->roleFormData($email, [RoleHelper::ROLE_COOPERATION_ADMIN])
+        )->assertSessionHasNoErrors()
+            ->assertRedirectToRoute('cooperation.admin.users.index', compact('cooperation'));
+
+        $this->assertUserHasRole($email, $cooperation, RoleHelper::ROLE_COOPERATION_ADMIN);
+    }
+
+    public function test_super_admin_can_create_cooperation_admin(): void
+    {
+        $cooperation = Cooperation::factory()->create();
+        $cooperationToManage = Cooperation::factory()->create();
+        $this->actingAsRole(RoleHelper::ROLE_SUPER_ADMIN, $cooperation);
+
+        $email = $this->faker->unique()->safeEmail();
+
+        $this->post(
+            route('cooperation.admin.super-admin.cooperations.cooperation-to-manage.users.store', compact('cooperation', 'cooperationToManage')),
+            $this->roleFormData($email, [RoleHelper::ROLE_COOPERATION_ADMIN])
+        )->assertSessionHasNoErrors()
+            ->assertRedirectToRoute(
+                'cooperation.admin.super-admin.cooperations.cooperation-to-manage.users.index',
+                compact('cooperation', 'cooperationToManage')
+            );
+
+        $this->assertUserHasRole($email, $cooperationToManage, RoleHelper::ROLE_COOPERATION_ADMIN);
+    }
+
     private function smartTwinCooperation(): Cooperation
     {
         config()->set('hoomdossier.services.smarttwin.enabled', true);
@@ -221,6 +361,39 @@ final class UserControllerTest extends TestCase
             RoleHelper::ROLE_COOPERATION_ADMIN,
             InputSource::findByShort(InputSource::COOPERATION_SHORT),
         );
+    }
+
+    private function roleFormData(string $email, array $roleNames): array
+    {
+        return [
+            'accounts' => ['email' => $email],
+            'users' => [
+                'first_name' => 'Demo',
+                'last_name' => 'Example',
+            ],
+            'address' => $this->address,
+            'roles' => array_map(fn (string $name) => Role::findByName($name)->id, $roleNames),
+            'scans' => ['type' => Scan::QUICK],
+        ];
+    }
+
+    private function assertUserHasRole(string $email, Cooperation $cooperation, string $roleName): void
+    {
+        $account = Account::where('email', $email)->firstOrFail();
+        $user = User::withoutGlobalScopes()
+            ->where('account_id', $account->id)
+            ->where('cooperation_id', $cooperation->id)
+            ->firstOrFail();
+
+        $this->assertTrue($user->hasRole($roleName));
+    }
+
+    private function actingAsRole(string $roleName, Cooperation $cooperation): User
+    {
+        $role = Role::findByName($roleName);
+
+        // Same fallback as the SuccessFullLoginListener uses for roles without an input source (e.g. super-admin).
+        return $this->actAs($cooperation, $roleName, $role->inputSource ?? InputSource::resident());
     }
 
     private function actAs(Cooperation $cooperation, string $roleName, InputSource $inputSource): User

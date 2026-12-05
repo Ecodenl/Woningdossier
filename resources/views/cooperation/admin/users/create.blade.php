@@ -113,7 +113,7 @@
                             @cannot('editAny', $userCurrentRole) disabled @endcannot>
                         <option selected disabled>@lang('cooperation/admin/users.create.form.select-role')</option>
                         @foreach($roles as $role)
-                            @can('view', [$role, Hoomdossier::user(), HoomdossierSession::getRole(true)])
+                            @can('assign', [$role, Hoomdossier::user(), HoomdossierSession::getRole(true)])
                                 <option value="{{$role->id}}"
                                         @if(in_array($role->id, old('roles', []))) selected @endif
                                 >

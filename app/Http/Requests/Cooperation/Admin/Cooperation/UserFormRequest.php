@@ -2,14 +2,19 @@
 
 namespace App\Http\Requests\Cooperation\Admin\Cooperation;
 
+use App\Helpers\Hoomdossier;
+use App\Helpers\HoomdossierSession;
 use App\Http\Requests\AddressFormRequest;
 use App\Models\Cooperation;
+use App\Models\Role;
 use App\Rules\PhoneNumber;
 use App\Rules\UniqueAccountEmail;
 use App\Services\CooperationScanService;
 use App\Services\SmartTwin\RegistrationQuestions;
+use Closure;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
 class UserFormRequest extends FormRequest
@@ -39,7 +44,19 @@ class UserFormRequest extends FormRequest
             'users.last_name' => 'required|string|max:255',
             'users.phone_number' => ['nullable', new PhoneNumber('nl')],
             'users.extra.contact_id' => ['nullable', 'numeric', 'integer', 'gt:0'],
-            'roles' => 'required|exists:roles,id', // TODO: This doesn't evaluate if the user may assign the role.
+            'roles' => ['required', 'array'],
+            'roles.*' => [
+                'bail',
+                Rule::exists('roles', 'id'),
+                function (string $attribute, mixed $value, Closure $fail) {
+                    $role = Role::find($value);
+                    $currentRole = HoomdossierSession::getRole(true);
+
+                    if (! $currentRole instanceof Role || Gate::denies('assign', [$role, Hoomdossier::user(), $currentRole])) {
+                        $fail(__('validation.custom-rules.roles.cannot-assign'));
+                    }
+                },
+            ],
             'coach_id' => ['nullable', Rule::exists('users', 'id')],
             'scans.type' => ['required', Rule::in(array_keys(CooperationScanService::translationMap()))],
             'scans.small_measures_enabled' => ['nullable', 'array'],

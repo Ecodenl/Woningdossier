@@ -29,6 +29,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Mccarlosen\LaravelMpdf\Facades\LaravelMpdf;
+use Sentry\State\Scope;
 use Throwable;
 
 class PdfReport extends NonHandleableJobAfterReset
@@ -56,6 +57,8 @@ class PdfReport extends NonHandleableJobAfterReset
      */
     public function handle(KengetallenService $kengetallenService): void
     {
+        $this->addReportContext();
+
         if (App::runningInConsole()) {
             Log::debug(__CLASS__ . ' Is running in the console with a maximum execution time of: ' . ini_get('max_execution_time'));
         }
@@ -299,9 +302,54 @@ class PdfReport extends NonHandleableJobAfterReset
 
     public function failed(Throwable $exception)
     {
+        Log::error(__CLASS__ . ': Failed to generate PDF report', $this->reportContext() + [
+            'exception' => get_class($exception),
+            'message' => $exception->getMessage(),
+        ]);
+
         $this->fileStorage->delete();
 
         report($exception);
+    }
+
+    /**
+     * Identifies for whom the report is made. Only IDs and the cooperation slug, no personal data.
+     */
+    public function reportContext(): array
+    {
+        return [
+            'account_id' => $this->user->account_id,
+            'user_id' => $this->user->id,
+            'building_id' => $this->user->building?->id,
+            'cooperation_id' => $this->user->cooperation_id,
+            'cooperation_slug' => $this->user->cooperation?->slug,
+            'scan' => $this->scan->short,
+            'file_storage_id' => $this->fileStorage->id,
+        ];
+    }
+
+    /**
+     * The queue worker has no request, so the SentryContext middleware never runs for this job. Add the context
+     * here so every log line and every exception (as reported by the worker) shows for whom the PDF was made.
+     * Both the log context and the Sentry scope are reset by the worker per job.
+     */
+    protected function addReportContext(): void
+    {
+        $context = $this->reportContext();
+
+        Log::withContext(['pdf_report' => $context]);
+
+        if (app()->bound('sentry')) {
+            \Sentry\configureScope(function (Scope $scope) use ($context) {
+                $scope->setUser(['id' => $context['user_id'], 'account' => $context['account_id']]);
+                $scope->setTags([
+                    'building:id' => (string) $context['building_id'],
+                    'cooperation:id' => (string) $context['cooperation_id'],
+                    'cooperation:slug' => (string) $context['cooperation_slug'],
+                ]);
+                $scope->setContext('pdf_report', $context);
+            });
+        }
     }
 
     public function middleware(): array

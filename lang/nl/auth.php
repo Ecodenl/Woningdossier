@@ -32,7 +32,7 @@ return [
             'connected-address' => 'Adres:',
             'header' => 'Registreren',
             'email' => 'E-mailadres',
-            'email-exists' => 'Het e-mailadres is al geregistreerd, wij hebben nog een aantal gegevens van uw nodig. U kunt hierna inloggen met uw E-mailadres en huidige wachtwoord.',
+            'email-exists' => 'Er is al een account met dit e-mailadres in een andere Hoomdossier omgeving geregistreerd. Gebruik een ander e-mailadres.',
             'already-member' => 'U bent al lid van deze coöperatie, ga naar de <strong><a href='.url('login').'>Login pagina</a></strong>',
             'no-building' => 'U bent al lid van deze coöperatie, maar heeft geen gekoppelde woning. Na het invullen van uw adres kunt u inloggen met uw E-mailadres en huidige wachtwoord.',
             'connect' => 'Koppelen aan deze coöperatie',
@@ -49,6 +49,11 @@ return [
             'street' => 'Straat',
             'city' => 'Plaats',
             'phone-number' => 'Telefoonnummer',
+            'tool-questions' => [
+                'building-contract-type' => 'Huurwoning of koopwoning',
+                'monument' => 'Is de woning een monument?',
+                'choose' => 'Maak een keuze...',
+            ],
             'submit' => 'Registreren',
             'message' => [
                 'success' => 'Bedankt. We hebben een e-mail met een bevestigingslink naar u toegestuurd om uw registratie te voltooien.',

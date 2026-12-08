@@ -62,8 +62,9 @@
             </div>
         </div>
         <div class="float-right">
-            @if(($logo = $userCooperation->firstMedia(MediaHelper::LOGO)) instanceof \App\Models\Media)
-                <img class="float-right" src="{{ route('cooperation.media.serve', ['cooperation' => $userCooperation, 'media' => $logo]) }}" alt="{{ $userCooperation->name }}"
+            {{-- Images are validated first; one mPDF reads as 0x0 crashes the whole PDF (DivisionByZeroError). --}}
+            @if(! is_null($logoPath = \App\Helpers\PdfImageHelper::localPath($userCooperation->firstMedia(MediaHelper::LOGO), MediaHelper::LOGO)))
+                <img class="float-right" src="{{ $logoPath }}" alt="{{ $userCooperation->name }}"
                      style="max-height: 250px;">
             @else
                 <h3>
@@ -74,10 +75,10 @@
     </div>
 
     <div class="text-center mt-10" style="height: 500px;">
-        @if(($buildingBackground = $building->firstMedia(\App\Helpers\MediaHelper::BUILDING_IMAGE)) instanceof \App\Models\Media)
-            <img src="{{ route('cooperation.media.serve', ['cooperation' => $userCooperation, 'media' => $buildingBackground]) }}" alt="{{$userCooperation->name}}" style="max-height: 500px; width: auto;">
-        @elseif(($pdfBackground = $userCooperation->firstMedia(MediaHelper::PDF_BACKGROUND)) instanceof \App\Models\Media)
-            <img src="{{ route('cooperation.media.serve', ['cooperation' => $userCooperation, 'media' => $pdfBackground]) }}" alt="{{$userCooperation->name}}" style="max-height: 500px; width: auto;">
+        @if(! is_null($buildingBackgroundPath = \App\Helpers\PdfImageHelper::localPath($building->firstMedia(MediaHelper::BUILDING_IMAGE), MediaHelper::BUILDING_IMAGE)))
+            <img src="{{ $buildingBackgroundPath }}" alt="{{$userCooperation->name}}" style="max-height: 500px; width: auto;">
+        @elseif(! is_null($pdfBackgroundPath = \App\Helpers\PdfImageHelper::localPath($userCooperation->firstMedia(MediaHelper::PDF_BACKGROUND), MediaHelper::PDF_BACKGROUND)))
+            <img src="{{ $pdfBackgroundPath }}" alt="{{$userCooperation->name}}" style="max-height: 500px; width: auto;">
         @else
             <img src="{{ asset('images/background.jpg') }}" alt="{{$userCooperation->name}}" style="max-height: 500px; width: auto;">
         @endif

@@ -351,7 +351,9 @@
                         console.log(data);
                         @endif
 
-                        if ($("#floor-insulation-options select option:selected").data('calculate-value') === 6) {
+                        // "Niet van toepassing", the highest calculate value of the scale, as in
+                        // checkInterestAndCurrentInsulation() below.
+                        if ($("#floor-insulation-options select option:selected").data('calculate-value') === {{ $floorInsulation->values->max('calculate_value') }}) {
                             $("input#savings_gas").val(Math.round(0));
                             $("input#savings_co2").val(Math.round(0));
                             $("input#savings_money").val(Math.round(0));

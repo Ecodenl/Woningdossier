@@ -569,7 +569,10 @@
 
             var elementCalculateValue = $(this).find(':selected').data('calculate-value');
 
-            if (elementCalculateValue >= 3) {
+            // Anything from "Matige isolatie" up. Read off the same boundary the calculation uses: a
+            // literal here went stale when "Slechte isolatie" took over the value Matige had, and
+            // told a badly insulated roof it needed nothing.
+            if (elementCalculateValue >= {{ \App\Models\ElementValue::insulatedFromCalculateValue('roof-insulation') }}) {
                 if ($(this).attr('name').includes('flat')) {
                     $('.flat-hideable').hide();
                     $('#flat-info-alert').find('.alert').show();

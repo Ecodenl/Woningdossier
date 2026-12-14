@@ -120,8 +120,7 @@ class ImportCouplings extends Command
 
         $this->newLine();
         $this->info(sprintf(
-            '%d coupling(s) in the file: %d written, %d already the same, %d kept, '
-                . '%d not in this catalogue, %d with an unknown measure%s.',
+            '%d coupling(s): %d written, %d unchanged, %d kept, %d not in catalogue, %d unknown measure%s.',
             count($couplings),
             count($toWrite),
             count($unchanged),

@@ -109,4 +109,16 @@ final class CooperationSwitchTest extends TestCase
         $this->assertFalse($cooperation->fresh()->smarttwin_enabled);
         Event::assertDispatched(SmartTwinDisabledForCooperation::class);
     }
+
+    public function test_a_new_cooperation_starts_out_of_smart_twin_in_the_form(): void
+    {
+        $superAdmin = User::factory()->withAccount()->create(['cooperation_id' => Cooperation::factory()->create()->id]);
+        $superAdmin->assignRole(RoleHelper::ROLE_SUPER_ADMIN);
+        $this->actingAs($superAdmin->account);
+        HoomdossierSession::setCooperation($superAdmin->cooperation);
+        HoomdossierSession::setRole(Role::findByName(RoleHelper::ROLE_SUPER_ADMIN));
+
+        Livewire::test(Form::class, ['cooperationToEdit' => new Cooperation()])
+            ->assertSet('smartTwinEnabled', false);
+    }
 }

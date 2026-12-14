@@ -50,6 +50,9 @@ final class StoreReleasedWoonplanReportTest extends TestCase
 
         $this->user = User::first();
         $this->building = $this->user->building;
+
+        // The seeded cooperation stays out of SmartTwin, as the column default has it.
+        $this->user->cooperation->update(['smarttwin_enabled' => true]);
     }
 
     private function switchToSmartTwin(): void

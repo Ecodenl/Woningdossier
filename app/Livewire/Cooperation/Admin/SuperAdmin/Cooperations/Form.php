@@ -20,7 +20,7 @@ class Form extends Component
     public ?Cooperation $cooperationToEdit;
     public bool $clearApiKey = false;
     public bool $hasApiKey = false;
-    public bool $smartTwinEnabled = true;
+    public bool $smartTwinEnabled = false;
 
     public array $cooperationToEditFormData = [
         'name' => null,

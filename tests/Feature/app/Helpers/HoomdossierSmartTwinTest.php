@@ -9,6 +9,7 @@ use App\Models\Scan;
 use App\Models\User;
 use Database\Seeders\ScansTableSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 /**
@@ -36,13 +37,22 @@ final class HoomdossierSmartTwinTest extends TestCase
         return Building::factory()->create(['user_id' => $user->id]);
     }
 
-    public function test_a_cooperation_takes_part_by_default(): void
+    public function test_a_cooperation_stays_out_by_default(): void
     {
-        // Not read back from the database: the model default has to carry this on its own.
-        $cooperation = Cooperation::factory()->create();
+        // Not through the factory, which switches it on for the tests. Not read back from the
+        // database either: the model default has to carry this on its own.
+        $cooperation = Cooperation::create(['name' => 'Default', 'slug' => 'default']);
 
-        $this->assertTrue(Hoomdossier::smartTwinEnabledFor($cooperation));
-        $this->assertTrue(Hoomdossier::smartTwinEnabledFor($cooperation->fresh()));
+        $this->assertFalse(Hoomdossier::smartTwinEnabledFor($cooperation));
+        $this->assertFalse(Hoomdossier::smartTwinEnabledFor($cooperation->fresh()));
+    }
+
+    public function test_the_column_default_keeps_a_cooperation_out(): void
+    {
+        // Past the model, as a cooperation that already existed before the migration gets it.
+        DB::table('cooperations')->insert(['name' => 'Existing', 'slug' => 'existing']);
+
+        $this->assertFalse(Hoomdossier::smartTwinEnabledFor(Cooperation::where('slug', 'existing')->first()));
     }
 
     public function test_a_cooperation_can_be_switched_off(): void

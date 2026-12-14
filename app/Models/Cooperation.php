@@ -95,9 +95,9 @@ class Cooperation extends Model implements MediableInterface
     ];
 
     // Mirrors the column default. Without it a cooperation that was just created and not read back
-    // has no value here, and would count as switched off for SmartTwin.
+    // has no value here instead of false.
     protected $attributes = [
-        'smarttwin_enabled' => true,
+        'smarttwin_enabled' => false,
     ];
 
     /**

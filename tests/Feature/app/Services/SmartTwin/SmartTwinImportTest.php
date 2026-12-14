@@ -71,6 +71,9 @@ final class SmartTwinImportTest extends TestCase
         parent::setUp();
 
         $this->building = User::first()->building;
+        // The seeded cooperation stays out of SmartTwin, as the column default has it. Whether
+        // SmartTwin plays a part is left to SMARTTWIN_ENABLED, per test.
+        User::first()->cooperation->update(['smarttwin_enabled' => true]);
         $this->coach = InputSource::findByShort(InputSource::COACH_SHORT);
         $this->master = InputSource::findByShort(InputSource::MASTER_SHORT);
 

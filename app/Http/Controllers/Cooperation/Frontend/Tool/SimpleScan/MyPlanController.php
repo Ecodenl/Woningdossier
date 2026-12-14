@@ -19,6 +19,7 @@ use App\Models\Step;
 use App\Models\SubStep;
 use App\Services\Models\NotificationService;
 use App\Enums\SmartTwin\WoonplanState;
+use App\Services\SmartTwin\AdviceImportStatus;
 use App\Services\SmartTwin\HouseData;
 use App\Services\SmartTwin\SmartTwinHandOff;
 use App\Services\SmartTwin\WoonplanLock;
@@ -59,7 +60,9 @@ class MyPlanController extends Controller
         // scan would show three empty columns to a building that filled it in before SmartTwin was
         // switched on, and to everyone on an environment where the woonplan guard is skipped.
         // A building with only the lite scan is not sent to SmartTwin, so it keeps the old guard.
-        if (Hoomdossier::smartTwinFillsWoonplanFor($building)) {
+        $smartTwinFillsWoonplan = Hoomdossier::smartTwinFillsWoonplanFor($building);
+
+        if ($smartTwinFillsWoonplan) {
             if (! $woonplanService->hasPlan()) {
                 return $this->smartTwinEmptyState($scan, $building);
             }
@@ -87,6 +90,10 @@ class MyPlanController extends Controller
             ->setType(RecalculateStepForUser::class)
             ->isActive();
 
+        // A SmartTwin import empties the action plan before it refills it. Loaded halfway, the
+        // woonplan waits for it instead; it takes seconds. See WoonplanFreshness.
+        $smartTwinImporting = $smartTwinFillsWoonplan && app(AdviceImportStatus::class)->isImporting($building);
+
         $inputSource = HoomdossierSession::getInputSource(true);
         $smartTwinOwnsWoonplan = Hoomdossier::smartTwinOwnsWoonplanFor($building);
         // Once the woonplan is SmartTwin's, the hand-off sits under its results as "Maatregelpakket
@@ -100,6 +107,8 @@ class MyPlanController extends Controller
             'building',
             'inputSource',
             'activeNotification',
+            'smartTwinFillsWoonplan',
+            'smartTwinImporting',
             'canHandOff',
             'showHouseData',
             'smartTwinOwnsWoonplan',
@@ -139,7 +148,12 @@ class MyPlanController extends Controller
     {
         $eventType = EventType::tryFromInputSource(HoomdossierSession::getInputSource(true));
 
-        if ($eventType instanceof EventType && $building->hasSmartTwinCallback($eventType)) {
+        // Also while the first advice is being imported: its callback is cleared by then, and the
+        // resident would otherwise be invited to do the check they just did.
+        $awaitingAdvice = ($eventType instanceof EventType && $building->hasSmartTwinCallback($eventType))
+            || app(AdviceImportStatus::class)->isImporting($building);
+
+        if ($awaitingAdvice) {
             return view('cooperation.frontend.tool.simple-scan.my-plan.awaiting-advice', [
                 'scan' => $scan,
                 'building' => $building,

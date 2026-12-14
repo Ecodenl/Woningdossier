@@ -141,6 +141,20 @@ return [
 <p>Dit duurt meestal niet lang. Zodra het klaar is kom je hier vanzelf terecht.</p>',
         ],
 
+        // A new advice of SmartTwin on its way to a woonplan that is already there; see WoonplanFreshness.
+        'smarttwin-import' => [
+            'loading' => 'Het nieuwe advies wordt verwerkt in je woonplan...',
+            'processing' => [
+                'title' => 'Je woonplan wordt bijgewerkt',
+                'text' => 'Er is een nieuw advies uit SmartTwin binnengekomen. We verwerken het in je woonplan; zodra dat klaar is, wordt deze pagina vanzelf ververst.',
+            ],
+            'updated' => [
+                'title' => 'Je woonplan is bijgewerkt',
+                'text' => 'Het nieuwe advies uit SmartTwin staat in je woonplan. Laad de pagina opnieuw om het te zien.',
+                'reload' => 'Woonplan opnieuw laden',
+            ],
+        ],
+
         // The woonplan while a coach works on it in SmartTwin (woonplan design "Processen woonplan
         // bewoner", "Teksten op woonplanpagina bij vergrendeling door coach").
         'lock' => [

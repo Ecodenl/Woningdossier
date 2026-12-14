@@ -25,6 +25,7 @@ class SmartTwinService
         private readonly MapperRegistry $registry,
         private readonly MappingApplier $applier,
         private readonly DwellingRows $dwellingRows,
+        private readonly AdviceImportStatus $importStatus,
     )
     {
     }
@@ -44,6 +45,27 @@ class SmartTwinService
         array $results,
         EventType $eventType,
         ?string $dossierId = null,
+    ): MappingReport
+    {
+        // An open woonplan holds off while this runs: the action plan is emptied before it is
+        // refilled, and a page showing it in between would show half a plan. See AdviceImportStatus.
+        $this->importStatus->start($building, $eventType);
+
+        try {
+            return $this->process($building, $results, $eventType, $dossierId);
+        } finally {
+            $this->importStatus->finish($building, $eventType);
+        }
+    }
+
+    /**
+     * @param  array<string, mixed>  $results
+     */
+    private function process(
+        Building $building,
+        array $results,
+        EventType $eventType,
+        ?string $dossierId,
     ): MappingReport
     {
         $report = new MappingReport($building, $eventType, $dossierId);

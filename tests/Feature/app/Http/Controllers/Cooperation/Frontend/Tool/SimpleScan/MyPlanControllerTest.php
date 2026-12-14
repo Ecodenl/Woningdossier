@@ -9,6 +9,7 @@ use App\Helpers\RoleHelper;
 use App\Jobs\RefreshRegulationsForUserActionPlanAdvice;
 use App\Jobs\SmartTwin\Out\GetBuildingData;
 use App\Livewire\Cooperation\Frontend\Tool\SimpleScan\CustomChanges;
+use App\Livewire\Cooperation\Frontend\Tool\SimpleScan\MyPlan\WoonplanFreshness;
 use App\Models\Building;
 use App\Models\Cooperation;
 use App\Models\CooperationMeasureApplication;
@@ -21,6 +22,7 @@ use App\Models\Step;
 use App\Models\SubStep;
 use App\Models\User;
 use App\Models\UserActionPlanAdvice;
+use App\Services\SmartTwin\AdviceImportStatus;
 use App\Services\SmartTwin\Api\UserRole;
 use App\Services\SmartTwin\SmartTwinDeeplinkService;
 use Database\Seeders\DatabaseSeeder;
@@ -358,6 +360,78 @@ final class MyPlanControllerTest extends TestCase
 
         $response->assertOk();
         $response->assertDontSee(__('cooperation/frontend/tool.my-plan.start-check.body'), false);
+    }
+
+    private function giveSmartTwinAdvice(): void
+    {
+        UserActionPlanAdvice::withoutGlobalScopes()->create([
+            'user_id' => $this->building->user->id,
+            'input_source_id' => InputSource::findByShort(InputSource::MASTER_SHORT)->id,
+            'user_action_plan_advisable_type' => MeasureApplication::class,
+            'user_action_plan_advisable_id' => MeasureApplication::findByShort('cavity-wall-insulation')->id,
+            'category' => \App\Services\UserActionPlanAdviceService::CATEGORY_TO_DO,
+            'source' => AdviceSource::SMART_TWIN,
+        ]);
+    }
+
+    public function test_the_woonplan_watches_for_a_new_advice_of_smart_twin(): void
+    {
+        $this->enableSmartTwin(true);
+        $this->linkSmartTwinAccount();
+        $this->giveSmartTwinAdvice();
+
+        $this->visitWoonplan()
+            ->assertOk()
+            ->assertSeeLivewire(WoonplanFreshness::class)
+            ->assertDontSee(__('cooperation/frontend/tool.my-plan.smarttwin-import.loading'), false);
+    }
+
+    public function test_the_woonplan_does_not_watch_for_smart_twin_without_it(): void
+    {
+        $this->enableSmartTwin(false);
+
+        UserActionPlanAdvice::withoutGlobalScopes()->create([
+            'user_id' => $this->building->user->id,
+            'input_source_id' => InputSource::findByShort(InputSource::MASTER_SHORT)->id,
+            'user_action_plan_advisable_type' => MeasureApplication::class,
+            'user_action_plan_advisable_id' => MeasureApplication::first()->id,
+            'category' => \App\Services\UserActionPlanAdviceService::CATEGORY_TO_DO,
+        ]);
+
+        $this->visitWoonplan()
+            ->assertOk()
+            ->assertDontSeeLivewire(WoonplanFreshness::class);
+    }
+
+    public function test_the_woonplan_waits_for_an_import_that_is_halfway(): void
+    {
+        $this->enableSmartTwin(true);
+        $this->linkSmartTwinAccount();
+        $this->giveSmartTwinAdvice();
+
+        app(AdviceImportStatus::class)->start($this->building, EventType::RESIDENT_SCAN_FINISHED);
+
+        // The plan is emptied before it is refilled; what is there now is no plan to act on.
+        $this->visitWoonplan()
+            ->assertOk()
+            ->assertSee(__('cooperation/frontend/tool.my-plan.smarttwin-import.loading'), false)
+            ->assertSeeLivewire(WoonplanFreshness::class)
+            ->assertDontSeeLivewire(\App\Livewire\Cooperation\Frontend\Tool\SimpleScan\MyPlan\Form::class);
+    }
+
+    public function test_the_first_advice_being_imported_is_awaited_rather_than_asked_for_again(): void
+    {
+        $this->enableSmartTwin(true);
+        $this->linkSmartTwinAccount();
+
+        // The callback is cleared before the import starts: nothing but the import says the advice
+        // is coming.
+        app(AdviceImportStatus::class)->start($this->building, EventType::RESIDENT_SCAN_FINISHED);
+
+        $this->visitWoonplan()
+            ->assertOk()
+            ->assertSee(__('cooperation/frontend/tool.my-plan.awaiting-advice.body'), false)
+            ->assertDontSee(__('cooperation/frontend/tool.my-plan.start-check.body'), false);
     }
 
     public function test_the_woonplan_leaves_the_files_to_the_smart_twin_navigation(): void

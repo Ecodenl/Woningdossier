@@ -3,8 +3,9 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Events\UserAllowedAccessToHisBuilding;
-use App\Events\UserAssociatedWithOtherCooperation;
 use App\Helpers\RoleHelper;
+use App\Helpers\ScanAvailabilityHelper;
+use App\Helpers\SmallMeasuresSettingHelper;
 use App\Helpers\Str;
 use App\Helpers\ToolQuestionHelper;
 use App\Http\Controllers\Controller;
@@ -12,6 +13,7 @@ use App\Http\Requests\Api\V1\Cooperation\RegisterFormRequest;
 use App\Mail\UserCreatedEmail;
 use App\Models\Account;
 use App\Models\Cooperation;
+use App\Models\Scan;
 use App\Models\ToolQuestion;
 use App\Models\User;
 use App\Services\ToolQuestionService;
@@ -60,7 +62,7 @@ class RegisterController extends Controller
      *      ),
      *      @OA\Response(
      *          response=422,
-     *          description="Error: Unprocessable Entity"
+     *          description="Error: Unprocessable Entity. Also when an account with the e-mail address already exists, in this or another cooperation: an existing account is not linked to another cooperation."
      *      ),
      * )
      */
@@ -100,18 +102,29 @@ class RegisterController extends Controller
         $user = UserService::register($cooperation, $roles, $requestData);
         $account = $user->account;
 
-        // if the account is recently created we have to send a confirmation mail
-        // else we send a notification to the user he is associated with a new cooperation
-        if ($account->wasRecentlyCreated) {
-            // and send the account confirmation mail.
-            $this->sendAccountConfirmationMail($cooperation, $account);
-            $account->markEmailAsVerified();
-        } else {
-            UserAssociatedWithOtherCooperation::dispatch($cooperation, $user);
-        }
+        // The account is always new: RegisterFormRequest refuses an e-mail address that already has an account.
+        $this->sendAccountConfirmationMail($cooperation, $account);
+        $account->markEmailAsVerified();
 
         // At this point, a user can't register without accepting the privacy terms.
         UserAllowedAccessToHisBuilding::dispatch($user, $user->building);
+
+        // Without scan settings the building simply follows those of the cooperation.
+        $scanType = $requestData['scans']['type'] ?? null;
+        if (! is_null($scanType)) {
+            ScanAvailabilityHelper::syncAvailability($user->building, $scanType, $cooperation);
+        }
+
+        // Only the quick scan has optional small measures, the lite scan always requires them.
+        $smallMeasuresEnabled = $requestData['scans']['small_measures_enabled'] ?? null;
+        if (! is_null($smallMeasuresEnabled)) {
+            SmallMeasuresSettingHelper::syncOverride(
+                $user->building,
+                Scan::quick(),
+                filter_var($smallMeasuresEnabled, FILTER_VALIDATE_BOOLEAN),
+                $cooperation
+            );
+        }
 
         // Get input sources by name (unique)
         $inputSources = [];

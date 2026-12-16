@@ -62,7 +62,9 @@
             </div>
         </div>
         <div class="float-right">
-            {{-- Images are validated first; one mPDF reads as 0x0 crashes the whole PDF (DivisionByZeroError). --}}
+            {{-- Local paths rather than the media route: mPDF would fetch those over HTTP without a
+                 session, which is what forced the media policy to hand these out to anyone.
+                 Images are validated first; one mPDF reads as 0x0 crashes the whole PDF (DivisionByZeroError). --}}
             @if(! is_null($logoPath = \App\Helpers\PdfImageHelper::localPath($userCooperation->firstMedia(MediaHelper::LOGO), MediaHelper::LOGO)))
                 <img class="float-right" src="{{ $logoPath }}" alt="{{ $userCooperation->name }}"
                      style="max-height: 250px;">

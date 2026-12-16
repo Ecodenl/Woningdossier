@@ -57,11 +57,24 @@ class SubSteppablesTableSeeder extends Seeder
         $wallInsulationUnknown = Element::findByShort('wall-insulation')->values()->where('calculate_value', 1)->first();
         $wallInsulationNone = Element::findByShort('wall-insulation')->values()->where('calculate_value', 2)->first();
 
+        // Floor and roof have "Slechte isolatie" between Geen and Matige (ExtendInsulationScales), which
+        // the calculation counts as not insulated (ElementValue::countsAsInsulated()). So it opens the
+        // same follow-up questions as Geen and Onbekend. The wall has no such level.
         $floorInsulationUnknown = Element::findByShort('floor-insulation')->values()->where('calculate_value', 1)->first();
         $floorInsulationNone = Element::findByShort('floor-insulation')->values()->where('calculate_value', 2)->first();
+        $floorInsulationPoor = Element::findByShort('floor-insulation')->values()->where('calculate_value', 3)->first();
 
         $roofInsulationUnknown = Element::findByShort('roof-insulation')->values()->where('calculate_value', 1)->first();
         $roofInsulationNone = Element::findByShort('roof-insulation')->values()->where('calculate_value', 2)->first();
+        $roofInsulationPoor = Element::findByShort('roof-insulation')->values()->where('calculate_value', 3)->first();
+
+        // Before deploy:upgrade has extended the scales, calculate value 3 is still Matige isolatie,
+        // and its follow-up questions would open for an insulated floor or roof.
+        foreach ([$floorInsulationPoor, $roofInsulationPoor] as $poor) {
+            if ($poor?->getTranslation('value', 'nl') !== 'Slechte isolatie') {
+                throw new \RuntimeException('The insulation scales are not extended yet: run deploy:upgrade before this seeder.');
+            }
+        }
         $pitchedRoof = RoofType::findByShort('pitched');
         $flatRoof = RoofType::findByShort('flat');
 
@@ -356,8 +369,32 @@ class SubSteppablesTableSeeder extends Seeder
                 ],
             ],
             'living-requirements' => [
-                'Hoelang blijven wonen' => [
+                // Only shown when SmartTwin drives the technical part of the scan. It leads the step
+                // because it leads the sub nav in that mode; the four below shifted up one order to
+                // make room. Sub step completion keys on sub_step_id, not order, so re-seeding this
+                // does not disturb residents halfway through the scan.
+                'Mijn vragen' => [
                     'order' => 0,
+                    'conditions' => [
+                        [
+                            [
+                                'column' => 'fn',
+                                'operator' => 'SmartTwinEnabled',
+                                'value' => true,
+                            ],
+                        ],
+                    ],
+                    'sub_step_template_id' => $templateDefault->id,
+                    'morphs' => [
+                        [
+                            'morph' => ToolQuestion::findByShort('my-questions'),
+                            'tool_question_type_id' => $textareaType->id,
+                            'size' => 'w-full',
+                        ],
+                    ],
+                ],
+                'Hoelang blijven wonen' => [
+                    'order' => 1,
                     'sub_step_template_id' => $templateDefault->id,
                     'morphs' => [
                         [
@@ -368,7 +405,7 @@ class SubSteppablesTableSeeder extends Seeder
                     ],
                 ],
                 'Welke zaken vindt u belangrijk?' => [
-                    'order' => 1,
+                    'order' => 2,
                     'sub_step_template_id' => $templateDefault->id,
                     'morphs' => [
                         [
@@ -379,12 +416,12 @@ class SubSteppablesTableSeeder extends Seeder
                     ],
                 ],
                 'Welke zaken vervangen' => [
-                    'order' => 2,
+                    'order' => 3,
                     // note: dit is een custom vraag, zie CustomChanges
                     'sub_step_template_id' => $templateCustomChanges->id,
                 ],
                 'Samenvatting woonwensen' => [
-                    'order' => 3,
+                    'order' => 4,
                     'sub_step_template_id' => $templateSummary->id,
                     'morphs' => [
                         [
@@ -4065,6 +4102,13 @@ class SubSteppablesTableSeeder extends Seeder
                                         'value' => $floorInsulationUnknown->id,
                                     ],
                                 ],
+                                [
+                                    [
+                                        'column' => 'current-floor-insulation',
+                                        'operator' => Clause::EQ,
+                                        'value' => $floorInsulationPoor->id,
+                                    ],
+                                ],
                             ],
                             'tool_question_type_id' => $dropdownType->id,
                         ],
@@ -4084,6 +4128,13 @@ class SubSteppablesTableSeeder extends Seeder
                                         'column' => 'current-floor-insulation',
                                         'operator' => Clause::EQ,
                                         'value' => $floorInsulationUnknown->id,
+                                    ],
+                                ],
+                                [
+                                    [
+                                        'column' => 'current-floor-insulation',
+                                        'operator' => Clause::EQ,
+                                        'value' => $floorInsulationPoor->id,
                                     ],
                                 ],
                             ],
@@ -4107,6 +4158,13 @@ class SubSteppablesTableSeeder extends Seeder
                                         'value' => $floorInsulationUnknown->id,
                                     ],
                                 ],
+                                [
+                                    [
+                                        'column' => 'current-floor-insulation',
+                                        'operator' => Clause::EQ,
+                                        'value' => $floorInsulationPoor->id,
+                                    ],
+                                ],
                             ],
                             'tool_question_type_id' => $dropdownType->id,
                         ],
@@ -4126,6 +4184,13 @@ class SubSteppablesTableSeeder extends Seeder
                                         'column' => 'current-floor-insulation',
                                         'operator' => Clause::EQ,
                                         'value' => $floorInsulationUnknown->id,
+                                    ],
+                                ],
+                                [
+                                    [
+                                        'column' => 'current-floor-insulation',
+                                        'operator' => Clause::EQ,
+                                        'value' => $floorInsulationPoor->id,
                                     ],
                                 ],
                             ],
@@ -4149,6 +4214,13 @@ class SubSteppablesTableSeeder extends Seeder
                                         'value' => $floorInsulationUnknown->id,
                                     ],
                                 ],
+                                [
+                                    [
+                                        'column' => 'current-floor-insulation',
+                                        'operator' => Clause::EQ,
+                                        'value' => $floorInsulationPoor->id,
+                                    ],
+                                ],
                             ],
                             'tool_question_type_id' => $textType->id,
                         ],
@@ -4168,6 +4240,13 @@ class SubSteppablesTableSeeder extends Seeder
                                         'column' => 'current-floor-insulation',
                                         'operator' => Clause::EQ,
                                         'value' => $floorInsulationUnknown->id,
+                                    ],
+                                ],
+                                [
+                                    [
+                                        'column' => 'current-floor-insulation',
+                                        'operator' => Clause::EQ,
+                                        'value' => $floorInsulationPoor->id,
                                     ],
                                 ],
                             ],
@@ -4190,6 +4269,13 @@ class SubSteppablesTableSeeder extends Seeder
                                         'value' => $floorInsulationUnknown->id,
                                     ],
                                 ],
+                                [
+                                    [
+                                        'column' => 'current-floor-insulation',
+                                        'operator' => Clause::EQ,
+                                        'value' => $floorInsulationPoor->id,
+                                    ],
+                                ],
                             ],
                         ],
                         [
@@ -4208,6 +4294,13 @@ class SubSteppablesTableSeeder extends Seeder
                                         'column' => 'current-floor-insulation',
                                         'operator' => Clause::EQ,
                                         'value' => $floorInsulationUnknown->id,
+                                    ],
+                                ],
+                                [
+                                    [
+                                        'column' => 'current-floor-insulation',
+                                        'operator' => Clause::EQ,
+                                        'value' => $floorInsulationPoor->id,
                                     ],
                                 ],
                             ],
@@ -4230,6 +4323,13 @@ class SubSteppablesTableSeeder extends Seeder
                                         'value' => $floorInsulationUnknown->id,
                                     ],
                                 ],
+                                [
+                                    [
+                                        'column' => 'current-floor-insulation',
+                                        'operator' => Clause::EQ,
+                                        'value' => $floorInsulationPoor->id,
+                                    ],
+                                ],
                             ],
                         ],
                         [
@@ -4248,6 +4348,13 @@ class SubSteppablesTableSeeder extends Seeder
                                         'column' => 'current-floor-insulation',
                                         'operator' => Clause::EQ,
                                         'value' => $floorInsulationUnknown->id,
+                                    ],
+                                ],
+                                [
+                                    [
+                                        'column' => 'current-floor-insulation',
+                                        'operator' => Clause::EQ,
+                                        'value' => $floorInsulationPoor->id,
                                     ],
                                 ],
                             ],
@@ -4612,6 +4719,18 @@ class SubSteppablesTableSeeder extends Seeder
                                         'value' => $roofInsulationUnknown->id,
                                     ],
                                 ],
+                                [
+                                    [
+                                        'column' => 'current-roof-types',
+                                        'operator' => Clause::CONTAINS,
+                                        'value' => $pitchedRoof->id,
+                                    ],
+                                    [
+                                        'column' => 'is-pitched-roof-insulated',
+                                        'operator' => Clause::EQ,
+                                        'value' => $roofInsulationPoor->id,
+                                    ],
+                                ],
                             ],
                             'tool_question_type_id' => $dropdownType->id,
                         ],
@@ -4641,6 +4760,18 @@ class SubSteppablesTableSeeder extends Seeder
                                         'column' => 'is-pitched-roof-insulated',
                                         'operator' => Clause::EQ,
                                         'value' => $roofInsulationUnknown->id,
+                                    ],
+                                ],
+                                [
+                                    [
+                                        'column' => 'current-roof-types',
+                                        'operator' => Clause::CONTAINS,
+                                        'value' => $pitchedRoof->id,
+                                    ],
+                                    [
+                                        'column' => 'is-pitched-roof-insulated',
+                                        'operator' => Clause::EQ,
+                                        'value' => $roofInsulationPoor->id,
                                     ],
                                 ],
                             ],
@@ -4674,6 +4805,18 @@ class SubSteppablesTableSeeder extends Seeder
                                         'value' => $roofInsulationUnknown->id,
                                     ],
                                 ],
+                                [
+                                    [
+                                        'column' => 'current-roof-types',
+                                        'operator' => Clause::CONTAINS,
+                                        'value' => $pitchedRoof->id,
+                                    ],
+                                    [
+                                        'column' => 'is-pitched-roof-insulated',
+                                        'operator' => Clause::EQ,
+                                        'value' => $roofInsulationPoor->id,
+                                    ],
+                                ],
                             ],
                         ],
                         [
@@ -4702,6 +4845,18 @@ class SubSteppablesTableSeeder extends Seeder
                                         'column' => 'is-pitched-roof-insulated',
                                         'operator' => Clause::EQ,
                                         'value' => $roofInsulationUnknown->id,
+                                    ],
+                                ],
+                                [
+                                    [
+                                        'column' => 'current-roof-types',
+                                        'operator' => Clause::CONTAINS,
+                                        'value' => $pitchedRoof->id,
+                                    ],
+                                    [
+                                        'column' => 'is-pitched-roof-insulated',
+                                        'operator' => Clause::EQ,
+                                        'value' => $roofInsulationPoor->id,
                                     ],
                                 ],
                             ],
@@ -4734,6 +4889,18 @@ class SubSteppablesTableSeeder extends Seeder
                                         'value' => $roofInsulationUnknown->id,
                                     ],
                                 ],
+                                [
+                                    [
+                                        'column' => 'current-roof-types',
+                                        'operator' => Clause::CONTAINS,
+                                        'value' => $pitchedRoof->id,
+                                    ],
+                                    [
+                                        'column' => 'is-pitched-roof-insulated',
+                                        'operator' => Clause::EQ,
+                                        'value' => $roofInsulationPoor->id,
+                                    ],
+                                ],
                             ],
                         ],
                         [
@@ -4764,6 +4931,18 @@ class SubSteppablesTableSeeder extends Seeder
                                         'value' => $roofInsulationUnknown->id,
                                     ],
                                 ],
+                                [
+                                    [
+                                        'column' => 'current-roof-types',
+                                        'operator' => Clause::CONTAINS,
+                                        'value' => $pitchedRoof->id,
+                                    ],
+                                    [
+                                        'column' => 'is-pitched-roof-insulated',
+                                        'operator' => Clause::EQ,
+                                        'value' => $roofInsulationPoor->id,
+                                    ],
+                                ],
                             ],
                         ],
                         [
@@ -4792,6 +4971,18 @@ class SubSteppablesTableSeeder extends Seeder
                                         'column' => 'is-pitched-roof-insulated',
                                         'operator' => Clause::EQ,
                                         'value' => $roofInsulationUnknown->id,
+                                    ],
+                                ],
+                                [
+                                    [
+                                        'column' => 'current-roof-types',
+                                        'operator' => Clause::CONTAINS,
+                                        'value' => $pitchedRoof->id,
+                                    ],
+                                    [
+                                        'column' => 'is-pitched-roof-insulated',
+                                        'operator' => Clause::EQ,
+                                        'value' => $roofInsulationPoor->id,
                                     ],
                                 ],
                             ],
@@ -5034,6 +5225,18 @@ class SubSteppablesTableSeeder extends Seeder
                                         'value' => $roofInsulationUnknown->id,
                                     ],
                                 ],
+                                [
+                                    [
+                                        'column' => 'current-roof-types',
+                                        'operator' => Clause::CONTAINS,
+                                        'value' => $flatRoof->id,
+                                    ],
+                                    [
+                                        'column' => 'is-pitched-roof-insulated',
+                                        'operator' => Clause::EQ,
+                                        'value' => $roofInsulationPoor->id,
+                                    ],
+                                ],
                             ],
                             'tool_question_type_id' => $dropdownType->id,
                         ],
@@ -5063,6 +5266,18 @@ class SubSteppablesTableSeeder extends Seeder
                                         'column' => 'is-pitched-roof-insulated',
                                         'operator' => Clause::EQ,
                                         'value' => $roofInsulationUnknown->id,
+                                    ],
+                                ],
+                                [
+                                    [
+                                        'column' => 'current-roof-types',
+                                        'operator' => Clause::CONTAINS,
+                                        'value' => $flatRoof->id,
+                                    ],
+                                    [
+                                        'column' => 'is-pitched-roof-insulated',
+                                        'operator' => Clause::EQ,
+                                        'value' => $roofInsulationPoor->id,
                                     ],
                                 ],
                             ],
@@ -5096,6 +5311,18 @@ class SubSteppablesTableSeeder extends Seeder
                                         'value' => $roofInsulationUnknown->id,
                                     ],
                                 ],
+                                [
+                                    [
+                                        'column' => 'current-roof-types',
+                                        'operator' => Clause::CONTAINS,
+                                        'value' => $flatRoof->id,
+                                    ],
+                                    [
+                                        'column' => 'is-pitched-roof-insulated',
+                                        'operator' => Clause::EQ,
+                                        'value' => $roofInsulationPoor->id,
+                                    ],
+                                ],
                             ],
                         ],
                         [
@@ -5124,6 +5351,18 @@ class SubSteppablesTableSeeder extends Seeder
                                         'column' => 'is-pitched-roof-insulated',
                                         'operator' => Clause::EQ,
                                         'value' => $roofInsulationUnknown->id,
+                                    ],
+                                ],
+                                [
+                                    [
+                                        'column' => 'current-roof-types',
+                                        'operator' => Clause::CONTAINS,
+                                        'value' => $flatRoof->id,
+                                    ],
+                                    [
+                                        'column' => 'is-pitched-roof-insulated',
+                                        'operator' => Clause::EQ,
+                                        'value' => $roofInsulationPoor->id,
                                     ],
                                 ],
                             ],
@@ -5156,6 +5395,18 @@ class SubSteppablesTableSeeder extends Seeder
                                         'value' => $roofInsulationUnknown->id,
                                     ],
                                 ],
+                                [
+                                    [
+                                        'column' => 'current-roof-types',
+                                        'operator' => Clause::CONTAINS,
+                                        'value' => $flatRoof->id,
+                                    ],
+                                    [
+                                        'column' => 'is-pitched-roof-insulated',
+                                        'operator' => Clause::EQ,
+                                        'value' => $roofInsulationPoor->id,
+                                    ],
+                                ],
                             ],
                         ],
                         [
@@ -5186,6 +5437,18 @@ class SubSteppablesTableSeeder extends Seeder
                                         'value' => $roofInsulationUnknown->id,
                                     ],
                                 ],
+                                [
+                                    [
+                                        'column' => 'current-roof-types',
+                                        'operator' => Clause::CONTAINS,
+                                        'value' => $flatRoof->id,
+                                    ],
+                                    [
+                                        'column' => 'is-pitched-roof-insulated',
+                                        'operator' => Clause::EQ,
+                                        'value' => $roofInsulationPoor->id,
+                                    ],
+                                ],
                             ],
                         ],
                         [
@@ -5214,6 +5477,18 @@ class SubSteppablesTableSeeder extends Seeder
                                         'column' => 'is-pitched-roof-insulated',
                                         'operator' => Clause::EQ,
                                         'value' => $roofInsulationUnknown->id,
+                                    ],
+                                ],
+                                [
+                                    [
+                                        'column' => 'current-roof-types',
+                                        'operator' => Clause::CONTAINS,
+                                        'value' => $flatRoof->id,
+                                    ],
+                                    [
+                                        'column' => 'is-pitched-roof-insulated',
+                                        'operator' => Clause::EQ,
+                                        'value' => $roofInsulationPoor->id,
                                     ],
                                 ],
                             ],

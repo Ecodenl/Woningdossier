@@ -7,9 +7,20 @@
                 :nextUrl="route('cooperation.frontend.tool.simple-scan.my-plan.index', compact('scan'))"
         />
         @include('cooperation.frontend.shared.parts.loader', ['label' => __('cooperation/frontend/tool.my-plan.loading')])
+    @elseif($smartTwinImporting)
+        {{-- Halfway an import the plan is half there; this waits for it and loads the woonplan. --}}
+        <livewire:cooperation.frontend.tool.simple-scan.my-plan.woonplan-freshness :building="$building"
+                                                                                  :scan="$scan"
+                                                                                  :plan-shown="false"/>
+        @include('cooperation.frontend.shared.parts.loader', ['label' => __('cooperation/frontend/tool.my-plan.smarttwin-import.loading')])
     @else
         <div class="w-full">
             @include('cooperation.frontend.tool.simple-scan.my-plan.parts.smarttwin-error')
+            {{-- Says when a new advice of SmartTwin is on its way, and reloads once it is in. --}}
+            @if($smartTwinFillsWoonplan)
+                <livewire:cooperation.frontend.tool.simple-scan.my-plan.woonplan-freshness :building="$building"
+                                                                                          :scan="$scan"/>
+            @endif
             @php
                 $langShort = $building->hasAnsweredExpertQuestion() ? 'expert' : 'quick-scan';
                 $link = route('cooperation.my-account.messages.edit', compact('cooperation'));

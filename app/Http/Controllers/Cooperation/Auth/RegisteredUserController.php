@@ -6,7 +6,6 @@ use App\Models\Building;
 use Illuminate\Http\JsonResponse;
 use App\Events\Registered;
 use App\Events\UserAllowedAccessToHisBuilding;
-use App\Events\UserAssociatedWithOtherCooperation;
 use App\Helpers\Models\CooperationSettingHelper;
 use App\Models\Account;
 use App\Models\Cooperation;
@@ -48,12 +47,11 @@ class RegisteredUserController extends \Laravel\Fortify\Http\Controllers\Registe
         $user = $account->user();
         $building = $user->building;
 
+        // Either a new account, or a member of this cooperation who only adds a building: an account of
+        // another cooperation is refused by CreateNewUser.
         if ($account->wasRecentlyCreated) {
             $account->sendEmailVerificationNotification();
             event(new Registered($user->cooperation, $user));
-        } elseif ($user->wasRecentlyCreated) {
-            // We don't want to dispatch this if only a building was made
-            UserAssociatedWithOtherCooperation::dispatch($user->cooperation, $user);
         }
 
         // At this point, a user can't register without accepting the privacy terms. If he just added a building,

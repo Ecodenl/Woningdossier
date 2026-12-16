@@ -10,8 +10,9 @@
         $supportsLvBag = $cooperationToCheck->getCountry()->supportsApi(\App\Enums\ApiImplementation::LV_BAG);
     @endphp
     <div x-data="{duplicateData: []}">
+        {{-- A warning, not an error: a second dossier on an existing address is allowed. --}}
         @component('cooperation.layouts.components.alert', [
-            'color' => 'blue-900',
+            'type' => 'warning',
             'dismissible' => false,
             'display' => false,
             'attr' => 'style="display: none;" x-on:duplicates-checked.window="$el.style.display = $event.detail.showDuplicateError ? \'\' : \'none\'; ' . ($supportsLvBag ? '"' : 'duplicateData = $event.detail.addresses || [];"'),
@@ -48,7 +49,7 @@
                     'label' => __('users.column-translations.first_name'),
                     'class' => 'w-full -mt-5 lg:w-1/2 lg:pr-3',
                     'inputName' => 'users.first_name',
-                    'attr' => 'x-show="! alreadyMember && ! noBuilding"',
+                    'attr' => 'x-show="! alreadyMember && ! noBuilding && ! emailExists"',
                 ])
                 <input class="form-input" type="text" name="users[first_name]" value="{{ old('users.first_name') }}">
             @endcomponent
@@ -57,7 +58,7 @@
                 'label' => __('users.column-translations.last_name'),
                 'class' => 'w-full -mt-5 lg:w-1/2 lg:pl-3',
                 'inputName' => 'users.last_name',
-                'attr' => 'x-show="! alreadyMember && ! noBuilding"',
+                'attr' => 'x-show="! alreadyMember && ! noBuilding && ! emailExists"',
             ])
                 <input class="form-input" type="text" name="users[last_name]" value="{{ old('users.last_name') }}">
             @endcomponent
@@ -73,13 +74,13 @@
                 <p class="text-red w-full text-left mb-2" x-show="showEmailWarning" x-cloak>
                     @lang('auth.register.form.possible-wrong-email')
                 </p>
-                <p class="text-blue-800 w-full text-left mb-2" x-show="alreadyMember" x-cloak>
+                <p class="text-red w-full text-left mb-2" x-show="alreadyMember" x-cloak>
                     @lang('cooperation/admin/users.create.form.already-member')
                 </p>
-                <p class="text-blue-800 w-full text-left mb-2" x-show="noBuilding" x-cloak>
+                <p class="text-red w-full text-left mb-2" x-show="noBuilding" x-cloak>
                     @lang('cooperation/admin/users.create.form.no-building')
                 </p>
-                <p class="text-blue-800 w-full text-left mb-2" x-show="emailExists" x-cloak>
+                <p class="text-red w-full text-left mb-2" x-show="emailExists" x-cloak>
                     @lang('cooperation/admin/users.create.form.e-mail-exists')
                 </p>
             @endcomponent
@@ -88,10 +89,16 @@
                     'label' => __('users.column-translations.phone_number'),
                     'class' => 'w-full -mt-5 lg:w-1/2 lg:pl-3',
                     'inputName' => 'users.phone_number',
-                    'attr' => 'x-show="! alreadyMember && ! noBuilding"',
+                    'attr' => 'x-show="! alreadyMember && ! noBuilding && ! emailExists"',
                 ])
                 <input class="form-input" type="text" name="users[phone_number]" value="{{ old('users.phone_number') }}">
             @endcomponent
+
+            @if(\App\Services\SmartTwin\RegistrationQuestions::askedFor($cooperationToCheck))
+                @include('cooperation.layouts.registration-questions', [
+                    'attr' => 'x-show="! alreadyMember && ! noBuilding && ! emailExists"',
+                ])
+            @endif
 
             @component('cooperation.frontend.layouts.components.form-group', [
                 'class' => 'w-full -mt-5 lg:w-1/2 lg:pr-3',
@@ -99,7 +106,7 @@
                 'id' => 'role-select',
                 'inputName' => "roles",
                 'withInputSource' => false,
-                'attr' => 'x-show="! alreadyMember && ! noBuilding"',
+                'attr' => 'x-show="! alreadyMember && ! noBuilding && ! emailExists"',
             ])
                 @component('cooperation.frontend.layouts.components.alpine-select', ['withSearch' => true])
                     <select multiple id="role-select" class="form-input hidden" name="roles[]"
@@ -124,7 +131,7 @@
                 'id' => 'associated-coaches',
                 'inputName' => "coach_id",
                 'withInputSource' => false,
-                'attr' => 'x-show="! alreadyMember && ! noBuilding"',
+                'attr' => 'x-show="! alreadyMember && ! noBuilding && ! emailExists"',
             ])
                 @component('cooperation.frontend.layouts.components.alpine-select', ['withSearch' => true])
                     <select id="associated-coaches" class="form-input hidden" name="coach_id">
@@ -143,7 +150,7 @@
             {{-- TODO: Contact ID? --}}
 
             {{-- Scan availability & small measures --}}
-            <div class="w-full flex flex-wrap" x-show="! alreadyMember && ! noBuilding">
+            <div class="w-full flex flex-wrap" x-show="! alreadyMember && ! noBuilding && ! emailExists">
                 {{-- Scan type select --}}
                 @component('cooperation.frontend.layouts.components.form-group', [
                     'withInputSource' => false,
@@ -207,11 +214,11 @@
                 </div>
             </div>
 
-            <h3 class="w-full heading-4 my-4" x-show="! alreadyMember && ! noBuilding">
+            <h3 class="w-full heading-4 my-4" x-show="! alreadyMember && ! noBuilding && ! emailExists">
                 @lang('cooperation/admin/buildings.edit.address-info-title')
             </h3>
 
-            <div class="w-full" x-show="! alreadyMember && ! noBuilding">
+            <div class="w-full" x-show="! alreadyMember && ! noBuilding && ! emailExists">
                 @include('cooperation.layouts.address', [
                     'withLabels' => true,
                     'checks' => [
@@ -221,10 +228,10 @@
                 ])
             </div>
 
-            <div class="w-full mt-5" x-show="! alreadyMember && ! noBuilding">
+            <div class="w-full mt-5" x-show="! alreadyMember && ! noBuilding && ! emailExists">
                 <button class="btn btn-green flex justify-center items-center w-full" type="submit"
                         x-on:click="setTimeout(() => {submitted = true;});"
-                        x-bind:disabled="submitted || alreadyMember || noBuilding">
+                        x-bind:disabled="submitted || alreadyMember || noBuilding || emailExists">
                     @lang('cooperation/admin/users.create.form.submit')
                     <i class="w-3 h-3 icon-plus-purple ml-1"></i>
                 </button>

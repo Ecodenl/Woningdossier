@@ -81,8 +81,8 @@ class HeatPumpHelper extends ToolHelper
                 );
 
                 if ($newType instanceof ServiceValue) {
-                    $short = array_flip(static::MEASURE_SERVICE_LINK)[$newType->calculate_value];
-                    $heatPumpToCalculate = $short;
+                    // Only the original types have a measure; the ones SmartTwin added get no calculated advice.
+                    $heatPumpToCalculate = array_flip(static::MEASURE_SERVICE_LINK)[$newType->calculate_value] ?? null;
                 }
             } else {
                 // User has not yet finished the expert step. Let's check if they are interested, else fall back

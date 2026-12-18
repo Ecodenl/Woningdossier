@@ -38,6 +38,9 @@ class RunDeploy extends Command
             [SeedCommand::class, ['--class' => 'SubSteppablesTableSeeder', '--force' => true]],
             [SeedCommand::class, ['--class' => 'MeasureApplicationsTableSeeder', '--force' => true]],
             [SeedCommand::class, ['--class' => 'InputSourcesTableSeeder', '--force' => true]],
+            // New file types, such as the ones SmartTwin stores its responses under, only reach an
+            // existing database this way. Needs the "report" category, which every database has.
+            [SeedCommand::class, ['--class' => 'FileTypesTableSeeder', '--force' => true]],
         ];
 
         foreach ($commands as [$command, $arguments]) {

@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\FileType;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -111,6 +112,10 @@ class FileTypesTableSeeder extends Seeder
                     'file_type_category_id' => $fileTypeCategory->id,
                     'content_type' => $fileType['content_type'],
                 ]);
+
+            // findByShort also caches a miss. Without this, a lookup made before the type existed
+            // keeps returning null until the cache expires.
+            FileType::clearShortCache($fileType['short']);
         }
     }
 }

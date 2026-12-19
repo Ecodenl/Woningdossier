@@ -21,11 +21,16 @@ class ToolHelper
     
     public static function getModelByCustomValue($query, string $toolQuestion, $answer)
     {
-        return $query->where(
-            'calculate_value',
-            ToolQuestion::findByShort($toolQuestion)->toolQuestionCustomValues()
-                ->whereShort($answer)->first()->extra['calculate_value'] ?? null
-        )->first();
+        $calculateValue = ToolQuestion::findByShort($toolQuestion)->toolQuestionCustomValues()
+            ->whereShort($answer)->first()->extra['calculate_value'] ?? null;
+
+        // No calculate value (no answer, or an option the calculations don't know, like the heat pumps
+        // SmartTwin added) matches nothing. A where on null would find the models without one instead.
+        if (is_null($calculateValue)) {
+            return null;
+        }
+
+        return $query->where('calculate_value', $calculateValue)->first();
     }
 
     public static function getCustomValueByModel($query, string $toolQuestion, $answer)

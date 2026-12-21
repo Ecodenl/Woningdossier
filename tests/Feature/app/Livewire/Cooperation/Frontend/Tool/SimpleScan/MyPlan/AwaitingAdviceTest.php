@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\app\Livewire\Cooperation\Frontend\Tool\SimpleScan\MyPlan;
 
+use App\Enums\SmartTwin\EventType;
 use App\Helpers\HoomdossierSession;
 use App\Helpers\RoleHelper;
 use App\Livewire\Cooperation\Frontend\Tool\SimpleScan\MyPlan\AwaitingAdvice;
@@ -15,6 +16,7 @@ use App\Models\Scan;
 use App\Models\Step;
 use App\Models\User;
 use App\Models\UserActionPlanAdvice;
+use App\Services\SmartTwin\AdviceImportStatus;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
@@ -54,6 +56,33 @@ final class AwaitingAdviceTest extends TestCase
             InputSource::resident(),
             Role::findByName(RoleHelper::ROLE_RESIDENT),
         );
+
+        // The resident did the check: that is what brought them here.
+        $this->receiveCallback(EventType::RESIDENT_SCAN_FINISHED);
+    }
+
+    private function receiveCallback(EventType $eventType): void
+    {
+        $this->building->setSmartTwinCallback($eventType, [
+            'EventType' => $eventType->value,
+            'DossierId' => '100261',
+        ]);
+        // Quietly: the observer would fetch the results right away.
+        $this->building->saveQuietly();
+    }
+
+    private function fetchCallback(EventType $eventType): void
+    {
+        $this->building->finishSmartTwinCallback($eventType);
+        $this->building->saveQuietly();
+    }
+
+    private function woonplanUrl(): string
+    {
+        return route('cooperation.frontend.tool.simple-scan.my-plan.index', [
+            'cooperation' => $this->cooperation,
+            'scan'        => Scan::quick(),
+        ]);
     }
 
     private function giveAdvice(): void
@@ -132,9 +161,42 @@ final class AwaitingAdviceTest extends TestCase
         $this->giveAdvice();
 
         $component->call('checkForAdvice')
-            ->assertRedirect(route('cooperation.frontend.tool.simple-scan.my-plan.index', [
-                'cooperation' => $this->cooperation,
-                'scan'        => Scan::quick(),
-            ]));
+            ->assertRedirect($this->woonplanUrl());
+    }
+
+    public function test_it_keeps_waiting_while_the_advice_is_being_imported(): void
+    {
+        $component = Livewire::test(AwaitingAdvice::class, ['building' => $this->building, 'scan' => Scan::quick()]);
+
+        // The callback is cleared before the import starts; only the import says the advice is coming.
+        app(AdviceImportStatus::class)->start($this->building, EventType::RESIDENT_SCAN_FINISHED);
+        $this->fetchCallback(EventType::RESIDENT_SCAN_FINISHED);
+
+        $component->call('checkForAdvice')
+            ->assertNoRedirect();
+    }
+
+    public function test_it_stops_waiting_once_an_import_left_no_plan(): void
+    {
+        $component = Livewire::test(AwaitingAdvice::class, ['building' => $this->building, 'scan' => Scan::quick()]);
+
+        // Fetched and imported, but nothing came of it: an import that failed, or advised nothing.
+        $this->fetchCallback(EventType::RESIDENT_SCAN_FINISHED);
+
+        // The woonplan invites the resident to do the check again, rather than this waiting for good.
+        $component->call('checkForAdvice')
+            ->assertRedirect($this->woonplanUrl());
+    }
+
+    public function test_the_check_of_the_coach_is_not_the_one_the_resident_waits_for(): void
+    {
+        $component = Livewire::test(AwaitingAdvice::class, ['building' => $this->building, 'scan' => Scan::quick()]);
+
+        $this->receiveCallback(EventType::COACH_SCAN_FINISHED);
+        $this->fetchCallback(EventType::RESIDENT_SCAN_FINISHED);
+
+        // The woonplan would show the invitation, not this: it only waits for the own flow.
+        $component->call('checkForAdvice')
+            ->assertRedirect($this->woonplanUrl());
     }
 }

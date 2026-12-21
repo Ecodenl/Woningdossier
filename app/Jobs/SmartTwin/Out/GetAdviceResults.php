@@ -5,6 +5,7 @@ namespace App\Jobs\SmartTwin\Out;
 use App\Enums\SmartTwin\EventType;
 use App\Helpers\Hoomdossier;
 use App\Models\Building;
+use App\Services\SmartTwin\AdviceImportStatus;
 use App\Services\SmartTwin\AdviceResultStorage;
 use App\Services\SmartTwin\Api\SmartTwinApi;
 use App\Services\SmartTwin\MappingReportStorage;
@@ -37,6 +38,7 @@ class GetAdviceResults implements ShouldQueue, ShouldBeUnique
         SmartTwinService $service,
         AdviceResultStorage $storage,
         MappingReportStorage $reportStorage,
+        AdviceImportStatus $importStatus,
     ): void
     {
         $dossierId = $this->callbackData['DossierId'] ?? null;
@@ -83,10 +85,23 @@ class GetAdviceResults implements ShouldQueue, ShouldBeUnique
         // so it is cleared here rather than after the mapping. A failed mapping is a separate
         // problem with a separate remedy — replay it from the stored response on the super admin
         // page — and must not make the cron pull the same results from SmartTwin all over again.
-        $building->finishSmartTwinCallback($eventType);
-        $building->save();
+        //
+        // The import is marked first, so that someone waiting for the advice (AwaitingAdvice) never
+        // sees a moment where neither the callback nor the import says it is on its way: they would
+        // be sent back to the invitation to do the check. processResults() marks it too; this only
+        // covers the step before it.
+        $importStatus->start($building, $eventType);
 
-        $reportStorage->store($service->processResults($building, $results, $eventType, $dossierId));
+        try {
+            $building->finishSmartTwinCallback($eventType);
+            $building->save();
+
+            $report = $service->processResults($building, $results, $eventType, $dossierId);
+        } finally {
+            $importStatus->finish($building, $eventType);
+        }
+
+        $reportStorage->store($report);
     }
 
     /**

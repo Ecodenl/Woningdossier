@@ -150,10 +150,7 @@ class MyPlanController extends Controller
 
         // Also while the first advice is being imported: its callback is cleared by then, and the
         // resident would otherwise be invited to do the check they just did.
-        $awaitingAdvice = ($eventType instanceof EventType && $building->hasSmartTwinCallback($eventType))
-            || app(AdviceImportStatus::class)->isImporting($building);
-
-        if ($awaitingAdvice) {
+        if (app(AdviceImportStatus::class)->isAwaitingAdvice($building, $eventType)) {
             return view('cooperation.frontend.tool.simple-scan.my-plan.awaiting-advice', [
                 'scan' => $scan,
                 'building' => $building,
@@ -162,6 +159,7 @@ class MyPlanController extends Controller
 
         return view('cooperation.frontend.tool.simple-scan.my-plan.start-check', [
             'scan' => $scan,
+            'building' => $building,
             'canHandOff' => SmartTwinHandOff::isOfferedFor($building),
         ]);
     }

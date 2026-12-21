@@ -9,6 +9,7 @@ use App\Helpers\RoleHelper;
 use App\Jobs\RefreshRegulationsForUserActionPlanAdvice;
 use App\Jobs\SmartTwin\Out\GetBuildingData;
 use App\Livewire\Cooperation\Frontend\Tool\SimpleScan\CustomChanges;
+use App\Livewire\Cooperation\Frontend\Tool\SimpleScan\MyPlan\AwaitingCheck;
 use App\Livewire\Cooperation\Frontend\Tool\SimpleScan\MyPlan\WoonplanFreshness;
 use App\Models\Building;
 use App\Models\Cooperation;
@@ -155,6 +156,17 @@ final class MyPlanControllerTest extends TestCase
             '<button type="submit" class="btn btn-purple">',
             __('cooperation/frontend/tool.my-plan.smarttwin.button'),
         ], false);
+    }
+
+    public function test_the_invitation_watches_for_the_check_done_in_the_smart_twin_tab(): void
+    {
+        $this->enableSmartTwin(true);
+        $this->linkSmartTwinAccount();
+
+        $this->visitWoonplan()
+            ->assertOk()
+            ->assertSee(__('cooperation/frontend/tool.my-plan.start-check.body'), false)
+            ->assertSeeLivewire(AwaitingCheck::class);
     }
 
     public function test_an_empty_woonplan_shows_why_the_hand_off_failed(): void

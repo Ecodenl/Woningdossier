@@ -148,6 +148,23 @@ final class WoonplanFreshnessTest extends TestCase
             ->assertSee($this->woonplanUrl(), false);
     }
 
+    public function test_a_modal_counts_as_open_by_its_state_rather_than_by_being_hidden(): void
+    {
+        $this->import('2026-12-01 10:00:00');
+        $component = $this->woonplan();
+
+        $this->import('2026-12-14 09:30:00');
+
+        // Whether the reload really happens is up to the browser; this holds the notice to asking the
+        // modal's state, and to trying again once the tab is back in view (HD-33). A modal closed in a
+        // tab in the background is not hidden yet, so the old check on its style kept the notice.
+        $component->call('check')
+            ->assertSee('Alpine.$data(modal).opened === true', false)
+            ->assertSee('x-init="reload()"', false)
+            ->assertSeeInOrder(['x-on:visibilitychange.document=', 'reload();'], false)
+            ->assertDontSee('display: none;', false);
+    }
+
     public function test_the_first_advice_in_an_open_woonplan_counts_as_new(): void
     {
         // A woonplan from before SmartTwin: no package yet.

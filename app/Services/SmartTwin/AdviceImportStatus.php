@@ -62,6 +62,19 @@ class AdviceImportStatus
     }
 
     /**
+     * Whether a woonplan without a plan should say the advice is on its way, rather than invite to do
+     * the check: the flow's own callback is open, or an import is writing (its callback is cleared by
+     * then). Only the own flow's callback: someone else's check is not one this person is waiting for.
+     *
+     * The one answer the empty woonplan, and the components that watch it, go on; see MyPlanController.
+     */
+    public function isAwaitingAdvice(Building $building, ?EventType $eventType): bool
+    {
+        return ($eventType instanceof EventType && $building->hasSmartTwinCallback($eventType))
+            || $this->isImporting($building);
+    }
+
+    /**
      * What identifies the woonplan SmartTwin last put in place: when its package was imported. An
      * import that advised nothing leaves the plan, and this, as they were.
      */

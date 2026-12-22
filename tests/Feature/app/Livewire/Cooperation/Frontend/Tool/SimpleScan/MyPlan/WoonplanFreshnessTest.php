@@ -115,7 +115,11 @@ final class WoonplanFreshnessTest extends TestCase
 
         $this->woonplan()
             ->assertSet('processing', true)
-            ->assertSee(__('cooperation/frontend/tool.my-plan.smarttwin-import.processing.title'), false);
+            ->assertSee(__('cooperation/frontend/tool.my-plan.smarttwin-import.processing.title'), false)
+            // The customer's wording (HD-33). It promises a word once it is done, not a reload: with a
+            // modal open, the page asks for a click instead.
+            ->assertSee('Er is een nieuw advies van SmartTwin binnengekomen. We verwerken het in je woonplan en laten het je weten zodra dat klaar is.', false)
+            ->assertDontSee('vanzelf ververst', false);
     }
 
     public function test_it_notices_a_callback_that_comes_in_while_the_page_is_open(): void

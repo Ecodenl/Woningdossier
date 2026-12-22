@@ -146,7 +146,8 @@ return [
             'loading' => 'Het nieuwe advies wordt verwerkt in je woonplan...',
             'processing' => [
                 'title' => 'Je woonplan wordt bijgewerkt',
-                'text' => 'Er is een nieuw advies uit SmartTwin binnengekomen. We verwerken het in je woonplan; zodra dat klaar is, wordt deze pagina vanzelf ververst.',
+                // No promise to reload by itself: with a modal open the page asks for a click instead.
+                'text' => 'Er is een nieuw advies van SmartTwin binnengekomen. We verwerken het in je woonplan en laten het je weten zodra dat klaar is.',
             ],
             'updated' => [
                 'title' => 'Je woonplan is bijgewerkt',

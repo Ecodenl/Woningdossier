@@ -8,6 +8,10 @@
 @section('content')
     @include('cooperation.frontend.tool.simple-scan.my-plan.parts.smarttwin-error')
 
+    {{-- This page stays open behind the SmartTwin tab; this moves it on once the advice comes in. --}}
+    <livewire:cooperation.frontend.tool.simple-scan.my-plan.awaiting-check :building="$building"
+                                                                          :scan="$scan"/>
+
     <div class="w-full flex justify-center">
         <div class="tile tile-white max-w-2xl text-center">
             <h3 class="tile-heading">

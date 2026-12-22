@@ -30,6 +30,18 @@ class RolePolicy
         return $this->userRoleService->forCurrentRole($currentUserRole)->canView($role);
     }
 
+    /**
+     * Whether the authenticated user, in their current role, may assign the given role to a (new or existing) user.
+     *
+     * @param  Role  $role  the role that should be assigned.
+     * @param  User  $user  the authenticated user
+     * @param  Role  $currentUserRole  the current role of the authenticated user.
+     */
+    public function assign(Account $account, Role $role, User $user, Role $currentUserRole): bool
+    {
+        return $this->userRoleService->forCurrentRole($currentUserRole)->canManage($role);
+    }
+
     public function editAny(Account $account, Role $currentUserRole)
     {
         if (in_array($currentUserRole->name, [RoleHelper::ROLE_COACH, RoleHelper::ROLE_RESIDENT])) {

@@ -21,9 +21,9 @@ class UserController extends Controller
     {
         $roles = Role::whereIn('name', ['coach', 'cooperation-admin', 'coordinator'])->get();
 
-        $userData = $request->input('user', []);
-        $buildingData = $request->input('building', []);
-        $accountData = $request->input('account', []);
+        $userData = $this->searchFields($request, 'user', ['first_name', 'last_name', 'role_id']);
+        $buildingData = $this->searchFields($request, 'building', ['postal_code', 'city']);
+        $accountData = $this->searchFields($request, 'account', ['email']);
 
         if (Arr::isWholeArrayEmpty($userData) && Arr::isWholeArrayEmpty($buildingData) && Arr::isWholeArrayEmpty($accountData)) {
             // Searching should at least contain one value to ensure we don't crash the page.
@@ -46,34 +46,34 @@ class UserController extends Controller
             ->whereHas('cooperation')
             ->withWhereHas('building');
 
-        if (! is_null($userData['first_name'])) {
+        if (! is_null($userData['first_name'] ?? null)) {
             $user->where('first_name', 'LIKE', "%{$userData['first_name']}%");
         }
 
-        if (! is_null($userData['last_name'])) {
+        if (! is_null($userData['last_name'] ?? null)) {
             $user->where('last_name', 'LIKE', "%{$userData['last_name']}%");
         }
 
-        if (! is_null($accountData['email'])) {
+        if (! is_null($accountData['email'] ?? null)) {
             $user->whereHas('account', function ($query) use ($accountData) {
                 $query->where('email', $accountData['email']);
             });
         }
 
-        if (! is_null($buildingData['city'])) {
+        if (! is_null($buildingData['city'] ?? null)) {
             $user->whereHas('building', function ($query) use ($buildingData) {
                 $query->where('city', 'LIKE', "%{$buildingData['city']}%");
             });
         }
 
         // where like since the postal code can be typed like: 1234xc 1234XC 1234 xc 1234 XC
-        if (! is_null($buildingData['postal_code'])) {
+        if (! is_null($buildingData['postal_code'] ?? null)) {
             $user->whereHas('building', function ($query) use ($buildingData) {
                 $query->where('postal_code', 'LIKE', "%{$buildingData['postal_code']}%");
             });
         }
 
-        if (! is_null($userData['role_id'])) {
+        if (! is_null($userData['role_id'] ?? null)) {
             $user = $user->role((int) $userData['role_id']);
         }
 
@@ -83,5 +83,31 @@ class UserController extends Controller
             'cooperation.admin.super-admin.users.index',
             compact('users', 'userData', 'buildingData', 'accountData', 'roles')
         );
+    }
+
+    /**
+     * Get the known search fields of one group from the query string. A hand-made or shortened URL may leave
+     * fields out, or send a group or field as something else than a plain value, so only the fields that are
+     * present are returned, and only as a string or null.
+     *
+     * @param  array<int, string>  $fields
+     * @return array<string, string|null>
+     */
+    private function searchFields(Request $request, string $group, array $fields): array
+    {
+        $input = $request->input($group, []);
+        if (! is_array($input)) {
+            return [];
+        }
+
+        $data = [];
+        foreach ($fields as $field) {
+            if (array_key_exists($field, $input)) {
+                $value = $input[$field];
+                $data[$field] = is_scalar($value) && $value !== '' ? (string) $value : null;
+            }
+        }
+
+        return $data;
     }
 }

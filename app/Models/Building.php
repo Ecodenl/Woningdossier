@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Scope;
+use App\Enums\SmartTwin\EventType;
 use App\Observers\BuildingObserver;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -39,6 +40,7 @@ use Plank\Mediable\MediableInterface;
  * @property int $primary
  * @property string $bag_addressid
  * @property string|null $bag_woonplaats_id
+ * @property array<array-key, mixed>|null $smarttwin_callback
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
  * @property \Illuminate\Support\Carbon|null $deleted_at
@@ -79,12 +81,14 @@ use Plank\Mediable\MediableInterface;
  * @property-read int|null $question_answers_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\BuildingRoofType> $roofTypes
  * @property-read int|null $roof_types_count
+ * @property-read \App\Models\SmartTwinPackage|null $smartTwinPackage
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\StepComment> $stepComments
  * @property-read int|null $step_comments_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\ToolQuestionAnswer> $toolQuestionAnswers
  * @property-read int|null $tool_question_answers_count
  * @property-read \App\Models\User|null $user
  * @method static \Plank\Mediable\MediableCollection<int, static> all($columns = ['*'])
+ * @method static Builder<static>|Building containsPendingSmartTwinAdvices()
  * @method static \Database\Factories\BuildingFactory factory($count = null, $state = [])
  * @method static \Plank\Mediable\MediableCollection<int, static> get($columns = ['*'])
  * @method static Builder<static>|Building newModelQuery()
@@ -106,6 +110,7 @@ use Plank\Mediable\MediableInterface;
  * @method static Builder<static>|Building whereOwner($value)
  * @method static Builder<static>|Building wherePostalCode($value)
  * @method static Builder<static>|Building wherePrimary($value)
+ * @method static Builder<static>|Building whereSmarttwinCallback($value)
  * @method static Builder<static>|Building whereStreet($value)
  * @method static Builder<static>|Building whereUpdatedAt($value)
  * @method static Builder<static>|Building whereUserId($value)
@@ -195,7 +200,7 @@ class Building extends Model implements MediableInterface
         $answers = [];
         $where = [];
 
-        if (!$withMaster) {
+        if (! $withMaster) {
             $where = [
                 [
                     'input_source_id',
@@ -207,7 +212,7 @@ class Building extends Model implements MediableInterface
 
         // This means we should get the answer the "traditional way", from another
         // table (not from the tool_question_answers)
-        if (!is_null($toolQuestion->save_in)) {
+        if (! is_null($toolQuestion->save_in)) {
             $saveIn = ToolQuestionHelper::resolveSaveIn($toolQuestion->save_in, $this);
             $table = $saveIn['table'];
             $column = $saveIn['column'];
@@ -234,6 +239,7 @@ class Building extends Model implements MediableInterface
                     ->forInputSource($inputSource)
                     ->forBuilding($this)
                     ->withCustomEvaluation()
+                    ->withHidden()
                     ->getQuestionValues()
                     ->pluck(
                         'name',
@@ -245,7 +251,7 @@ class Building extends Model implements MediableInterface
                 // weird cases like building values.
                 if (is_array($value)) {
                     foreach ($value as $definitiveValue) {
-                        $answer = $questionValues->isNotEmpty() && !is_null($definitiveValue) && isset($questionValues[$definitiveValue])
+                        $answer = $questionValues->isNotEmpty() && ! is_null($definitiveValue) && isset($questionValues[$definitiveValue])
                             ? $questionValues[$definitiveValue]
                             : $definitiveValue;
                         $answers[$inputSource->short][] = [
@@ -254,7 +260,7 @@ class Building extends Model implements MediableInterface
                         ];
                     }
                 } else {
-                    $answer = $questionValues->isNotEmpty() && !is_null($value) && isset($questionValues[$value])
+                    $answer = $questionValues->isNotEmpty() && ! is_null($value) && isset($questionValues[$value])
                         ? $questionValues[$value]
                         : $value;
                     $answers[$inputSource->short][] = [
@@ -293,7 +299,7 @@ class Building extends Model implements MediableInterface
 
     public function getAnswer(InputSource $inputSource, ToolQuestion $toolQuestion): mixed
     {
-        if (!is_null($toolQuestion->for_specific_input_source_id)) {
+        if (! is_null($toolQuestion->for_specific_input_source_id)) {
             // If a tool question has a specific input source, it won't be saved to master.
             // We override to the only allowed input source, because otherwise the answer is _always_ null
             $inputSource = $toolQuestion->forSpecificInputSource;
@@ -303,7 +309,7 @@ class Building extends Model implements MediableInterface
         $where['input_source_id'] = $inputSource->id;
         // This means we should get the answer the "traditional way", from another
         // table (not from the tool_question_answers).
-        if (!is_null($toolQuestion->save_in)) {
+        if (! is_null($toolQuestion->save_in)) {
             $saveIn = ToolQuestionHelper::resolveSaveIn($toolQuestion->save_in, $this);
             $table = $saveIn['table'];
             $column = $saveIn['column'];
@@ -414,24 +420,24 @@ class Building extends Model implements MediableInterface
     {
         if ($inputSource instanceof InputSource) {
             return $this->completedSteps()
-                    ->forInputSource($inputSource)
-                    ->where('step_id', $step->id)->count() > 0;
+                ->forInputSource($inputSource)
+                ->where('step_id', $step->id)->count() > 0;
         }
 
         return $this->completedSteps()
-                ->where('step_id', $step->id)->count() > 0;
+            ->where('step_id', $step->id)->count() > 0;
     }
 
     public function hasNotCompletedScan(Scan $scan, InputSource $inputSource): bool
     {
-        return !$this->hasCompletedScan($scan, $inputSource);
+        return ! $this->hasCompletedScan($scan, $inputSource);
     }
 
     public function hasCompletedScan(Scan $scan, InputSource $inputSource): bool
     {
         $steps = $scan->steps;
         foreach ($steps as $step) {
-            if (!$this->hasCompleted($step, $inputSource)) {
+            if (! $this->hasCompleted($step, $inputSource)) {
                 return false;
             }
         }
@@ -468,7 +474,7 @@ class Building extends Model implements MediableInterface
      */
     public function hasNotCompleted(Step $step, ?InputSource $inputSource = null): bool
     {
-        return !$this->hasCompleted($step, $inputSource);
+        return ! $this->hasCompleted($step, $inputSource);
     }
 
     /**
@@ -488,6 +494,12 @@ class Building extends Model implements MediableInterface
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /** The package the last SmartTwin import put in the action plan. */
+    public function smartTwinPackage(): HasOne
+    {
+        return $this->hasOne(SmartTwinPackage::class);
     }
 
     public function buildingFeatures(): HasOne
@@ -689,6 +701,59 @@ class Building extends Model implements MediableInterface
         return $this->smarttwin_callback ?? [];
     }
 
+    public function getSmartTwinCallback(EventType $eventType): ?array
+    {
+        return $this->getSmartTwinCallbacks()[$eventType->value] ?? null;
+    }
+
+    public function hasSmartTwinCallback(EventType $eventType): bool
+    {
+        return isset($this->getSmartTwinCallbacks()[$eventType->value]);
+    }
+
+    /**
+     * Store (or overwrite) the callback for a flow. Latest-wins per EventType, so the map
+     * holds at most one entry per flow (resident / coach). Mutates only; the caller saves.
+     *
+     * @param  array<string, mixed>  $data
+     */
+    public function setSmartTwinCallback(EventType $eventType, array $data): void
+    {
+        $callbacks = $this->getSmartTwinCallbacks();
+        $callbacks[$eventType->value] = $data;
+        $this->smarttwin_callback = $callbacks;
+    }
+
+    /**
+     * Remove the callback for a flow once its result has been processed. Mutates only; the
+     * caller saves. An empty map collapses to null so containsPendingSmartTwinAdvices() no
+     * longer matches the building.
+     */
+    public function finishSmartTwinCallback(EventType $eventType): void
+    {
+        $callbacks = $this->getSmartTwinCallbacks();
+        unset($callbacks[$eventType->value]);
+        $this->smarttwin_callback = $callbacks ?: null;
+    }
+
+    /**
+     * The callbacks whose EventType is new, or whose payload changed, since the last save.
+     * Used by the observer to dispatch processing only for freshly (re)received results.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function getAddedSmartTwinCallbacks(): array
+    {
+        $original = json_decode($this->getRawOriginal('smarttwin_callback') ?? '[]', true) ?? [];
+        $current  = $this->getSmartTwinCallbacks();
+
+        return array_values(array_filter(
+            $current,
+            fn ($data, $eventType) => ($original[$eventType] ?? null) !== $data,
+            ARRAY_FILTER_USE_BOTH,
+        ));
+    }
+
     public function getFirstIncompleteStep(Scan $scan, InputSource $inputSource): ?Step
     {
         $completedStepIds = $scan
@@ -727,18 +792,18 @@ class Building extends Model implements MediableInterface
             if ($firstIncompleteSubStep instanceof SubStep) {
                 // If we didn't pass, we add the ID as not relevant, so we don't query it a second time.
                 $passes = $evaluator->evaluate($firstIncompleteSubStep->conditions ?? []);
-                if (!$passes) {
+                if (! $passes) {
                     $irrelevantSubSteps[] = $firstIncompleteSubStep->id;
                 }
             } else {
                 // Break the loop if there are no incomplete sub steps left.
                 $passes = true;
             }
-        } while (!$passes);
+        } while (! $passes);
 
         // If no sub step was found, just return to the first available one. This is a fallback, and generally should
         // not happen.
-        if (!$firstIncompleteSubStep instanceof SubStep) {
+        if (! $firstIncompleteSubStep instanceof SubStep) {
             $firstIncompleteSubStep = $step->subSteps()
                 ->orderBy('order')
                 ->first();

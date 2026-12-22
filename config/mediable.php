@@ -36,9 +36,12 @@ return [
     ],
 
     /*
-     * The maximum file size in bytes for a single uploaded file
+     * The maximum file size in bytes for a single uploaded file.
+     *
+     * MEDIA_MAX_SIZE is in kilobytes, which Laravel's "max" validation rule treats as 1024 bytes. Use the same
+     * factor here, otherwise files that pass validation can still be rejected by the uploader.
      */
-    'max_size' => env('MEDIA_MAX_SIZE', 16384) * 1000,
+    'max_size' => env('MEDIA_MAX_SIZE', 16384) * 1024,
 
     /**
      * What to do if a duplicate file is uploaded.

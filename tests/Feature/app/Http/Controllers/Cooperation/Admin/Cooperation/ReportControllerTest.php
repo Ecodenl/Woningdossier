@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Http\Controllers\Cooperation\Admin\Cooperation;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\SmartTwin\EventType;
 use App\Helpers\HoomdossierSession;
 use App\Helpers\RoleHelper;
@@ -19,12 +21,12 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class ReportControllerTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     protected function setUp(): void
     {

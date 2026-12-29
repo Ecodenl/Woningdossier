@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Policies;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Helpers\HoomdossierSession;
 use App\Helpers\MediaHelper;
 use App\Helpers\RoleHelper;
@@ -25,12 +27,12 @@ use Tests\TestCase;
  * tags that are genuinely on the login page. These pin that down, because widening it again is a
  * one-line change that nothing else would notice.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class MediaPolicyTest extends TestCase
 {
     use RefreshDatabase;
 
-    public bool $seed = true;
-    public string $seeder = DatabaseSeeder::class;
 
     private Cooperation $cooperation;
     private Building $building;

@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Console\Commands;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Models\Element;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -11,12 +13,12 @@ use Tests\TestCase;
 /**
  * What each upgrade does is tested with the upgrade; this is about running them together.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class DeployUpgradeTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private const OLD_NAME = 'Matige isolatie (tot 8 cm isolatie)';
 

@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Helpers;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\AdviceSource;
 use App\Helpers\Hoomdossier;
 use App\Models\Building;
@@ -20,12 +22,12 @@ use Tests\TestCase;
  * SmartTwin advised it at least once. Before that the woonplan works as it always did, also in a
  * cooperation that switched SmartTwin on.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class SmartTwinSwitchTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private Cooperation $cooperation;
     private Building $building;

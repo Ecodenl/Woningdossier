@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Http\Controllers\Cooperation\Messages;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Helpers\HoomdossierSession;
 use App\Helpers\RoleHelper;
 use App\Models\Building;
@@ -24,12 +26,12 @@ use Tests\TestCase;
  * Attaching and detaching coaches, and marking a conversation read. Each asks who is asking: the
  * routes sit behind nothing but a login.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class ParticipantControllerTest extends TestCase
 {
     use RefreshDatabase;
 
-    public bool $seed = true;
-    public string $seeder = DatabaseSeeder::class;
 
     private Cooperation $cooperation;
     private User $resident;

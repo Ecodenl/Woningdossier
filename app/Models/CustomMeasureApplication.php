@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use App\Observers\CustomMeasureApplicationObserver;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -54,6 +55,7 @@ use Spatie\Translatable\HasTranslations;
  * @method static Builder<static>|CustomMeasureApplication whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('building_id', 'input_source_id', 'name', 'hash', 'info')]
 #[ObservedBy([CustomMeasureApplicationObserver::class])]
 class CustomMeasureApplication extends Model
 {
@@ -68,9 +70,6 @@ class CustomMeasureApplication extends Model
         'name', 'info',
     ];
 
-    protected $fillable = [
-        'building_id', 'input_source_id', 'name', 'hash', 'info',
-    ];
 
     protected function casts(): array
     {

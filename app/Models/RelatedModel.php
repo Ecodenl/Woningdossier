@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -30,16 +31,11 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|RelatedModel whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('from_model_type', 'from_model_id', 'target_model_type', 'target_model_id')]
 class RelatedModel extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'from_model_type',
-        'from_model_id',
-        'target_model_type',
-        'target_model_id',
-    ];
 
     # Relations
     public function resolvable(): MorphTo

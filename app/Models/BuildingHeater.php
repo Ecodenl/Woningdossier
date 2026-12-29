@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Traits\GetMyValuesTrait;
@@ -41,6 +42,7 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|BuildingHeater whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('building_id', 'input_source_id', 'pv_panel_orientation_id', 'angle')]
 class BuildingHeater extends Model
 {
     use HasFactory;
@@ -49,9 +51,6 @@ class BuildingHeater extends Model
     use GetMyValuesTrait;
     
 
-    protected $fillable = [
-        'building_id', 'input_source_id', 'pv_panel_orientation_id', 'angle',
-    ];
 
     public function building(): BelongsTo
     {

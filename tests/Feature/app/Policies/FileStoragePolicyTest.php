@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Policies;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\SmartTwin\EventType;
 use App\Helpers\HoomdossierSession;
 use App\Helpers\RoleHelper;
@@ -25,12 +27,12 @@ use Tests\TestCase;
  * page only. These tests pin down that the cooperation's own file storage routes never hand them
  * out, no matter who asks.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class FileStoragePolicyTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private Cooperation $cooperation;
 

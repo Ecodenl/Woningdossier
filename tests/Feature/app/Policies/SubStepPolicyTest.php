@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Policies;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Helpers\HoomdossierSession;
 use App\Helpers\ScanAvailabilityHelper;
 use App\Models\Building;
@@ -20,12 +22,12 @@ use Tests\TestCase;
  * those steps stop too, but only for a building that also has the quick scan: one with only the lite
  * scan is never sent to SmartTwin (decision 2026-10-15-smarttwin-woninggegevens-building-data, L1).
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class SubStepPolicyTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private function canShowBuildingData(Cooperation $cooperation): bool
     {

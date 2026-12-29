@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Deprecation;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Deprecation\ToolHelper;
 use App\Models\ServiceValue;
 use Database\Seeders\DatabaseSeeder;
@@ -12,12 +14,12 @@ use Tests\TestCase;
  * Looking up a service value by the calculate value of a custom value. A custom value without a
  * calculate value matches nothing, not the service values that have none either.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class ToolHelperTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private function lookup(?string $answer): ?ServiceValue
     {

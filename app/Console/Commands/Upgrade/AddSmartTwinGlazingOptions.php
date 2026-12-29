@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands\Upgrade;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Enums\GlassType;
 use App\Models\Element;
 use Illuminate\Console\Command;
@@ -21,11 +23,11 @@ use Illuminate\Support\Facades\DB;
  * frame questions, hidden from the scans. Safe to leave in place: once the options exist it does
  * nothing.
  */
+#[Signature('upgrade:add-smart-twin-glazing-options {--dry-run}')]
+#[Description('Add the glass and frame options SmartTwin tells apart.')]
 class AddSmartTwinGlazingOptions extends Command
 {
-    protected $signature = 'upgrade:add-smart-twin-glazing-options {--dry-run}';
 
-    protected $description = 'Add the glass and frame options SmartTwin tells apart.';
 
     /**
      * By element: order => label, calculate value and configuration, as in ElementsValuesTableSeeder.

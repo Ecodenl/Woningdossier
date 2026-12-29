@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use Illuminate\Queue\Attributes\Tries;
 use App\Helpers\Queue;
 use App\Helpers\ToolHelper;
 use App\Models\Cooperation;
@@ -21,6 +22,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\App;
 use Throwable;
 
+#[Tries(1)]
 class GenerateToolReport implements ShouldQueue
 {
     use Queueable, Dispatchable, InteractsWithQueue, SerializesModels, ShouldLog;
@@ -31,7 +33,6 @@ class GenerateToolReport implements ShouldQueue
     protected $fileStorage;
     protected string $path;
 
-    public $tries = 1;
 
     public function __construct(Cooperation $cooperation, FileType $fileType, FileStorage $fileStorage, bool $anonymizeData = false)
     {

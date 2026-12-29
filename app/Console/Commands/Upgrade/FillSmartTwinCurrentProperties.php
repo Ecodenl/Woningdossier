@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands\Upgrade;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Enums\SmartTwin\EventType;
 use App\Models\Building;
 use App\Models\InputSource;
@@ -26,11 +28,11 @@ use Illuminate\Console\Command;
  *
  * Neither the answers nor the woonplan are touched: this does not replay the import.
  */
+#[Signature('upgrade:fill-smart-twin-current-properties {--dry-run}')]
+#[Description('Fill the empty current_properties of SmartTwin packages from the stored responses.')]
 class FillSmartTwinCurrentProperties extends Command
 {
-    protected $signature = 'upgrade:fill-smart-twin-current-properties {--dry-run}';
 
-    protected $description = 'Fill the empty current_properties of SmartTwin packages from the stored responses.';
 
     public function handle(AdviceResultStorage $storage): int
     {

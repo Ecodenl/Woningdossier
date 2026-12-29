@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Jobs\SmartTwin;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\AdviceSource;
 use App\Helpers\MediaHelper;
 use App\Jobs\SmartTwin\StoreReleasedWoonplanReport;
@@ -29,12 +31,12 @@ use Tests\TestCase;
  * report is kept with the building's files and as the coach's report (decision
  * 2026-10-16-smarttwin-rapport-bij-vrijgeven).
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class StoreReleasedWoonplanReportTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private User $user;
     private Building $building;

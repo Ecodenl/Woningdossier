@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands\Upgrade;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Helpers\ScanAvailabilityHelper;
 use App\Helpers\SmallMeasuresSettingHelper;
 use App\Models\Building;
@@ -9,11 +11,11 @@ use App\Models\Scan;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
+#[Signature('upgrade:migrate-building-scan-settings {--dry-run} {--chunk=500}')]
+#[Description('Migrate all existing buildings to explicit building_settings records based on their cooperation\'s scan configuration.')]
 class MigrateBuildingScanSettings extends Command
 {
-    protected $signature = 'upgrade:migrate-building-scan-settings {--dry-run} {--chunk=500}';
 
-    protected $description = 'Migrate all existing buildings to explicit building_settings records based on their cooperation\'s scan configuration.';
 
     public function handle(): int
     {

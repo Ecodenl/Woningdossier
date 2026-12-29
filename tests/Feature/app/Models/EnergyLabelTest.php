@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Models;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Models\Building;
 use App\Models\BuildingFeature;
 use App\Models\EnergyLabel;
@@ -20,12 +22,12 @@ use Tests\TestCase;
  * The labels above A (A+ to A++++), official since NTA 8800, are labels of their own: as EP-Online
  * and SmartTwin give them, selectable in the question, shown with the icon of A.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class EnergyLabelTest extends TestCase
 {
     use RefreshDatabase;
 
-    public bool $seed = true;
-    public string $seeder = DatabaseSeeder::class;
 
     public function test_the_labels_above_a_are_listed_after_a_in_the_question(): void
     {

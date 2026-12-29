@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Cooperation\Admin;
 
+use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Http\RedirectResponse;
 use App\Http\Controllers\Controller;
@@ -10,9 +11,9 @@ use App\Models\Cooperation;
 
 class ActionController extends Controller
 {
+    #[Authorize('verifyEmail', 'account')]
     public function verifyEmail(Cooperation $cooperation, Account $account): RedirectResponse
     {
-        Gate::authorize('verifyEmail', $account);
         $account->update(['email_verified_at' => now()]);
 
         return redirect()->back()

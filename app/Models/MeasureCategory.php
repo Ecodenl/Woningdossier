@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use App\Traits\HasShortTrait;
 use App\Traits\Models\HasTranslations;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -33,13 +34,13 @@ use Illuminate\Support\Str;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|MeasureCategory whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('name', 'short')]
 class MeasureCategory extends Model
 {
     use HasFactory,
         HasShortTrait,
         HasTranslations;
 
-    protected $fillable = ['name', 'short'];
 
     protected $translatable = ['name'];
 

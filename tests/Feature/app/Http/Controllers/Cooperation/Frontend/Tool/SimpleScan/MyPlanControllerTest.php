@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Http\Controllers\Cooperation\Frontend\Tool\SimpleScan;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\AdviceSource;
 use App\Enums\SmartTwin\EventType;
 use App\Helpers\HoomdossierSession;
@@ -40,12 +42,12 @@ use Tests\TestCase;
  * elsewhere, so there are two other things it can mean: the check has not been done, or it has and
  * the advice is still coming.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class MyPlanControllerTest extends TestCase
 {
     use RefreshDatabase;
 
-    public bool $seed = true;
-    public string $seeder = DatabaseSeeder::class;
 
     private Cooperation $cooperation;
     private Building $building;

@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Helpers\Arr;
 use App\Helpers\Models\CooperationHelper;
 use App\Helpers\Str;
@@ -18,24 +20,11 @@ use App\Services\WoonplanService;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
+#[Signature('hoomdossier:merge-cooperations {target : The target cooperation (name!).} {cooperations* : The cooperations (slug!) to merge together.} {--force : To force the operation without confirmation.}')]
+#[Description('Command description')]
 class MergeCooperations extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'hoomdossier:merge-cooperations 
-                            {target : The target cooperation (name!).}
-                            {cooperations* : The cooperations (slug!) to merge together.}
-                            {--force : To force the operation without confirmation.}';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Command description';
 
     /**
      * Execute the console command.

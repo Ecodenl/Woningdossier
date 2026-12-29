@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Model;
@@ -29,13 +30,11 @@ use Illuminate\Support\Arr;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|ExampleBuildingContent whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('build_year', 'content')]
 class ExampleBuildingContent extends Model
 {
     use HasFactory;
 
-    public $fillable = [
-        'build_year', 'content',
-    ];
 
     /**
      * Get the attributes that should be cast.

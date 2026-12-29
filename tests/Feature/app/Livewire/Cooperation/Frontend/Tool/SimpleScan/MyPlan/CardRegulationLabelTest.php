@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Livewire\Cooperation\Frontend\Tool\SimpleScan\MyPlan;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\AdviceSource;
 use App\Enums\MappingType;
 use App\Helpers\HoomdossierSession;
@@ -36,12 +38,12 @@ use Tests\TestCase;
  * What a card in the woonplan says about regulations, as the resident reads it: a subsidy goes before
  * a loan, before and after the switch to SmartTwin.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class CardRegulationLabelTest extends TestCase
 {
     use RefreshDatabase;
 
-    public bool $seed = true;
-    public string $seeder = DatabaseSeeder::class;
 
     private const SUBSIDY = 'cooperation/frontend/tool.my-plan.cards.regulations.subsidy-available';
     private const AFTER_SUBSIDY = 'cooperation/frontend/tool.my-plan.cards.regulations.after-subsidy-cut';

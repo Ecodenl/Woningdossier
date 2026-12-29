@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Services\SmartTwin;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Models\Building;
 use App\Models\CustomMeasureApplication;
 use App\Models\InputSource;
@@ -19,12 +21,12 @@ use Tests\TestCase;
  * After the switch the woonplan is the same for resident, coach and master: whatever an action
  * wrote to master, the other two get as well.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class SharedWoonplanTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private Building $building;
 

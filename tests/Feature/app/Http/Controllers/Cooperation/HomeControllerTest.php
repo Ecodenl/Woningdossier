@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Http\Controllers\Cooperation;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Helpers\HoomdossierSession;
 use App\Helpers\RoleHelper;
 use App\Helpers\ScanAvailabilityHelper;
@@ -26,12 +28,12 @@ use Tests\TestCase;
  * screen it has always been, or the dashboard. These check that each mode gets its own, since a
  * mistake here is invisible until someone opens the page in the mode they were not testing.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class HomeControllerTest extends TestCase
 {
     use RefreshDatabase;
 
-    public bool $seed = true;
-    public string $seeder = DatabaseSeeder::class;
 
     private Cooperation $cooperation;
     private User $resident;

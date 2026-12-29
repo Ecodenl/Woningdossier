@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\WithoutIncrementing;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -24,17 +26,15 @@ use Illuminate\Database\Eloquent\Model;
  * @method static Builder<static>|QueueLog whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[WithoutIncrementing]
+#[Fillable('queue', 'size')]
 class QueueLog extends Model
 {
     use HasFactory;
 
     protected $primaryKey = null;
 
-    protected $fillable = [
-        'queue', 'size',
-    ];
 
-    public $incrementing = false;
 
     // Scopes
     #[Scope]

@@ -2,6 +2,8 @@
 
 namespace App\Jobs\SmartTwin;
 
+use Illuminate\Queue\Attributes\Backoff;
+use Illuminate\Queue\Attributes\Tries;
 use App\Helpers\Hoomdossier;
 use App\Helpers\MediaHelper;
 use App\Helpers\Queue;
@@ -35,6 +37,8 @@ use Throwable;
  * Only for a woonplan that is SmartTwin's: releasing is SmartTwin's. Queued, so releasing does not
  * wait for it; if it fails, the woonplan is released all the same and the failure is reported.
  */
+#[Tries(3)]
+#[Backoff(60)]
 class StoreReleasedWoonplanReport implements ShouldQueue
 {
     use Queueable;
@@ -42,9 +46,7 @@ class StoreReleasedWoonplanReport implements ShouldQueue
     /** What marks the file as made on release, in its custom properties. */
     public const MADE_ON_RELEASE = 'made_on_release';
 
-    public $tries = 3;
 
-    public $backoff = 60;
 
     public function __construct(public Building $building)
     {

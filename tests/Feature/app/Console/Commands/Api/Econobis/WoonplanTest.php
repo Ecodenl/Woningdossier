@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Console\Commands\Api\Econobis;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Jobs\Econobis\Out\SendBuildingFilledInAnswersToEconobis;
 use App\Jobs\Econobis\Out\SendUserActionPlanAdvicesToEconobis;
 use App\Models\InputSource;
@@ -17,12 +19,12 @@ use Tests\TestCase;
 /**
  * The command joins user_action_plan_advices onto users, and both tables have an `extra` column.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class WoonplanTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     public function test_it_sends_the_woonplan_of_a_contact_whose_advices_changed(): void
     {

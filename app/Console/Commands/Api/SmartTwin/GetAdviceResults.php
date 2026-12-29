@@ -2,26 +2,17 @@
 
 namespace App\Console\Commands\Api\SmartTwin;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Models\Building;
 use Illuminate\Console\Command;
 use App\Jobs\SmartTwin\Out\GetAdviceResults as GetAdviceResultsJob;
 
+#[Signature('api:smarttwin:get-advice-results {buildingId? : Only process this specific building ID}')]
+#[Description('Fallback cron: get SmartTwin advice results not yet fetched by a job')]
 class GetAdviceResults extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'api:smarttwin:get-advice-results
-                            {buildingId? : Only process this specific building ID}';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Fallback cron: get SmartTwin advice results not yet fetched by a job';
 
     /**
      * Execute the console command.

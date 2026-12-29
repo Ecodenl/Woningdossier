@@ -2,25 +2,17 @@
 
 namespace App\Console\Commands\Upgrade\Econobis;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Database\Console\Seeds\SeedCommand;
 use Illuminate\Support\Arr;
 
+#[Signature('upgrade:econobis:do')]
+#[Description('Run all commands for the Econobis upgrade.')]
 class DoUpgrade extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'upgrade:econobis:do';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Run all commands for the Econobis upgrade.';
 
     /**
      * Execute the console command.

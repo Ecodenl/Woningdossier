@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands\Upgrade;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Models\Element;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -18,11 +20,11 @@ use Illuminate\Support\Facades\DB;
  * whether upgrade:extend-insulation-scales has run. A name someone changed since is left alone, as
  * are the other languages. Safe to leave in place: once renamed it does nothing.
  */
+#[Signature('upgrade:remove-insulation-centimeters {--dry-run}')]
+#[Description('Take the centimetres out of the insulation options of wall, floor and roof.')]
 class RemoveInsulationCentimeters extends Command
 {
-    protected $signature = 'upgrade:remove-insulation-centimeters {--dry-run}';
 
-    protected $description = 'Take the centimetres out of the insulation options of wall, floor and roof.';
 
     public const ELEMENTS = ['wall-insulation', 'floor-insulation', 'roof-insulation'];
 

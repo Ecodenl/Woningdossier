@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands\Upgrade;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Enums\MappingType;
 use App\Helpers\Str;
 use App\Models\Mapping;
@@ -10,21 +12,11 @@ use App\Services\MappingService;
 use App\Services\Verbeterjehuis\RegulationService;
 use Illuminate\Console\Command;
 
+#[Signature('upgrade:update-measure-categories')]
+#[Description('Update the measure categories from old to new.')]
 class UpdateMeasureCategories extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'upgrade:update-measure-categories';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Update the measure categories from old to new.';
 
     /**
      * Execute the console command.

@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use Illuminate\Queue\Attributes\UniqueFor;
 use App\Helpers\Queue;
 use App\Mail\UnreadMessagesEmail;
 use App\Models\Building;
@@ -22,6 +23,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Throwable;
 
+#[UniqueFor(3600)]
 class SendUnreadMessageCountEmail implements ShouldQueue, ShouldBeUnique
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
@@ -32,12 +34,6 @@ class SendUnreadMessageCountEmail implements ShouldQueue, ShouldBeUnique
     protected $notificationSetting;
     protected $unreadMessageCount;
 
-    /**
-     * The number of seconds after which the job's unique lock will be released.
-     *
-     * @var int
-     */
-    public $uniqueFor = 3600;
 
     public function __construct(Cooperation $cooperation, User $user, Building $building, NotificationSetting $notificationSetting, int $unreadMessageCount)
     {

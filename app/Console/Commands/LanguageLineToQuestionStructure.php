@@ -2,24 +2,16 @@
 
 namespace App\Console\Commands;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Models\LanguageLine;
 use Illuminate\Console\Command;
 
+#[Signature('languageline:to-question-structure {--groups-to-convert= : pass the groups to convert}')]
+#[Description('Converts regular language lines to a question structure, will set help_language_line_id')]
 class LanguageLineToQuestionStructure extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'languageline:to-question-structure {--groups-to-convert= : pass the groups to convert}';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Converts regular language lines to a question structure, will set help_language_line_id';
 
     /**
      * Execute the console command.

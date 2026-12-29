@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Services\SmartTwin;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\AdviceSource;
 use App\Enums\SmartTwin\EventType;
 use App\Models\Building;
@@ -26,12 +28,12 @@ use Tests\TestCase;
  * chose. The calculated advices it replaces go, for every input source, and do not come back with a
  * recalculation while the cooperation takes part.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class AdviceTakeoverTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private Cooperation $cooperation;
     private Building $building;

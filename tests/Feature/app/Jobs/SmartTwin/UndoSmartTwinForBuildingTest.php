@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Jobs\SmartTwin;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\AdviceSource;
 use App\Enums\SmartTwin\EventType;
 use App\Jobs\ProcessRecalculate;
@@ -29,12 +31,12 @@ use Tests\TestCase;
  * no open callbacks, no SmartTwin advices, the questions SmartTwin left open asked again, and the
  * woonplan recalculated.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class UndoSmartTwinForBuildingTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private Cooperation $cooperation;
     private Building $building;

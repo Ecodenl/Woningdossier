@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands\Upgrade;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Models\Element;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -35,11 +37,11 @@ use Illuminate\Support\Facades\DB;
  * check that the levels it added still carry the configuration they should. Safe to halt on as
  * well — it exits non-zero without writing when it finds a scale it does not recognise.
  */
+#[Signature('upgrade:extend-insulation-scales {--dry-run}')]
+#[Description('Add the missing insulation levels to the wall, floor and roof scales.')]
 class ExtendInsulationScales extends Command
 {
-    protected $signature = 'upgrade:extend-insulation-scales {--dry-run}';
 
-    protected $description = 'Add the missing insulation levels to the wall, floor and roof scales.';
 
     /**
      * Stakeholder decision: both new levels behave as the one above them, so "Redelijk" carries the

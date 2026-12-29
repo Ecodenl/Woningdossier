@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Services;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Models\Building;
 use App\Models\ExampleBuilding;
 use App\Models\ExampleBuildingContent;
@@ -14,12 +16,12 @@ use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class ExampleBuildingServiceTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     /**
      * What the resident answered on registration (or the API passed) is theirs, not the example

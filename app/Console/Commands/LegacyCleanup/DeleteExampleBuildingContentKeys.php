@@ -2,25 +2,17 @@
 
 namespace App\Console\Commands\LegacyCleanup;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Models\ExampleBuildingContent;
 use Illuminate\Console\Command;
 use Illuminate\Support\Arr;
 
+#[Signature('legacy-cleanup:example-building-content')]
+#[Description('Command to remove old keys from the existing example building content')]
 class DeleteExampleBuildingContentKeys extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'legacy-cleanup:example-building-content';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Command to remove old keys from the existing example building content';
 
     /**
      * Execute the console command.

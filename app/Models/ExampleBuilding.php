@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -52,6 +53,7 @@ use Illuminate\Support\Collection;
  * @method static Builder<static>|ExampleBuilding whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('name', 'building_type_id', 'cooperation_id', 'order', 'is_default')]
 class ExampleBuilding extends Model
 {
     use HasFactory,
@@ -61,9 +63,6 @@ class ExampleBuilding extends Model
         'name',
     ];
 
-    public $fillable = [
-        'name', 'building_type_id', 'cooperation_id', 'order', 'is_default',
-    ];
 
     protected static function boot(): void
     {

@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Console\Commands;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\SmartTwin\EventType;
 use App\Models\Building;
 use App\Models\FileStorage;
@@ -18,12 +20,12 @@ use Tests\TestCase;
  * Release 5.2.0 added the SmartTwin file types to the seeder only, and deploy:run did not seed file
  * types, so production never got them and storing a SmartTwin response failed (HD-31).
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class RunDeployTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     /** Put the database back in the state production was in: without the SmartTwin file types. */
     private function removeSmartTwinFileTypes(): void

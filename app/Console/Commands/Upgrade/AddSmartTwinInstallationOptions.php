@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands\Upgrade;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Models\Service;
 use App\Services\SmartTwin\InstallationOptions;
 use Illuminate\Console\Command;
@@ -20,11 +22,11 @@ use Illuminate\Support\Facades\DB;
  * deploy:upgrade calls it, before deploy:run's ToolQuestionsTableSeeder, which links the new options to their
  * questions, hidden from the scans. Safe to leave in place: once they exist it does nothing.
  */
+#[Signature('upgrade:add-smart-twin-installation-options {--dry-run}')]
+#[Description('Add the heat pump types and panel orientations SmartTwin can describe.')]
 class AddSmartTwinInstallationOptions extends Command
 {
-    protected $signature = 'upgrade:add-smart-twin-installation-options {--dry-run}';
 
-    protected $description = 'Add the heat pump types and panel orientations SmartTwin can describe.';
 
     public function handle(): int
     {

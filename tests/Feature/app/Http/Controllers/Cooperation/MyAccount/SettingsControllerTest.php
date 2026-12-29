@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Http\Controllers\Cooperation\MyAccount;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Helpers\HoomdossierSession;
 use App\Helpers\RoleHelper;
 use App\Jobs\CheckBuildingAddress;
@@ -22,12 +24,12 @@ use Tests\TestCase;
  * address (decision 2026-10-15-smarttwin-woninggegevens-building-data, B13). Saving the settings
  * without changing the address does not.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class SettingsControllerTest extends TestCase
 {
     use RefreshDatabase;
 
-    public bool $seed = true;
-    public string $seeder = DatabaseSeeder::class;
 
     private Cooperation $cooperation;
     private Building $building;

@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Console\Commands\Upgrade\AddSmartTwinGlazingOptions;
 use App\Console\Commands\Upgrade\AddSmartTwinInstallationOptions;
 use App\Console\Commands\Upgrade\ExtendInsulationScales;
@@ -25,11 +27,11 @@ use Illuminate\Console\Command;
  * Temporary: once every environment has run it, this command can go, with the commands it calls and
  * their tests. deploy:run does not depend on it.
  */
+#[Signature('deploy:upgrade {--dry-run}')]
+#[Description('Run the one-off data upgrades of the SmartTwin release, before deploy:run.')]
 class DeployUpgrade extends Command
 {
-    protected $signature = 'deploy:upgrade {--dry-run}';
 
-    protected $description = 'Run the one-off data upgrades of the SmartTwin release, before deploy:run.';
 
     /** In order: the scales first, as the other commands build on the options they end up with. */
     private const COMMANDS = [

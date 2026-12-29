@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Http\Controllers\Cooperation\MyAccount;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\AdviceSource;
 use App\Enums\SmartTwin\EventType;
 use App\Helpers\HoomdossierSession;
@@ -32,12 +34,12 @@ use Tests\TestCase;
  * A reset takes the woonplan back to the start: what SmartTwin left on the building goes with the
  * data of the input source that is reset, so the resident is invited to do the check again.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class ResetDossierSmartTwinTest extends TestCase
 {
     use RefreshDatabase;
 
-    public bool $seed = true;
-    public string $seeder = DatabaseSeeder::class;
 
     private Cooperation $cooperation;
     private Building $building;

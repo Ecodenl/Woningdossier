@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Cooperation\Admin\SuperAdmin\Cooperation;
 
+use Illuminate\Routing\Attributes\Controllers\Authorize;
 use App\Jobs\DestroyCooperation;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
@@ -18,24 +19,21 @@ class CooperationController extends Controller
         return view('cooperation.admin.super-admin.cooperations.index', compact('cooperations', 'currentCooperation'));
     }
 
+    #[Authorize('create', Cooperation::class)]
     public function create(): View
     {
-        Gate::authorize('create', Cooperation::class);
-
         return view('cooperation.admin.super-admin.cooperations.create');
     }
 
+    #[Authorize('update', 'cooperationToEdit')]
     public function edit(Cooperation $cooperation, Cooperation $cooperationToEdit): View
     {
-        Gate::authorize('update', $cooperationToEdit);
-
         return view('cooperation.admin.super-admin.cooperations.edit', compact('cooperationToEdit'));
     }
 
+    #[Authorize('delete', 'cooperationToDestroy')]
     public function destroy(Cooperation $cooperation, Cooperation $cooperationToDestroy): RedirectResponse
     {
-        Gate::authorize('delete', $cooperationToDestroy);
-
         // Soft delete.
         $cooperationToDestroy->delete();
 

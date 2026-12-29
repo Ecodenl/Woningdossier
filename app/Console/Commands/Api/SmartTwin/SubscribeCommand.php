@@ -2,16 +2,17 @@
 
 namespace App\Console\Commands\Api\SmartTwin;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Services\SmartTwin\Api\SmartTwinApi;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 
+#[Signature('api:smarttwin:subscribe {--name= : Subscriber name (defaults to app name)}')]
+#[Description('Register an event subscription with the SmartTwin API. Outputs the subscriptionId to store in SMARTTWIN_SUBSCRIPTION_ID.')]
 class SubscribeCommand extends Command
 {
-    protected $signature = 'api:smarttwin:subscribe
-                            {--name= : Subscriber name (defaults to app name)}';
 
-    protected $description = 'Register an event subscription with the SmartTwin API. Outputs the subscriptionId to store in SMARTTWIN_SUBSCRIPTION_ID.';
 
     public function handle(SmartTwinApi $api): int
     {

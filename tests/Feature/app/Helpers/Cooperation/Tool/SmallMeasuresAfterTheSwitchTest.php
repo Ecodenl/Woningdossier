@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Helpers\Cooperation\Tool;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\AdviceSource;
 use App\Helpers\Cooperation\Tool\SmallMeasureHelper;
 use App\Models\Building;
@@ -22,12 +24,12 @@ use Tests\TestCase;
  * them. That outcome counts for resident, coach and master alike; before the switch every input
  * source keeps its own, as it always did.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class SmallMeasuresAfterTheSwitchTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private User $user;
     private Building $building;

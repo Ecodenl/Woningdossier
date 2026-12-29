@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Services;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\AdviceSource;
 use App\Helpers\Cooperation\Tool\SmallMeasureHelper;
 use App\Helpers\MediaHelper;
@@ -36,12 +38,12 @@ use Tests\TestCase;
  * coach and master. The calculation never removes or moves an executed measure, with or without
  * SmartTwin, so the old woonplan can get it later by widening one check.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class ExecutedAdviceServiceTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private Cooperation $cooperation;
     private User $user;

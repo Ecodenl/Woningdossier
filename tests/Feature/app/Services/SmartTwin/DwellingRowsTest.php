@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Services\SmartTwin;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Models\Building;
 use App\Models\BuildingElement;
 use App\Models\BuildingFeature;
@@ -24,12 +26,12 @@ use Tests\TestCase;
  * equal to master, so SmartTwin's answers land on top of the dossier instead of replacing it
  * (decision 2026-10-15-smarttwin-import-overschrijft-master, M1).
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class DwellingRowsTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     /** One row in each table, as the resident left them. */
     private const ONE_EACH = ['building_features' => 1, 'building_elements' => 1, 'building_roof_types' => 1, 'building_services' => 1, 'building_pv_panels' => 1];

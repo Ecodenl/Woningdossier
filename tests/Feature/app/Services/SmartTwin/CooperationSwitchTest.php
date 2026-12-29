@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Services\SmartTwin;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Events\SmartTwinDisabledForCooperation;
 use App\Events\SmartTwinEnabledForCooperation;
 use App\Helpers\Cache\Cooperation as CooperationCache;
@@ -20,12 +22,12 @@ use Livewire\Livewire;
 use OwenIt\Auditing\Models\Audit;
 use Tests\TestCase;
 
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class CooperationSwitchTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     protected function setUp(): void
     {

@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands\Api\Econobis\Out\Hoomdossier;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Jobs\Econobis\Out\SendBuildingFilledInAnswersToEconobis;
 use App\Jobs\Econobis\Out\SendUserActionPlanAdvicesToEconobis;
 use App\Models\Building;
@@ -11,21 +13,11 @@ use App\Services\IntegrationProcessService;
 use Illuminate\Console\Command;
 use Illuminate\Database\Query\JoinClause;
 
+#[Signature('api:econobis:out:hoomdossier:woonplan')]
+#[Description('Send the "woonplan" (user action plan advices) to Econobis, will take all users that have changed their tool in the last 12 hours.')]
 class Woonplan extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'api:econobis:out:hoomdossier:woonplan';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Send the "woonplan" (user action plan advices) to Econobis, will take all users that have changed their tool in the last 12 hours.';
 
     /**
      * Execute the console command.

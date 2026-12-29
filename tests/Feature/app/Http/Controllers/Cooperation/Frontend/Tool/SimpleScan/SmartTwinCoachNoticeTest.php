@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Http\Controllers\Cooperation\Frontend\Tool\SimpleScan;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\AdviceSource;
 use App\Helpers\HoomdossierSession;
 use App\Helpers\RoleHelper;
@@ -25,12 +27,12 @@ use Tests\TestCase;
  * The notice above the quick scan's woonplan telling a coach what to do with the woonplan the resident
  * made with SmartTwin's quick scan: look at the dwelling first, then adjust the woonplan in SmartTwin.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class SmartTwinCoachNoticeTest extends TestCase
 {
     use RefreshDatabase;
 
-    public bool $seed = true;
-    public string $seeder = DatabaseSeeder::class;
 
     private Cooperation $cooperation;
     private Building $building;

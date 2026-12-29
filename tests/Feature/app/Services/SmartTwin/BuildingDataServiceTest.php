@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Services\SmartTwin;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Exceptions\AddressNotSupportedBySmartTwin;
 use App\Models\Building;
 use App\Models\BuildingType;
@@ -28,12 +30,12 @@ use Tests\TestCase;
  * SmartTwin's Building Data: the building type, build year, surface and registered energy label of
  * an address, written over what was there (decision 2026-10-15-smarttwin-woninggegevens-building-data).
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class BuildingDataServiceTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private Building $building;
     private InputSource $coach;

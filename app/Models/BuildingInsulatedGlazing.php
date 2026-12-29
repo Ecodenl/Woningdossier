@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Traits\GetMyValuesTrait;
 use App\Traits\GetValueTrait;
@@ -49,21 +50,12 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|BuildingInsulatedGlazing whereWindows($value)
  * @mixin \Eloquent
  */
+#[Fillable('building_id', 'input_source_id', 'measure_application_id', 'insulating_glazing_id', 'building_heating_id', 'm2', 'windows', 'extra')]
 class BuildingInsulatedGlazing extends Model
 {
     use GetValueTrait;
     use GetMyValuesTrait;
     
-    protected $fillable = [
-        'building_id',
-        'input_source_id',
-        'measure_application_id',
-        'insulating_glazing_id',
-        'building_heating_id',
-        'm2',
-        'windows',
-        'extra',
-    ];
 
     protected $crucialRelations = [
         'measure_application_id',

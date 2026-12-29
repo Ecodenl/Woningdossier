@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Models;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Models\MeasureApplication;
 use App\Models\Step;
 use App\Models\ToolQuestion;
@@ -19,12 +21,12 @@ use Tests\TestCase;
  * may pick them up: no questions, and nothing on the old expert pages, where an unknown measure on
  * the glazing step breaks the save and one on the roof step fails its validation.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class ExternallyAdvisedMeasuresTest extends TestCase
 {
     use RefreshDatabase;
 
-    public bool $seed = true;
-    public string $seeder = DatabaseSeeder::class;
 
     /** Measure short => the short of its step. */
     private const MEASURES = [

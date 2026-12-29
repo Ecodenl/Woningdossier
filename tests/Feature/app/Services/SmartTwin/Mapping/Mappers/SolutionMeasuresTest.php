@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Services\SmartTwin\Mapping\Mappers;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\MappingType;
 use App\Models\MeasureApplication;
 use App\Models\SmartTwinSolution;
@@ -20,12 +22,12 @@ use Tests\TestCase;
  * A coupling hangs off the imported product, so every case here imports first — which is what the
  * coupling screen can only offer for products the import has seen.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class SolutionMeasuresTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private const SOLUTION_ID = 'Insulate Facade Cavity|SmartTwin:Cavity_Insulation_EPS_Pearls';
 

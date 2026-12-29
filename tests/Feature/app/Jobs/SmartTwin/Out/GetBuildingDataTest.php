@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Jobs\SmartTwin\Out;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Helpers\RoleHelper;
 use App\Jobs\AttachEnergyLabel;
 use App\Jobs\CheckBuildingAddress;
@@ -28,12 +30,12 @@ use Tests\TestCase;
  * still does the address and the municipality (decision 2026-10-15-smarttwin-woninggegevens-
  * building-data, B9, B9a, B13). A cooperation without SmartTwin keeps BAG and EP-Online.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class GetBuildingDataTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     protected function setUp(): void
     {

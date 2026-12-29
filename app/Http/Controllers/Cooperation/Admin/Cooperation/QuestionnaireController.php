@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Cooperation\Admin\Cooperation;
 
+use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\View\View;
@@ -26,10 +27,9 @@ class QuestionnaireController extends Controller
         return view('cooperation.admin.cooperation.questionnaires.index', compact('questionnaires'));
     }
 
+    #[Authorize('create', Questionnaire::class)]
     public function create(): View
     {
-        Gate::authorize('create', Questionnaire::class);
-
         $scans = Scan::with(['steps' => function ($query) {
             $query->whereNotIn('short', ['high-efficiency-boiler', 'heat-pump', 'heater']);
         }])->get();
@@ -40,10 +40,9 @@ class QuestionnaireController extends Controller
     /**
      * Store a questionnaire, after this the user will get redirected to the edit page and he can add questions to the questionnaire.
      */
+    #[Authorize('create', Questionnaire::class)]
     public function store(Cooperation $cooperation, QuestionnaireRequest $request): RedirectResponse
     {
-        Gate::authorize('create', Questionnaire::class);
-
         $questionnaireData = $request->validated()['questionnaires'];
 
         $questionnaire = Questionnaire::create([
@@ -59,10 +58,9 @@ class QuestionnaireController extends Controller
         return to_route('cooperation.admin.cooperation.questionnaires.edit', compact('questionnaire'));
     }
 
+    #[Authorize('update', 'questionnaire')]
     public function edit(Cooperation $cooperation, Questionnaire $questionnaire): View
     {
-        Gate::authorize('update', $questionnaire);
-
         $scans = Scan::with(['steps' => function ($query) {
             $query->whereNotIn('short', ['high-efficiency-boiler', 'heat-pump', 'heater']);
         }])->get();
@@ -77,10 +75,9 @@ class QuestionnaireController extends Controller
      *
      * @throws \Illuminate\Auth\Access\AuthorizationException
      */
+    #[Authorize('update', 'questionnaire')]
     public function update(QuestionnaireRequest $request, Cooperation $cooperation, Questionnaire $questionnaire): RedirectResponse
     {
-        Gate::authorize('update', $questionnaire);
-
         $data = $request->validated();
         $questionnaireData = $data['questionnaires'];
         $questionnaire->update(Arr::only($questionnaireData, 'name'));

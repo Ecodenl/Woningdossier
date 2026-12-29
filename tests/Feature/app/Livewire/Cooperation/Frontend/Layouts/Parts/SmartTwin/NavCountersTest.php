@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Livewire\Cooperation\Frontend\Layouts\Parts\SmartTwin;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Helpers\HoomdossierSession;
 use App\Helpers\MediaHelper;
 use App\Helpers\RoleHelper;
@@ -26,12 +28,12 @@ use Tests\TestCase;
  * The shared files item counts what the file overview shows to whoever is looking, not every file
  * on the building, and says so in its label rather than in a badge.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class NavCountersTest extends TestCase
 {
     use RefreshDatabase;
 
-    public bool $seed = true;
-    public string $seeder = DatabaseSeeder::class;
 
     private Cooperation $cooperation;
     private Building $building;

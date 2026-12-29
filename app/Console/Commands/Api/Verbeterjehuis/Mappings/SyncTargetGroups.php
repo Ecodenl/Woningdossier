@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands\Api\Verbeterjehuis\Mappings;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Helpers\Wrapper;
 use App\Models\ToolQuestion;
 use App\Services\DiscordNotifier;
@@ -10,21 +12,11 @@ use App\Services\Verbeterjehuis\RegulationService;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 
+#[Signature('api:verbeterjehuis:mapping:sync-target-groups')]
+#[Description('This command will map our ToolQuestionCustomValues to the correct target groups.')]
 class SyncTargetGroups extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'api:verbeterjehuis:mapping:sync-target-groups';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'This command will map our ToolQuestionCustomValues to the correct target groups.';
 
     /**
      * Execute the console command.

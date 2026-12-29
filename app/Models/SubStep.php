@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -60,6 +61,7 @@ use Illuminate\Support\Facades\App;
  * @method static Builder<static>|SubStep withoutOptional()
  * @mixin \Eloquent
  */
+#[Fillable('name', 'slug', 'order', 'step_id', 'conditions', 'sub_step_template_id')]
 class SubStep extends Model
 {
     use HasFactory,
@@ -68,14 +70,6 @@ class SubStep extends Model
     /** The sub step that holds the resident's own questions for their energy coach. */
     public const string MY_QUESTIONS_SLUG = 'mijn-vragen';
 
-    protected $fillable = [
-        'name',
-        'slug',
-        'order',
-        'step_id',
-        'conditions',
-        'sub_step_template_id'
-    ];
     protected $translatable = [
         'name',
         'slug',

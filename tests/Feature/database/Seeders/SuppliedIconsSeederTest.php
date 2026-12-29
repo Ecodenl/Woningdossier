@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\database\Seeders;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Models\MeasureApplication;
 use App\Models\ToolQuestion;
 use Database\Seeders\DatabaseSeeder;
@@ -16,12 +18,12 @@ use Tests\TestCase;
  * HD-24 back, and check that reseeding gives the supplied icons, without overwriting an icon the super
  * admin chose.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class SuppliedIconsSeederTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     /** By measure short: the icon it had before, and the one it has now. */
     public static function measureProvider(): array

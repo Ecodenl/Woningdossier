@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Services;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Models\Building;
 use App\Models\Cooperation;
 use App\Models\ElementValue;
@@ -23,12 +25,12 @@ use Tests\TestCase;
  * calculated advices only exist there until SmartTwin's first advice, and until then the woonplan
  * stays as it was.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class InsulationInOrderTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private Cooperation $cooperation;
     private Building $building;

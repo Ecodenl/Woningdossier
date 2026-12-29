@@ -2,6 +2,8 @@
 
 namespace Tests\Unit\app\Services;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Events\BuildingAddressUpdated;
 use App\Enums\MappingType;
 use App\Models\Building;
@@ -23,14 +25,14 @@ use Tests\TestCase;
 use Illuminate\Support\Facades\Event;
 use Mockery;
 
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class BuildingAddressServiceTest extends TestCase
 {
     use WithFaker,
         MocksLvbag,
         RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     public function testMunicipalityAttachesWhenMappingAvailable(): void
     {

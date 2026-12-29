@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -30,13 +31,11 @@ use OwenIt\Auditing\Contracts\Auditable;
  * @method static Builder<static>|BuildingSetting whereValue($value)
  * @mixin \Eloquent
  */
+#[Fillable('building_id', 'short', 'value')]
 class BuildingSetting extends Model implements Auditable
 {
     use \App\Traits\Models\Auditable;
 
-    public $fillable = [
-        'building_id', 'short', 'value',
-    ];
 
     # Scopes
     #[Scope]

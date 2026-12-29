@@ -2,26 +2,16 @@
 
 namespace App\Console\Commands;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Database\Console\Seeds\SeedCommand;
 
+#[Signature('deploy:run')]
+#[Description("\n    This command contains code that should be ran during deployment. \n    It also MUST contain atomic code to prevent problems in case this command isn't cleared for a new deployment.")]
 class RunDeploy extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'deploy:run';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = '
-    This command contains code that should be ran during deployment. 
-    It also MUST contain atomic code to prevent problems in case this command isn\'t cleared for a new deployment.';
 
     /**
      * Execute the console command.

@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Services\SmartTwin;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\GlassType;
 use App\Helpers\ToolQuestionHelper;
 use App\Models\Building;
@@ -22,12 +24,12 @@ use Tests\TestCase;
  * The glass and frame options only SmartTwin answers with: not offered by the scans, read back
  * everywhere, and glass in order from HR. Decision 2026-11-07-smarttwin-glasmapping (B, C, D, E).
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class GlazingOptionsTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private Building $building;
 

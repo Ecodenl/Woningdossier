@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Services\SmartTwin;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Helpers\ToolQuestionHelper;
 use App\Models\InputSource;
 use App\Models\ToolQuestion;
@@ -16,12 +18,12 @@ use Tests\TestCase;
  * Cooling, which only SmartTwin fills: asked by no scan, read back, and sent to Econobis. Decision
  * 2026-11-07-smarttwin-installaties-mapping (K1).
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class CoolingQuestionTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     public function test_cooling_is_asked_by_no_scan_and_reaches_econobis(): void
     {

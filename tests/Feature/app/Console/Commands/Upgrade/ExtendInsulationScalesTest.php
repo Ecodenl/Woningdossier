@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Console\Commands\Upgrade;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Models\Element;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -13,12 +15,12 @@ use Tests\TestCase;
  * it back. Two starting points matter: a database that never ran the command, and one that ran it
  * when it only added Redelijke isolatie — which is where staging stands.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class ExtendInsulationScalesTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private const COMMAND = 'upgrade:extend-insulation-scales';
     private const SHORTS = ['wall-insulation', 'floor-insulation', 'roof-insulation'];

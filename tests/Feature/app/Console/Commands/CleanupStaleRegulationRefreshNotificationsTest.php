@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Console\Commands;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Jobs\RecalculateStepForUser;
 use App\Jobs\RefreshRegulationsForUserActionPlanAdvice;
 use App\Models\Building;
@@ -14,12 +16,12 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class CleanupStaleRegulationRefreshNotificationsTest extends TestCase
 {
     use RefreshDatabase;
 
-    public bool $seed = true;
-    public string $seeder = DatabaseSeeder::class;
 
     public function test_only_stale_regulation_refresh_notifications_are_deleted(): void
     {

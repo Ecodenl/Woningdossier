@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Builder;
@@ -27,11 +28,9 @@ use Illuminate\Database\Eloquent\Model;
  * @method static Builder<static>|CooperationRedirect whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('from_slug', 'cooperation_id')]
 class CooperationRedirect extends Model
 {
-    protected $fillable = [
-        'from_slug', 'cooperation_id',
-    ];
 
     public function cooperation(): BelongsTo
     {

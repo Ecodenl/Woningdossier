@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Console\Commands\Upgrade;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Console\Commands\Upgrade\RemoveInsulationCentimeters;
 use App\Models\Element;
 use App\Models\ToolQuestion;
@@ -14,12 +16,12 @@ use Tests\TestCase;
  * The seeder already has the new names, so these tests put the old ones back first, as on a
  * database deployed before them, and let the command and a deploy take them out again.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class RemoveInsulationCentimetersTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private const COMMAND = 'upgrade:remove-insulation-centimeters';
 

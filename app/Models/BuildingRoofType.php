@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Traits\GetMyValuesTrait;
 use App\Traits\GetValueTrait;
@@ -53,17 +54,13 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|BuildingRoofType whereZincSurface($value)
  * @mixin \Eloquent
  */
+#[Fillable('building_id', 'roof_type_id', 'input_source_id', 'element_value_id', 'roof_surface', 'insulation_roof_surface', 'zinc_surface', 'building_heating_id', 'extra')]
 class BuildingRoofType extends Model
 {
     use GetValueTrait;
     use GetMyValuesTrait;
     
 
-    protected $fillable = [
-        'building_id', 'roof_type_id', 'input_source_id', 'element_value_id',
-        'roof_surface', 'insulation_roof_surface', 'zinc_surface',
-        'building_heating_id', 'extra',
-    ];
 
     protected $crucialRelations = [
         'roof_type_id',

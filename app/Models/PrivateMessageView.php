@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use App\Services\BuildingCoachStatusService;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use App\Observers\PrivateMessageViewObserver;
@@ -44,14 +45,12 @@ use Illuminate\Database\Eloquent\Model;
  * @method static Builder<static>|PrivateMessageView whereUserId($value)
  * @mixin \Eloquent
  */
+#[Fillable('input_source_id', 'private_message_id', 'user_id', 'to_cooperation_id', 'read_at')]
 #[ObservedBy([PrivateMessageViewObserver::class])]
 class PrivateMessageView extends Model
 {
     use GetMyValuesTrait;
 
-    protected $fillable = [
-        'input_source_id', 'private_message_id', 'user_id', 'to_cooperation_id', 'read_at',
-    ];
 
     protected function casts(): array
     {

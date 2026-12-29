@@ -36,9 +36,12 @@ class CooperationScan extends Pivot
         'small_measures_enabled',
     ];
 
-    protected $casts = [
-        'small_measures_enabled' => 'boolean',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'small_measures_enabled' => 'boolean',
+        ];
+    }
 
     public function cooperation(): BelongsTo
     {

@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Console\Commands\Upgrade;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\SmartTwin\EventType;
 use App\Models\Building;
 use App\Models\InputSource;
@@ -15,12 +17,12 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class FillSmartTwinCurrentPropertiesTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private const COMMAND = 'upgrade:fill-smart-twin-current-properties';
 

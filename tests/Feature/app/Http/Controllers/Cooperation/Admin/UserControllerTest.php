@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Http\Controllers\Cooperation\Admin;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Helpers\HoomdossierSession;
 use App\Helpers\RoleHelper;
 use App\Models\Account;
@@ -26,14 +28,14 @@ use Tests\TestCase;
  * cooperation with SmartTwin. Decision 2026-10-16-smarttwin-registratie-huur-koop-monument (G4b).
  * Also covers which roles the current role may assign.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class UserControllerTest extends TestCase
 {
     use WithFaker,
         RefreshDatabase,
         MocksLvbag;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private array $address = [
         'postal_code' => '3255MC',

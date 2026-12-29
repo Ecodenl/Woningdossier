@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Jobs;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\AdviceSource;
 use App\Jobs\PdfReport;
 use App\Models\Building;
@@ -30,12 +32,12 @@ use Tests\TestCase;
  *
  * The HTML handed to mPDF is what is checked: the PDF itself is compressed.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class PdfReportSmartTwinTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private User $user;
     private Building $building;

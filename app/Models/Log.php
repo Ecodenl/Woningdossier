@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Model;
@@ -32,11 +33,9 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Log whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('loggable_type', 'loggable_id', 'building_id', 'message')]
 class Log extends Model
 {
-    protected $fillable = [
-        'loggable_type', 'loggable_id', 'building_id', 'message',
-    ];
 
     /**
      * Scope a query to return all the logs for a given building id.

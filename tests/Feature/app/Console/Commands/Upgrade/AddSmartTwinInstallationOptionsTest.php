@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Console\Commands\Upgrade;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Models\PvPanelOrientation;
 use App\Models\Service;
 use App\Models\ServiceValue;
@@ -16,12 +18,12 @@ use Tests\TestCase;
  * back everywhere, and added to an existing database on deploy. Decision
  * 2026-11-07-smarttwin-installaties-mapping (V1, P-nieuw).
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class AddSmartTwinInstallationOptionsTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private const COMMAND = 'upgrade:add-smart-twin-installation-options';
 

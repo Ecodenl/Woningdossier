@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Services;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\AdviceSource;
 use App\Models\InputSource;
 use App\Models\MeasureApplication;
@@ -20,12 +22,12 @@ use Tests\TestCase;
  *
  * Without a source set nothing changes, which is what a dossier with no external advice looks like.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class UserActionPlanAdviceOwnershipTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private User $user;
     private InputSource $coach;

@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Services\SmartTwin;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\AdviceSource;
 use App\Enums\SmartTwin\WoonplanState;
 use App\Models\Building;
@@ -20,12 +22,12 @@ use Tests\TestCase;
  * The resident's woonplan while a coach works on it in SmartTwin: locked from the started advice
  * until the coach sets the building to "Uitgevoerd".
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class WoonplanLockTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private Building $building;
     private WoonplanLock $lock;

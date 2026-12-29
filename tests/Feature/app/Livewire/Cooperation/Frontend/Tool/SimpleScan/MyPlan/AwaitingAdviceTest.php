@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Livewire\Cooperation\Frontend\Tool\SimpleScan\MyPlan;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\SmartTwin\EventType;
 use App\Helpers\HoomdossierSession;
 use App\Helpers\RoleHelper;
@@ -27,12 +29,12 @@ use Tests\TestCase;
  * cooperation as a URL default. Deliberately not set here either: that is the situation in which
  * the redirect to the woonplan has to work.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class AwaitingAdviceTest extends TestCase
 {
     use RefreshDatabase;
 
-    public bool $seed = true;
-    public string $seeder = DatabaseSeeder::class;
 
     private Cooperation $cooperation;
     private Building $building;

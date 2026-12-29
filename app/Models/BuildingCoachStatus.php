@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Model;
 
@@ -28,13 +30,11 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|BuildingCoachStatus whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Table('building_coach_statuses')]
+#[Fillable('coach_id', 'status', 'building_id')]
 class BuildingCoachStatus extends Model
 {
-    protected $table = 'building_coach_statuses';
 
-    protected $fillable = [
-        'coach_id', 'status', 'building_id',
-    ];
 
     // status will be set when a coach is added to a building
     const STATUS_ADDED = 'added';

@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Http\Controllers\Cooperation\MyAccount;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Helpers\HoomdossierSession;
 use App\Helpers\RoleHelper;
 use App\Models\Building;
@@ -19,12 +21,12 @@ use Tests\TestCase;
  * The resident's messages. With SmartTwin on, the coach tile from the dashboard sits beside the
  * conversation; with it off the page is what it has always been.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class MessagesControllerTest extends TestCase
 {
     use RefreshDatabase;
 
-    public bool $seed = true;
-    public string $seeder = DatabaseSeeder::class;
 
     private Cooperation $cooperation;
     private Building $building;

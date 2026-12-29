@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use App\Traits\HasShortTrait;
 use App\Traits\Models\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
@@ -43,15 +44,12 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|ToolCalculationResult whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('name', 'help_text')]
 class ToolCalculationResult extends Model
 {
     use HasTranslations,
         HasShortTrait;
 
-    protected $fillable = [
-        'name',
-        'help_text',
-    ];
 
     protected $translatable = [
         'name',

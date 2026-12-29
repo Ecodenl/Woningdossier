@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Http\Controllers\Cooperation\Frontend\Tool\SimpleScan;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\AdviceSource;
 use App\Helpers\HoomdossierSession;
 use App\Helpers\RoleHelper;
@@ -36,12 +38,12 @@ use Tests\TestCase;
  * once the woonplan is SmartTwin's; and "Uitleg berekeningen" saying the calculation is SmartTwin's
  * from then on (decision 2026-10-15-smarttwin-gegevens-woning-pagina).
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class HouseDataPageTest extends TestCase
 {
     use RefreshDatabase;
 
-    public bool $seed = true;
-    public string $seeder = DatabaseSeeder::class;
 
     private Cooperation $cooperation;
     private Building $building;

@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Http\Controllers\Cooperation\Admin\SuperAdmin;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Helpers\HoomdossierSession;
 use App\Helpers\RoleHelper;
 use App\Http\Controllers\Cooperation\Admin\SuperAdmin\SmartTwinSolutionController;
@@ -24,12 +26,12 @@ use Tests\TestCase;
 /**
  * The screen where somebody who knows both catalogues records which measure a SmartTwin product is.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class SmartTwinSolutionControllerTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private const CAVITY = 'Insulate Facade Cavity|SmartTwin:Cavity_Insulation_EPS_Pearls';
     private const SUN_BLINDS = 'Install Sun Blinds|SmartTwin:Screens';

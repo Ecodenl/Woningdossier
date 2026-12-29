@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Jobs;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Helpers\MediaHelper;
 use App\Jobs\PdfReport;
 use App\Models\Cooperation;
@@ -19,12 +21,12 @@ use Plank\Mediable\Facades\MediaUploader;
 use RuntimeException;
 use Tests\TestCase;
 
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class PdfReportTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     protected User $user;
     protected Cooperation $cooperation;

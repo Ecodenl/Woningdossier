@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands\Macros;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Helpers\FileFormats\CsvHelper;
 use App\Imports\ToolQuestionsImport;
 use App\Models\ToolQuestion;
@@ -10,21 +12,11 @@ use Illuminate\Filesystem\FilesystemManager;
 use Illuminate\Support\Facades\Storage;
 use Maatwebsite\Excel\Excel;
 
+#[Signature('macros:import-tool-question-translation')]
+#[Description('This command will update the tool question translations, based on the csv.')]
 class ImportToolQuestionTranslations extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'macros:import-tool-question-translation';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'This command will update the tool question translations, based on the csv.';
 
     /**
      * Execute the console command.

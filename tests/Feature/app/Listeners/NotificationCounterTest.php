@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Listeners;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Events\ParticipantAddedEvent;
 use App\Events\ParticipantRevokedEvent;
 use App\Events\UserAllowedAccessToHisBuilding;
@@ -33,12 +35,12 @@ use Tests\TestCase;
  *
  * @see /notification-counter.md for the complete matrix overview
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class NotificationCounterTest extends TestCase
 {
     use RefreshDatabase;
 
-    public bool $seed = true;
-    public string $seeder = DatabaseSeeder::class;
 
     private Cooperation $cooperation;
     private InputSource $residentInputSource;

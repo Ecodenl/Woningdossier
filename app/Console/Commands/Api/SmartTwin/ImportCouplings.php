@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands\Api\SmartTwin;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Models\Mapping;
 use App\Models\MeasureApplication;
 use App\Models\SmartTwinSolution;
@@ -20,14 +22,11 @@ use Illuminate\Support\Facades\DB;
  * A product already decided on here is kept unless --overwrite is given: the coupling screen may
  * have been used in between, and this should not undo that silently.
  */
+#[Signature('api:smarttwin:import-couplings {path : The file api:smarttwin:export-couplings wrote} {--overwrite : Replace decisions already made here} {--dry-run}')]
+#[Description('Import SmartTwin solution couplings exported from another environment.')]
 class ImportCouplings extends Command
 {
-    protected $signature = 'api:smarttwin:import-couplings
-        {path : The file api:smarttwin:export-couplings wrote}
-        {--overwrite : Replace decisions already made here}
-        {--dry-run}';
 
-    protected $description = 'Import SmartTwin solution couplings exported from another environment.';
 
     public function handle(): int
     {

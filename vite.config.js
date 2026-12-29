@@ -20,6 +20,9 @@ export default defineConfig(({ mode }) => {
             }),
         ],
         server: {
+        watch: {
+            ignored: ['**/storage/framework/views/**'],
+        },
             host: true,
             port: port,
             strictPort: true,

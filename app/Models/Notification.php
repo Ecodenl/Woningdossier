@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use App\Traits\GetMyValuesTrait;
 use App\Traits\GetValueTrait;
@@ -39,17 +40,12 @@ use Illuminate\Database\Eloquent\Model;
  * @method static Builder<static>|Notification whereUuid($value)
  * @mixin \Eloquent
  */
+#[Fillable('type', 'building_id', 'input_source_id', 'uuid')]
 class Notification extends Model
 {
     use GetMyValuesTrait,
         GetValueTrait;
 
-    protected $fillable = [
-        'type',
-        'building_id',
-        'input_source_id',
-        'uuid',
-    ];
 
     # Scopes
     #[Scope]

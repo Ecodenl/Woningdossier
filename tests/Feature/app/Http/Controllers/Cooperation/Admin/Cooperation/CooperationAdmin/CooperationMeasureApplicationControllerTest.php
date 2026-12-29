@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Http\Controllers\Cooperation\Admin\Cooperation\CooperationAdmin;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Helpers\HoomdossierSession;
 use App\Helpers\RoleHelper;
 use App\Models\Account;
@@ -22,13 +24,13 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class CooperationMeasureApplicationControllerTest extends TestCase
 {
     use WithFaker,
         RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     protected $followRedirects = true;
 

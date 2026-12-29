@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use App\Traits\HasShortTrait;
 use App\Traits\Models\HasMappings;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -27,15 +28,13 @@ use Illuminate\Support\Str;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Municipality whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('name', 'short')]
 class Municipality extends Model
 {
     use HasFactory,
         HasShortTrait,
         HasMappings;
 
-    protected $fillable = [
-        'name', 'short',
-    ];
 
     public static function booted()
     {

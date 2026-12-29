@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Services\Verbeterjehuis;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\MappingType;
 use App\Helpers\MyRegulationHelper;
 use App\Models\Building;
@@ -25,12 +27,12 @@ use Tests\TestCase;
 /**
  * HD-18: the small energy saving measures ("Kleine energiebesparende maatregelen") never get a loan.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class SmallEnergySavingMeasureLoanTest extends TestCase
 {
     use RefreshDatabase;
 
-    public bool $seed = true;
-    public string $seeder = DatabaseSeeder::class;
 
     private const int INSULATION = 1503;
 

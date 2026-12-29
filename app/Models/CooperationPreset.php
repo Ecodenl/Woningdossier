@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\RouteKey;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use App\Traits\HasShortTrait;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -26,21 +28,15 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|CooperationPreset whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('title', 'short')]
+#[RouteKey('short')]
 class CooperationPreset extends Model
 {
     use HasShortTrait;
 
-    protected $fillable = [
-        'title', 'short',
-    ];
 
     public function cooperationPresetContents(): HasMany
     {
         return $this->hasMany(CooperationPresetContent::class);
-    }
-
-    public function getRouteKeyName()
-    {
-        return 'short';
     }
 }

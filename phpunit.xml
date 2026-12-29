@@ -12,6 +12,9 @@
     <env name="APP_ENV" value="testing"/>
     <env name="DB_DATABASE" value="testing"/>
     <env name="CACHE_DRIVER" value="array"/>
+    <env name="BROADCAST_CONNECTION" value="null"/>
+    <env name="PULSE_ENABLED" value="false"/>
+    <env name="NIGHTWATCH_ENABLED" value="false"/>
   </php>
   <source>
     <include>

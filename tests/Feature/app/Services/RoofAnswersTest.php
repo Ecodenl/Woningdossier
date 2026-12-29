@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Services;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Models\Building;
 use App\Models\BuildingRoofType;
 use App\Models\InputSource;
@@ -16,12 +18,12 @@ use Tests\TestCase;
 /**
  * How roof answers land in building_roof_types: one row per roof shape, each holding its surfaces.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class RoofAnswersTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private Building $building;
     private InputSource $coach;

@@ -12,8 +12,8 @@ class BuildingDetailsController extends Controller
 {
     public function store(Request $request): RedirectResponse
     {
-        $note = strip_tags($request->get('note'));
-        $buildingId = $request->get('building_id');
+        $note = strip_tags($request->input('note'));
+        $buildingId = $request->input('building_id');
 
         BuildingNotes::create([
             'note' => $note,

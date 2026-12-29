@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Livewire\Cooperation\Frontend\Tool\SimpleScan;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\AdviceSource;
 use App\Helpers\HoomdossierSession;
 use App\Helpers\RoleHelper;
@@ -28,12 +30,12 @@ use Tests\TestCase;
  * SmartTwin's first advice, as SmartTwin answers the steps that would make it so. The small measures
  * they tick are calculated all the same.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class FormSmallMeasuresTest extends TestCase
 {
     use RefreshDatabase;
 
-    public bool $seed = true;
-    public string $seeder = DatabaseSeeder::class;
 
     private Building $building;
 

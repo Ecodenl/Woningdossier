@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Console\Commands\Api\SmartTwin;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Models\SmartTwinSolution;
 use App\Services\SmartTwin\Api\Resources\Advice;
 use App\Services\SmartTwin\Api\SmartTwinApi;
@@ -15,19 +17,12 @@ use Tests\TestCase;
  * Importing the catalogue. Coupling is not this command's business — that is the screen's, and a
  * command deciding it too would undo their work on every run.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class ImportSolutionsTest extends TestCase
 {
     use RefreshDatabase;
 
-    /**
-     * This command needs nothing seeded, but the suite does.
-     *
-     * RefreshDatabase migrates once per process and only the first test class to run decides
-     * whether that migration seeds. This file sorts first of all feature tests, so leaving it
-     * unseeded leaves every later test without roles, elements or measures.
-     */
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private const CAVITY = 'Insulate Facade Cavity|SmartTwin:Cavity_Insulation_EPS_Pearls';
     private const SUN_BLINDS = 'Install Sun Blinds|SmartTwin:Screens';

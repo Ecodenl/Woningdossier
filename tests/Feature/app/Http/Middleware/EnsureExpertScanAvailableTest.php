@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Http\Middleware;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\AdviceSource;
 use App\Helpers\HoomdossierSession;
 use App\Helpers\RoleHelper;
@@ -22,12 +24,12 @@ use Tests\TestCase;
  * The expert scan closes when the woonplan goes over to SmartTwin, not when the cooperation takes
  * SmartTwin on: a finished dossier that never goes through SmartTwin keeps it.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class EnsureExpertScanAvailableTest extends TestCase
 {
     use RefreshDatabase;
 
-    public bool $seed = true;
-    public string $seeder = DatabaseSeeder::class;
 
     private Cooperation $cooperation;
     private Building $building;

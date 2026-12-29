@@ -7,7 +7,10 @@ use Monolog\Handler\SyslogUdpHandler;
 
 return [
 
-    'deprecations' => env('LOG_DEPRECATIONS_CHANNEL', 'null'),
+    'deprecations' => [
+        'channel' => env('LOG_DEPRECATIONS_CHANNEL', 'null'),
+        'trace' => env('LOG_DEPRECATIONS_TRACE', false),
+    ],
 
     'channels' => [
         'api' => [

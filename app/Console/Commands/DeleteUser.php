@@ -2,26 +2,18 @@
 
 namespace App\Console\Commands;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Support\Facades\Log;
 use App\Models\User;
 use App\Services\UserService;
 use Illuminate\Console\Command;
 
+#[Signature('user:delete {user : User ID or range (e.g. 10-15)}')]
+#[Description('Delete one or a range of users')]
 class DeleteUser extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'user:delete {user : User ID or range (e.g. 10-15)}';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Delete one or a range of users';
 
     /**
      * Execute the console command.

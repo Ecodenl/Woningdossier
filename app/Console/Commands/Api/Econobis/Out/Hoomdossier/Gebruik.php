@@ -2,26 +2,18 @@
 
 namespace App\Console\Commands\Api\Econobis\Out\Hoomdossier;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Jobs\Econobis\Out\SendBuildingFilledInAnswersToEconobis;
 use App\Models\User;
 use Illuminate\Support\Carbon;
 use Illuminate\Console\Command;
 
+#[Signature('api:econobis:out:hoomdossier:gebruik')]
+#[Description('Send the "gebruik" (filled in answers) to Econobis, will take all users that have changed their tool in the last 12 hours.')]
 class Gebruik extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'api:econobis:out:hoomdossier:gebruik';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Send the "gebruik" (filled in answers) to Econobis, will take all users that have changed their tool in the last 12 hours.';
 
     /**
      * Execute the console command.

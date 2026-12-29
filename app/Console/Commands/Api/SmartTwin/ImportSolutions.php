@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands\Api\SmartTwin;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Helpers\Hoomdossier;
 use App\Models\SmartTwinSolution;
 use App\Services\SmartTwin\Api\SmartTwinApi;
@@ -21,11 +23,11 @@ use Illuminate\Support\Facades\Log;
  * has to keep resolving; a product the catalogue no longer holds is reported instead, and the screen
  * marks it.
  */
+#[Signature('api:smarttwin:import-solutions {--dry-run}')]
+#[Description('Import the SmartTwin solution catalogue.')]
 class ImportSolutions extends Command
 {
-    protected $signature = 'api:smarttwin:import-solutions {--dry-run}';
 
-    protected $description = 'Import the SmartTwin solution catalogue.';
 
     public function handle(SmartTwinApi $api): int
     {

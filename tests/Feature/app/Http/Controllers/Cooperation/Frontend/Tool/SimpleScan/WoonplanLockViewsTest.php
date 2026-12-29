@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Http\Controllers\Cooperation\Frontend\Tool\SimpleScan;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\AdviceSource;
 use App\Enums\SmartTwin\WoonplanState;
 use App\Helpers\HoomdossierSession;
@@ -29,12 +31,12 @@ use Tests\TestCase;
  * design: "Nog even geduld" before the coach delivers a plan, the plan locked while the coach is not
  * done, and the plan open again once the coach is.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class WoonplanLockViewsTest extends TestCase
 {
     use RefreshDatabase;
 
-    public bool $seed = true;
-    public string $seeder = DatabaseSeeder::class;
 
     private Cooperation $cooperation;
     private Building $building;

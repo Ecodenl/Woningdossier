@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Console\Commands\Api\SmartTwin;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Models\Mapping;
 use App\Models\MeasureApplication;
 use App\Models\SmartTwinSolution;
@@ -14,16 +16,12 @@ use Tests\TestCase;
  * Taking the decisions of the coupling screen from one environment to another. Named by SmartTwin id
  * and measure short, never by database id, and coupling only what the catalogue here holds.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class CouplingsTransferTest extends TestCase
 {
     use RefreshDatabase;
 
-    /**
-     * This file sorts before ImportSolutionsTest, so it is the first test class to run and decides
-     * whether the one migration of the process seeds. See ImportSolutionsTest.
-     */
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private const CAVITY = 'Insulate Facade Cavity|SmartTwin:Cavity_Insulation_EPS_Pearls';
     private const FACADE = 'Insulate Facade Exterior|SmartTwin:Facade_Insulation_EPS_100';

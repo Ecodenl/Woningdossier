@@ -80,7 +80,7 @@ class UserController extends Controller
      */
     public function destroy(Cooperation $cooperation, Request $request)
     {
-        $userId = $request->get('user_id');
+        $userId = $request->input('user_id');
 
         $user = User::find($userId);
 

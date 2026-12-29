@@ -48,7 +48,7 @@ return Application::configure(basePath: dirname(__DIR__))
         });
         $middleware->redirectUsersTo(AppServiceProvider::HOME);
 
-        $middleware->validateCsrfTokens(except: [
+        $middleware->preventRequestForgery(except: [
             'tool/wall-insulation/calculate',
             'tool/insulated-glazing/calculate',
             'tool/floor-insulation/calculate',
@@ -100,6 +100,9 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
+        $exceptions->shouldRenderJsonWhen(
+            fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
+        );
         Integration::handles($exceptions);
 
         $exceptions->dontReport([

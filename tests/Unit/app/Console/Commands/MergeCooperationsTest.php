@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\app\Console\Commands;
 
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Helpers\Arr;
 use App\Helpers\RoleHelper;
 use App\Models\CooperationScan;
@@ -26,11 +27,11 @@ use Symfony\Component\Console\Exception\RuntimeException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
+#[Seed]
 final class MergeCooperationsTest extends TestCase
 {
     use RefreshDatabase;
 
-    public bool $seed = true;
 
     public static function missingArgumentsAbortsCommandTestProvider(): array
     {

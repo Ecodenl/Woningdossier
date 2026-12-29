@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Cooperation\Admin\Cooperation\CooperationAdmin;
 
+use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -96,10 +97,9 @@ class CooperationMeasureApplicationController extends Controller
             ->with('success', __('cooperation/admin/cooperation/cooperation-admin/cooperation-measure-applications.update.success'));
     }
 
+    #[Authorize('delete', 'cooperationMeasureApplication')]
     public function destroy(Cooperation $cooperation, CooperationMeasureApplication $cooperationMeasureApplication): RedirectResponse
     {
-        Gate::authorize('delete', $cooperationMeasureApplication);
-
         // First we soft delete it, this makes it impossible for users to add it.
         $cooperationMeasureApplication->delete();
 

@@ -2,27 +2,19 @@
 
 namespace App\Console\Commands;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Models\User;
 use App\Services\UserService;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Log;
 
+#[Signature('user:merge {userId1} {userId2}')]
+#[Description('Merge two users within the same cooperation. The first user has the \'truth\' whenever in doubt')]
 class MergeUsers extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'user:merge {userId1} {userId2}';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Merge two users within the same cooperation. The first user has the \'truth\' whenever in doubt';
 
     /**
      * Execute the console command.

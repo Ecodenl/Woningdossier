@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use App\Observers\BuildingElementObserver;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -49,6 +50,7 @@ use OwenIt\Auditing\Contracts\Auditable;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|BuildingElement whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('building_id', 'input_source_id', 'element_id', 'element_value_id', 'extra')]
 #[ObservedBy([BuildingElementObserver::class])]
 class BuildingElement extends Model implements Auditable
 {
@@ -58,7 +60,6 @@ class BuildingElement extends Model implements Auditable
         GetMyValuesTrait,
         \App\Traits\Models\Auditable;
 
-    protected $fillable = ['building_id', 'input_source_id', 'element_id', 'element_value_id', 'extra'];
 
     /**
      * Get the attributes that should be cast.

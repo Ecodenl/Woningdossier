@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Services\SmartTwin\Mapping\Mappers;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Models\Element;
 use App\Services\SmartTwin\Mapping\Mappers\CrawlspaceHeight;
 use App\Services\SmartTwin\Mapping\Mappers\ElementValues;
@@ -13,12 +15,12 @@ use Tests\TestCase;
  * The one step in the mapping that goes to the database: element value ids differ per environment,
  * the calculate values the mapping reasons in do not.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class ElementValuesTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private ElementValues $elementValues;
 

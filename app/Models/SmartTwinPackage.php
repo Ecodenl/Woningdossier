@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use App\Enums\AdviceSource;
 use App\Services\UserActionPlanAdviceService;
 use Illuminate\Database\Eloquent\Model;
@@ -52,23 +54,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|SmartTwinPackage whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Table('smarttwin_packages')]
+#[Fillable('building_id', 'input_source_id', 'measure_application_ids', 'current_result', 'current_properties', 'scenario_result', 'total_cost_with_tax', 'energy_cost_savings_per_month', 'total_subsidy', 'subsidies', 'imported_at')]
 class SmartTwinPackage extends Model
 {
-    protected $table = 'smarttwin_packages';
 
-    protected $fillable = [
-        'building_id',
-        'input_source_id',
-        'measure_application_ids',
-        'current_result',
-        'current_properties',
-        'scenario_result',
-        'total_cost_with_tax',
-        'energy_cost_savings_per_month',
-        'total_subsidy',
-        'subsidies',
-        'imported_at',
-    ];
 
     protected function casts(): array
     {

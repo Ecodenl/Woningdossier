@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use App\Traits\GetMyValuesTrait;
 use App\Traits\GetValueTrait;
 use Illuminate\Database\Eloquent\Model;
@@ -39,15 +40,13 @@ use OwenIt\Auditing\Contracts\Auditable;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|CompletedStep whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('user_id', 'step_id', 'building_id', 'input_source_id')]
 class CompletedStep extends Model implements Auditable
 {
     use GetMyValuesTrait,
         GetValueTrait,
         \App\Traits\Models\Auditable;
 
-    public $fillable = [
-        'user_id', 'step_id', 'building_id', 'input_source_id',
-    ];
 
     # Relations
     public function building(): BelongsTo

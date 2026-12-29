@@ -76,9 +76,9 @@ class PrivateMessageService
      */
     public static function createConversationRequest(Building $building, User $user, Request $request): void
     {
-        $message = strip_tags($request->get('message', ''));
-        $measureApplicationName = $request->get('measure_application_name', null);
-        $messagePrefix = self::getMessagePrefix($request->get('request_type', ''));
+        $message = strip_tags($request->input('message', ''));
+        $measureApplicationName = $request->input('measure_application_name', null);
+        $messagePrefix = self::getMessagePrefix($request->input('request_type', ''));
         $message = is_null($measureApplicationName)
             ? "<b>{$messagePrefix}: </b>$message"
             : "<b>{$measureApplicationName}: </b>{$message}";

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use App\Traits\GetMyValuesTrait;
 use App\Traits\GetValueTrait;
@@ -49,15 +50,13 @@ use OwenIt\Auditing\Contracts\Auditable;
  * @method static Builder<static>|UserCost whereUserId($value)
  * @mixin \Eloquent
  */
+#[Fillable('user_id', 'input_source_id', 'advisable_type', 'advisable_id', 'own_total', 'subsidy_total')]
 class UserCost extends Model implements Auditable
 {
     use GetValueTrait,
         GetMyValuesTrait,
         \App\Traits\Models\Auditable;
 
-    public $fillable = [
-        'user_id', 'input_source_id', 'advisable_type', 'advisable_id', 'own_total', 'subsidy_total',
-    ];
 
     # Scopes
     #[Scope]

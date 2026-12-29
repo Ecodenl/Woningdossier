@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Livewire\Cooperation\Frontend\Tool\SimpleScan\MyPlan;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\AdviceSource;
 use App\Helpers\HoomdossierSession;
 use App\Helpers\RoleHelper;
@@ -32,12 +34,12 @@ use Tests\TestCase;
  * The measure keeps the index the form had while it was new, so an error left behind shows up on
  * the saved measure when it is opened again.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class CustomMeasureValidationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public bool $seed = true;
-    public string $seeder = DatabaseSeeder::class;
 
     private const string INFO = 'customMeasureApplicationsFormData.0.info';
     private const string COSTS_FROM = 'customMeasureApplicationsFormData.0.costs.from';

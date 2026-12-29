@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands\Upgrade;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Helpers\KengetallenCodes;
 use App\Models\Step;
 use App\Models\ToolQuestion;
@@ -10,21 +12,11 @@ use Illuminate\Console\Command;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\DB;
 
+#[Signature('buildings:complete-gas-electricity-sub-step')]
+#[Description('Completes the gas-electricity substep for eligible buildings and its relevant input sources.')]
 class CompleteGasElectricityCostOnRelevantBuildings extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'buildings:complete-gas-electricity-sub-step';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Completes the gas-electricity substep for eligible buildings and its relevant input sources.';
 
     /**
      * Execute the console command.

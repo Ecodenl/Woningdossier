@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\database\Seeders;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Models\Element;
 use App\Models\ElementValue;
 use App\Models\SubSteppable;
@@ -16,12 +18,12 @@ use Tests\TestCase;
  * insulated, so the expert scan has to ask what it asks for Geen: the crawlspace, the measure, the
  * results. Otherwise the resident picks it and the step goes quiet.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class PoorInsulationFollowUpTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     public static function elementProvider(): array
     {

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use App\Observers\CooperationMeasureApplicationObserver;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
@@ -63,6 +64,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @method static Builder<static>|CooperationMeasureApplication withoutTrashed()
  * @mixin \Eloquent
  */
+#[Fillable('name', 'info', 'costs', 'savings_money', 'extra', 'cooperation_id', 'is_extensive_measure', 'is_deletable')]
 #[ObservedBy([CooperationMeasureApplicationObserver::class])]
 class CooperationMeasureApplication extends Model
 {
@@ -73,9 +75,6 @@ class CooperationMeasureApplication extends Model
 
     protected $translatable = ['name', 'info'];
 
-    protected $fillable = [
-        'name', 'info', 'costs', 'savings_money', 'extra', 'cooperation_id', 'is_extensive_measure', 'is_deletable',
-    ];
 
     protected function casts(): array
     {

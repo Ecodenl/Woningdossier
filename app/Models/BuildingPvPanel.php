@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Traits\GetMyValuesTrait;
 use App\Traits\GetValueTrait;
@@ -48,22 +49,13 @@ use OwenIt\Auditing\Contracts\Auditable;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|BuildingPvPanel whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('building_id', 'input_source_id', 'peak_power', 'number', 'total_installed_power', 'pv_panel_orientation_id', 'angle', 'comment')]
 class BuildingPvPanel extends Model implements Auditable
 {
     use GetValueTrait,
         GetMyValuesTrait,
         \App\Traits\Models\Auditable;
 
-    protected $fillable = [
-        'building_id',
-        'input_source_id',
-        'peak_power',
-        'number',
-        'total_installed_power',
-        'pv_panel_orientation_id',
-        'angle',
-        'comment',
-    ];
 
     public function building(): BelongsTo
     {

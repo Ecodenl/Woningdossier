@@ -2,6 +2,8 @@
 
 namespace App\Jobs\SmartTwin\Out;
 
+use Illuminate\Queue\Attributes\Backoff;
+use Illuminate\Queue\Attributes\Tries;
 use App\Helpers\Hoomdossier;
 use App\Helpers\Queue;
 use App\Models\Building;
@@ -26,13 +28,13 @@ use Throwable;
  * anyone answered: it is as true after a reset as before, and a reset is one of the moments to
  * fetch it.
  */
+#[Tries(3)]
+#[Backoff(60)]
 class GetBuildingData implements ShouldQueue
 {
     use Queueable;
 
-    public $tries = 3;
 
-    public $backoff = 60;
 
     public function __construct(public Building $building, public InputSource $inputSource)
     {

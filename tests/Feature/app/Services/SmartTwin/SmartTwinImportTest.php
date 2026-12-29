@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Services\SmartTwin;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\AdviceSource;
 use App\Enums\GlassType;
 use App\Enums\MappingType;
@@ -50,13 +52,13 @@ use Tests\TestCase;
  * both roofs. The facade improves without a solution and the floor has a solution without
  * improving — the two disagreements that dossier really has.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class SmartTwinImportTest extends TestCase
 {
     use RefreshDatabase;
     use CouplesSolutions;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private const FLOOR = 'Insulate Ground Floor|SmartTwin:Ground_Floor_Insulation_PUR_100';
     private const FLAT_ROOF = 'Insulate Flat Roof Outside|SmartTwin:Flat_Roof_Exterior_Insulation_PIR_100';

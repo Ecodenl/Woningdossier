@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use App\Traits\HasShortTrait;
 use App\Traits\Models\HasOrder;
@@ -49,6 +50,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @method static Builder<static>|ToolQuestionCustomValue whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('name', 'short', 'order', 'validation', 'options', 'tool_question_id', 'show', 'extra')]
 class ToolQuestionCustomValue extends Model
 {
     use HasFactory,
@@ -60,16 +62,6 @@ class ToolQuestionCustomValue extends Model
         'name'
     ];
 
-    protected $fillable = [
-        'name',
-        'short',
-        'order',
-        'validation',
-        'options',
-        'tool_question_id',
-        'show',
-        'extra',
-    ];
 
     protected function casts(): array
     {

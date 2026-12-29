@@ -70,7 +70,7 @@ class RegisteredUserController extends \Laravel\Fortify\Http\Controllers\Registe
     {
         $cooperationToCheckFor = $forCooperation instanceof Cooperation ? $forCooperation : $cooperation;
 
-        $email = $request->get('email');
+        $email = $request->input('email');
         $account = Account::where('email', $email)->first();
 
         $response = [

@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Livewire\Cooperation\Frontend\Tool\SimpleScan\MyPlan;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\AdviceSource;
 use App\Helpers\HoomdossierSession;
 use App\Helpers\RoleHelper;
@@ -26,12 +28,12 @@ use Tests\TestCase;
  * Moving a card in the woonplan: after the switch for resident, coach and master at once, whoever
  * moves it; before the switch for whoever moves it and master, as it always was.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class SharedWoonplanActionsTest extends TestCase
 {
     use RefreshDatabase;
 
-    public bool $seed = true;
-    public string $seeder = DatabaseSeeder::class;
 
     private Building $building;
 

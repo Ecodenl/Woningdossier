@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Traits\GetMyValuesTrait;
@@ -41,6 +42,7 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|BuildingVentilation whereUsage($value)
  * @mixin \Eloquent
  */
+#[Fillable('building_id', 'input_source_id', 'how', 'living_situation', 'usage')]
 class BuildingVentilation extends Model
 {
     use HasFactory;
@@ -48,9 +50,6 @@ class BuildingVentilation extends Model
     use GetMyValuesTrait;
     use GetValueTrait;
 
-    protected $fillable = [
-        'building_id', 'input_source_id', 'how', 'living_situation', 'usage',
-    ];
 
     protected function casts(): array
     {

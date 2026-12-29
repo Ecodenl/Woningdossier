@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands\Api\SmartTwin;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Models\Mapping;
 use App\Models\MeasureApplication;
 use App\Models\SmartTwinSolution;
@@ -19,11 +21,11 @@ use Illuminate\Support\Carbon;
  * Only decisions are written. A product nobody has looked at yet has no row in mappings, and leaving
  * it out keeps it an open decision on the other side.
  */
+#[Signature('api:smarttwin:export-couplings {path : The file to write the couplings to}')]
+#[Description('Export the SmartTwin solution couplings to a file.')]
 class ExportCouplings extends Command
 {
-    protected $signature = 'api:smarttwin:export-couplings {path : The file to write the couplings to}';
 
-    protected $description = 'Export the SmartTwin solution couplings to a file.';
 
     public function handle(): int
     {

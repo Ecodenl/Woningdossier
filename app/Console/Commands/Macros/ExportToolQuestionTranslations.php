@@ -2,26 +2,18 @@
 
 namespace App\Console\Commands\Macros;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Exports\ToolQuestionsExport;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Storage;
 use Maatwebsite\Excel\Excel;
 
+#[Signature('macros:export-tool-question-translations')]
+#[Description('Export the tool questions with its translations')]
 class ExportToolQuestionTranslations extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'macros:export-tool-question-translations';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Export the tool questions with its translations';
 
     /**
      * Execute the console command.

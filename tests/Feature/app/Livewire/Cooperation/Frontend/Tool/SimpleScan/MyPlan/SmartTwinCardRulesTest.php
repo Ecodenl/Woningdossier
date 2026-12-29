@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Livewire\Cooperation\Frontend\Tool\SimpleScan\MyPlan;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\AdviceSource;
 use App\Helpers\HoomdossierSession;
 use App\Helpers\RoleHelper;
@@ -38,12 +40,12 @@ use Tests\TestCase;
  * or small measure move freely between "Nu aanpakken" and "Later uitvoeren" and may go in the trash,
  * and into "In orde" asks for the "uitgevoerd" popup instead of moving.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class SmartTwinCardRulesTest extends TestCase
 {
     use RefreshDatabase;
 
-    public bool $seed = true;
-    public string $seeder = DatabaseSeeder::class;
 
     private Building $building;
 

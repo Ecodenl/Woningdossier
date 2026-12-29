@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Model;
@@ -28,11 +29,9 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|BuildingStatus whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('status_id', 'building_id', 'appointment_date')]
 class BuildingStatus extends Model
 {
-    protected $fillable = [
-        'status_id', 'building_id', 'appointment_date',
-    ];
 
     protected $with = [
         'status',

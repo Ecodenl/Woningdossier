@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Console\Commands\Upgrade;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Models\Element;
 use App\Models\ElementValue;
 use App\Models\ToolQuestion;
@@ -14,12 +16,12 @@ use Tests\TestCase;
  * The seeder already produces the end state, so these tests take the new options out first, as on a
  * database deployed before them, and let the command and a deploy put them back.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class AddSmartTwinGlazingOptionsTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private const COMMAND = 'upgrade:add-smart-twin-glazing-options';
 

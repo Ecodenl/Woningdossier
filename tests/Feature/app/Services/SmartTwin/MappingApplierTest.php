@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Services\SmartTwin;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\AdviceSource;
 use App\Enums\SmartTwin\MappingStatus;
 use App\Enums\SmartTwin\MappingTarget;
@@ -27,12 +29,12 @@ use Tests\TestCase;
  * to the master input source — the one the rest of the dossier reads. Advised measures go into the
  * action plan marked as ours, so a recalculation neither deletes them nor duplicates them.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class MappingApplierTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private Building $building;
     private InputSource $coach;

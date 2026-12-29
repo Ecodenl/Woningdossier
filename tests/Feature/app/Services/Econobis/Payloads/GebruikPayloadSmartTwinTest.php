@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Services\Econobis\Payloads;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Models\Building;
 use App\Models\InputSource;
 use App\Models\SmartTwinPackage;
@@ -18,12 +20,12 @@ use Tests\TestCase;
  * Econobis gets SmartTwin's calculated usage next to the actual usage, under a key of its own
  * (decision 2026-11-10-smarttwin-huidige-toestand-indeling, H10 and H12).
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class GebruikPayloadSmartTwinTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private Building $building;
 

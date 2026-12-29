@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands\Tool;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Helpers\Queue;
 use App\Jobs\Middleware\CheckLastResetAt;
 use App\Jobs\ProcessRecalculate;
@@ -14,26 +16,11 @@ use App\Services\Models\NotificationService;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 
+#[Signature('tool:recalculate {--user=* : The ID\'s of the users } {--input-source=* : Input source shorts, will only use the given input sources. When left empty all input sources will be used.} {--cooperation= : Expects a cooperation ID, will be used to recalculate each user from the cooperation, can be combined with step short, input source and old advice params.} {--with-old-advices=true : If you want to keep the current categories, keep this set on true.} {--step-short=* : If you only want to recalculate specific steps, pass the shorts here.}')]
+#[Description('Command to calculate / recalculate advices for a user or cooperation')]
 class RecalculateForUser extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'tool:recalculate 
-    {--user=* : The ID\'s of the users }
-    {--input-source=* : Input source shorts, will only use the given input sources. When left empty all input sources will be used.} 
-    {--cooperation= : Expects a cooperation ID, will be used to recalculate each user from the cooperation, can be combined with step short, input source and old advice params.}
-    {--with-old-advices=true : If you want to keep the current categories, keep this set on true.}
-    {--step-short=* : If you only want to recalculate specific steps, pass the shorts here.}';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Command to calculate / recalculate advices for a user or cooperation';
 
     /**
      * Execute the console command.

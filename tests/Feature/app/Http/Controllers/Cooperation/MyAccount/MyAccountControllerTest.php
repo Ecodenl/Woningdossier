@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Http\Controllers\Cooperation\MyAccount;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Helpers\HoomdossierSession;
 use App\Helpers\RoleHelper;
 use App\Models\Building;
@@ -19,12 +21,12 @@ use Tests\TestCase;
  * The bottom of 'My account' is the one place a resident detaches a coach, so every attached coach
  * has to be listed there.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class MyAccountControllerTest extends TestCase
 {
     use RefreshDatabase;
 
-    public bool $seed = true;
-    public string $seeder = DatabaseSeeder::class;
 
     private Cooperation $cooperation;
     private Building $building;

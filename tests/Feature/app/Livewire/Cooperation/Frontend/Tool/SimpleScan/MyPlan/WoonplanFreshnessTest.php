@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Livewire\Cooperation\Frontend\Tool\SimpleScan\MyPlan;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Enums\SmartTwin\EventType;
 use App\Helpers\HoomdossierSession;
 use App\Helpers\RoleHelper;
@@ -27,12 +29,12 @@ use Tests\TestCase;
  * Like AwaitingAdviceTest, the cooperation is deliberately not set as a URL default: the poll comes
  * in on /livewire/update, outside the cooperation middleware.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class WoonplanFreshnessTest extends TestCase
 {
     use RefreshDatabase;
 
-    public bool $seed = true;
-    public string $seeder = DatabaseSeeder::class;
 
     private Cooperation $cooperation;
     private Building $building;

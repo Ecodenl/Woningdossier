@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use App\Observers\ToolQuestionAnswerObserver;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use App\Traits\GetMyValuesTrait;
@@ -46,6 +47,7 @@ use OwenIt\Auditing\Contracts\Auditable;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|ToolQuestionAnswer whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('building_id', 'input_source_id', 'tool_question_id', 'tool_question_custom_value_id', 'answer')]
 #[ObservedBy([ToolQuestionAnswerObserver::class])]
 class ToolQuestionAnswer extends Model implements Auditable
 {
@@ -53,9 +55,6 @@ class ToolQuestionAnswer extends Model implements Auditable
         GetMyValuesTrait,
         \App\Traits\Models\Auditable;
 
-    protected $fillable = [
-        'building_id', 'input_source_id', 'tool_question_id', 'tool_question_custom_value_id', 'answer',
-    ];
 
     public function building(): BelongsTo
     {

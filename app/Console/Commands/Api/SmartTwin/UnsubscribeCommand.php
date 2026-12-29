@@ -2,15 +2,16 @@
 
 namespace App\Console\Commands\Api\SmartTwin;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Services\SmartTwin\Api\SmartTwinApi;
 use Illuminate\Console\Command;
 
+#[Signature('api:smarttwin:unsubscribe {subscriptionId? : The subscription ID to cancel (defaults to SMARTTWIN_SUBSCRIPTION_ID)}')]
+#[Description('Cancel an event subscription with the SmartTwin API.')]
 class UnsubscribeCommand extends Command
 {
-    protected $signature = 'api:smarttwin:unsubscribe
-                            {subscriptionId? : The subscription ID to cancel (defaults to SMARTTWIN_SUBSCRIPTION_ID)}';
 
-    protected $description = 'Cancel an event subscription with the SmartTwin API.';
 
     public function handle(SmartTwinApi $api): int
     {

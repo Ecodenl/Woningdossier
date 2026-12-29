@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Services\SmartTwin\Mapping\Elements;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Services\SmartTwin\Mapping\Elements\AdvisedElements;
 use App\Services\SmartTwin\Mapping\Elements\Element;
 use App\Services\SmartTwin\Mapping\Elements\RoofShape;
@@ -14,13 +16,13 @@ use Tests\TestCase;
  * Which parts of the dwelling the solutions of a response work on, through their coupled measure.
  * The solution ids are the three of the first example response.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class AdvisedElementsTest extends TestCase
 {
     use RefreshDatabase;
     use CouplesSolutions;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private const FLOOR = 'Insulate Ground Floor|SmartTwin:Ground_Floor_Insulation_PUR_100';
     private const FLAT_ROOF = 'Insulate Flat Roof Outside|SmartTwin:Flat_Roof_Exterior_Insulation_PIR_100';

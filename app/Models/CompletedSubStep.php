@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use App\Observers\CompletedSubStepObserver;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use App\Traits\GetMyValuesTrait;
@@ -41,6 +42,7 @@ use OwenIt\Auditing\Contracts\Auditable;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|CompletedSubStep whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[Fillable('sub_step_id', 'building_id', 'input_source_id')]
 #[ObservedBy([CompletedSubStepObserver::class])]
 class CompletedSubStep extends Model implements Auditable
 {
@@ -48,7 +50,6 @@ class CompletedSubStep extends Model implements Auditable
         GetValueTrait,
         \App\Traits\Models\Auditable;
 
-    protected $fillable = ['sub_step_id', 'building_id', 'input_source_id'];
 
     # Relations
     public function inputSource(): BelongsTo

@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use App\Enums\MappingType;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
@@ -37,16 +39,11 @@ use Illuminate\Database\Eloquent\Model;
  * @method static Builder<static>|SmartTwinSolution withdrawn()
  * @mixin \Eloquent
  */
+#[Table('smarttwin_solutions')]
+#[Fillable('external_id', 'name', 'kind', 'last_seen_at')]
 class SmartTwinSolution extends Model
 {
-    protected $table = 'smarttwin_solutions';
 
-    protected $fillable = [
-        'external_id',
-        'name',
-        'kind',
-        'last_seen_at',
-    ];
 
     /**
      * A solution id reads as `<kind of measure>|<provider>:<product>`, for instance

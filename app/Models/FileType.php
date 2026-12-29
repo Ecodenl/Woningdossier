@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\RouteKey;
 use App\Traits\HasShortTrait;
 use App\Traits\Models\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
@@ -41,6 +42,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|FileType whereUpdatedAt($value)
  * @mixin \Eloquent
  */
+#[RouteKey('short')]
 class FileType extends Model
 {
     use HasTranslations, HasShortTrait;
@@ -56,10 +58,6 @@ class FileType extends Model
         ];
     }
 
-    public function getRouteKeyName()
-    {
-        return 'short';
-    }
 
     /**
      * Return the belongsto relationship on a categort.

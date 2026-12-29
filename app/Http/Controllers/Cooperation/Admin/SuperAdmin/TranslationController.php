@@ -65,7 +65,7 @@ class TranslationController extends Controller
 
     public function update(Request $request, Cooperation $cooperation, $group): RedirectResponse
     {
-        $languageLinesData = $request->get('language_lines', []);
+        $languageLinesData = $request->input('language_lines', []);
 
         foreach ($languageLinesData as $locale => $languageLineData) {
             foreach ($languageLineData as $type => $languageLines) {

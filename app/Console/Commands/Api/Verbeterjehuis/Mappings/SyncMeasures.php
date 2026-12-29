@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands\Api\Verbeterjehuis\Mappings;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use App\Helpers\Wrapper;
 use App\Models\MeasureApplication;
 use App\Services\MappingService;
@@ -9,21 +11,11 @@ use App\Services\Verbeterjehuis\RegulationService;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 
+#[Signature('api:verbeterjehuis:mapping:sync-measures')]
+#[Description('This command will map our MeasureApplications to the correct target groups.')]
 class SyncMeasures extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'api:verbeterjehuis:mapping:sync-measures';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'This command will map our MeasureApplications to the correct target groups.';
 
     /**
      * Execute the console command.

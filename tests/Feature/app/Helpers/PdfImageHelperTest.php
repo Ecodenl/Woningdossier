@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Helpers;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Helpers\MediaHelper;
 use App\Helpers\PdfImageHelper;
 use App\Models\Cooperation;
@@ -13,12 +15,12 @@ use Illuminate\Support\Facades\Storage;
 use Plank\Mediable\Facades\MediaUploader;
 use Tests\TestCase;
 
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class PdfImageHelperTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     protected Cooperation $cooperation;
 

@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Livewire\Cooperation\Frontend\Dashboard;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Helpers\HoomdossierSession;
 use App\Helpers\MediaHelper;
 use App\Helpers\RoleHelper;
@@ -25,12 +27,12 @@ use Tests\TestCase;
  * Taking the photo of the house off the dashboard. Who may do so is the policy's business; these
  * check that the dashboard follows it, both in the button it shows and in the action behind it.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class BuildingImageTest extends TestCase
 {
     use RefreshDatabase;
 
-    public bool $seed = true;
-    public string $seeder = DatabaseSeeder::class;
 
     private Cooperation $cooperation;
     private Building $building;

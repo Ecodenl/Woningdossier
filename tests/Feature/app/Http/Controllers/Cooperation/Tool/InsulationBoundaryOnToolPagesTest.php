@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Http\Controllers\Cooperation\Tool;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Helpers\HoomdossierSession;
 use App\Helpers\RoleHelper;
 use App\Http\Middleware\EnsureQuickScanCompleted;
@@ -23,12 +25,12 @@ use Tests\TestCase;
  * insulated roof it needs nothing, while the calculation advises it. The pages read the boundary off
  * the same place the calculation does.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class InsulationBoundaryOnToolPagesTest extends TestCase
 {
     use RefreshDatabase;
 
-    public bool $seed = true;
-    public string $seeder = DatabaseSeeder::class;
 
     private Cooperation $cooperation;
     private Building $building;

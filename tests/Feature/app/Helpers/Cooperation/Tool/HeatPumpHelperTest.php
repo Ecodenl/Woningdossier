@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\app\Helpers\Cooperation\Tool;
 
+use Illuminate\Foundation\Testing\Attributes\Seeder;
+use Illuminate\Foundation\Testing\Attributes\Seed;
 use App\Helpers\Cooperation\Tool\HeatPumpHelper;
 use App\Models\Building;
 use App\Models\Cooperation;
@@ -20,12 +22,12 @@ use Tests\TestCase;
  * The expert branch of the heat pump advice. The calculations only know the six original heat pump
  * types; the ones SmartTwin added have no calculate value and get no calculated advice.
  */
+#[Seed]
+#[Seeder(DatabaseSeeder::class)]
 final class HeatPumpHelperTest extends TestCase
 {
     use RefreshDatabase;
 
-    public $seed = true;
-    public $seeder = DatabaseSeeder::class;
 
     private User $user;
 

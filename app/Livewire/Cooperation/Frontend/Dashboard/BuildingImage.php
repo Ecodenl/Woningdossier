@@ -146,7 +146,7 @@ class BuildingImage extends Component
 
     private function discardUpload(): void
     {
-        optional($this->photo)->delete();
+        $this->photo?->delete();
         $this->photo = null;
     }
 }

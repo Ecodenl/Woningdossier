@@ -1,7 +1,9 @@
+*.log
 /scratches
 /node_modules
 /public/hot
 /public/build
+/public/fonts-manifest.dev.json
 /public/storage
 /storage/*.key
 /storage/pail
@@ -61,4 +63,6 @@ _ide_helper.php
 /storage/app/exports/
 /.phpunit.cache
 .phpunit.result.cache
+/.codex
+/.cursor/
 /mysql/.nova

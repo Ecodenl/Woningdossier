@@ -48,7 +48,7 @@ return Application::configure(basePath: dirname(__DIR__))
         });
         $middleware->redirectUsersTo(AppServiceProvider::HOME);
 
-        $middleware->validateCsrfTokens(except: [
+        $middleware->preventRequestForgery(except: [
             'tool/wall-insulation/calculate',
             'tool/insulated-glazing/calculate',
             'tool/floor-insulation/calculate',

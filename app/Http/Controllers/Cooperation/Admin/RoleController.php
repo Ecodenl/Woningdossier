@@ -19,9 +19,9 @@ class RoleController extends Controller
     public function assignRole(Cooperation $cooperation, Request $request): RedirectResponse
     {
         // the user id to assign the role to
-        $userId = $request->get('user_id');
+        $userId = $request->input('user_id');
         // the role we want to assign to a user
-        $roleId = $request->get('role_id');
+        $roleId = $request->input('role_id');
 
         $role = Role::findById($roleId);
 
@@ -43,9 +43,9 @@ class RoleController extends Controller
     {
         $currentUser = Hoomdossier::user();
         // the user id to assign the role to
-        $userId = $request->get('user_id');
+        $userId = $request->input('user_id');
         // the role we want to remove from the a user
-        $roleId = $request->get('role_id');
+        $roleId = $request->input('role_id');
         $role = Role::findById($roleId);
 
         // if the user is a super-admin, then hey may be removing roles from a user from a other cooperation, so we remove the scope.

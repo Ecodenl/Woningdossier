@@ -48,6 +48,6 @@ class MessagesController extends Controller
     {
         PrivateMessageService::create($request);
 
-        return redirect()->back()->with('fragment', $request->get('fragment'));
+        return redirect()->back()->with('fragment', $request->input('fragment'));
     }
 }
